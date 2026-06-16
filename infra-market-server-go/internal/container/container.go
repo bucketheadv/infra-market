@@ -9,63 +9,41 @@ import (
 	"github.com/bucketheadv/infra-market/internal/service"
 	"github.com/gin-gonic/gin"
 	"github.com/go-redis/redis/v8"
-	"go.uber.org/dig"
+	"go.uber.org/fx"
 	"gorm.io/gorm"
 )
 
 // Container 依赖注入容器
 type Container struct {
-	container *dig.Container
+	options []fx.Option
 }
 
 // NewContainer 创建新的依赖注入容器
 func NewContainer(db *gorm.DB, cfg *config.Config) (*Container, error) {
-	c := dig.New()
-	container := &Container{container: c}
+	container := &Container{}
 
-	// 注册外部依赖
-	providers := []any{
-		func() *gorm.DB { return db },
-		func() *config.Config { return cfg },
-	}
-	if err := container.mustProvide(providers...); err != nil {
-		return nil, err
+	container.options = []fx.Option{
+		fx.Supply(db, cfg),
+		fx.Provide(container.providers()...),
+		fx.NopLogger,
 	}
 
-	// 注册所有依赖
-	if err := container.registerDependencies(); err != nil {
+	if err := fx.ValidateApp(container.options...); err != nil {
 		return nil, err
 	}
 
 	return container, nil
 }
 
-// mustProvide 批量注册提供者，如果任何一个失败则返回错误
-func (c *Container) mustProvide(providers ...any) error {
-	for _, provider := range providers {
-		if err := c.container.Provide(provider); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// registerDependencies 注册所有依赖
-// dig 会根据构造函数参数自动解析和注入依赖关系
+// providers 注册所有依赖，fx 会根据构造函数参数自动解析和注入依赖关系
 // 依赖关系：
 //   - Repository 依赖 *gorm.DB (已在 NewContainer 中注册)
 //   - TokenService 依赖 *redis.Client (通过 ProvideRedisClient 提供，依赖 *config.Config)
-//   - Service 依赖 Repository 和 *gorm.DB (dig 自动注入)
-//   - Controller 依赖 Service (dig 自动注入)
-func (c *Container) registerDependencies() error {
-	// 注册 Redis 客户端提供者
-	// 依赖: *config.Config -> *redis.Client
-	if err := c.mustProvide(c.ProvideRedisClient); err != nil {
-		return err
-	}
-
+//   - Service 依赖 Repository 和 *gorm.DB (fx 自动注入)
+//   - Controller 依赖 Service (fx 自动注入)
+func (c *Container) providers() []any {
 	// 注册 Repository 层
-	// 所有 Repository 构造函数接收 *gorm.DB 参数，dig 会自动注入
+	// 所有 Repository 构造函数接收 *gorm.DB 参数，fx 会自动注入
 	repositories := []any{
 		repository.NewUserRepository,
 		repository.NewRoleRepository,
@@ -78,13 +56,11 @@ func (c *Container) registerDependencies() error {
 		repository.NewActivityTemplateRepository,
 		repository.NewActivityComponentRepository,
 	}
-	if err := c.mustProvide(repositories...); err != nil {
-		return err
-	}
 
 	// 注册 Service 层
-	// Service 构造函数接收 Repository 和 *gorm.DB 参数，dig 会自动注入
+	// Service 构造函数接收 Repository 和 *gorm.DB 参数，fx 会自动注入
 	services := []any{
+		c.ProvideRedisClient,
 		service.NewTokenService,
 		service.NewAuthService,
 		service.NewUserService,
@@ -97,12 +73,9 @@ func (c *Container) registerDependencies() error {
 		service.NewActivityTemplateService,
 		service.NewActivityComponentService,
 	}
-	if err := c.mustProvide(services...); err != nil {
-		return err
-	}
 
 	// 注册 Controller 层
-	// Controller 构造函数接收 Service 参数，dig 会自动注入
+	// Controller 构造函数接收 Service 参数，fx 会自动注入
 	controllers := []any{
 		controller.NewAuthController,
 		controller.NewUserController,
@@ -115,11 +88,12 @@ func (c *Container) registerDependencies() error {
 		controller.NewActivityTemplateController,
 		controller.NewActivityComponentController,
 	}
-	if err := c.mustProvide(controllers...); err != nil {
-		return err
-	}
 
-	return nil
+	providers := make([]any, 0, len(repositories)+len(services)+len(controllers))
+	providers = append(providers, repositories...)
+	providers = append(providers, services...)
+	providers = append(providers, controllers...)
+	return providers
 }
 
 // ProvideRedisClient 提供 Redis 客户端
@@ -131,15 +105,19 @@ func (c *Container) ProvideRedisClient(cfg *config.Config) *redis.Client {
 	})
 }
 
-// Invoke 调用函数并自动注入依赖
-func (c *Container) Invoke(fn any) error {
-	return c.container.Invoke(fn)
+// invoke 调用函数并自动注入依赖
+func (c *Container) invoke(fn any) error {
+	options := append([]fx.Option{}, c.options...)
+	options = append(options, fx.Invoke(fn))
+
+	app := fx.New(options...)
+	return app.Err()
 }
 
 // SetupRouter 设置路由（通过依赖注入）
 func (c *Container) SetupRouter() (*gin.Engine, error) {
 	var router *gin.Engine
-	err := c.Invoke(func(
+	err := c.invoke(func(
 		authController *controller.AuthController,
 		userController *controller.UserController,
 		roleController *controller.RoleController,
