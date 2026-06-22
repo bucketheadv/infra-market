@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
 	"crypto/rand"
+	"github.com/bucketheadv/infra-go/typex"
 	"math/big"
 	"net/http"
 
@@ -364,7 +364,7 @@ func (s *UserService) BatchDeleteUsers(ids []uint64) dto.ApiData[any] {
 func (s *UserService) convertUserToDto(user *entity.User, roleIds []uint64) dto.UserDto {
 	var lastLoginTime *string
 	if user.LastLoginTime != nil {
-		lastLoginTime = basic.Ptr(util.Format(user.LastLoginTime))
+		lastLoginTime = typex.Ptr(util.Format(user.LastLoginTime))
 	}
 
 	return dto.UserDto{

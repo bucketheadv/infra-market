@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
 	"encoding/json"
+	"github.com/bucketheadv/infra-go/typex"
 	"net/http"
 
 	"github.com/bucketheadv/infra-go/logx"
@@ -233,7 +233,7 @@ func (s *ActivityTemplateService) serializeFields(fields []dto.ActivityTemplateF
 		return nil, err
 	}
 
-	return basic.Ptr(string(jsonBytes)), nil
+	return typex.Ptr(string(jsonBytes)), nil
 }
 
 // parseFields 解析字段配置JSON字符串

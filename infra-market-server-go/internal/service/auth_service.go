@@ -1,8 +1,8 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
+	"github.com/bucketheadv/infra-go/typex"
 	"net/http"
 	"time"
 
@@ -56,7 +56,7 @@ func (s *AuthService) Login(req dto.LoginRequest) dto.ApiData[dto.LoginResponse]
 	}
 
 	// 更新登录时间
-	user.LastLoginTime = basic.Ptr(time.Now().UnixMilli())
+	user.LastLoginTime = typex.Ptr(time.Now().UnixMilli())
 	_ = s.userRepo.Update(user)
 
 	// 获取用户权限
@@ -423,7 +423,7 @@ func (s *AuthService) buildPermissionTree(permissions []entity.Permission) []dto
 func (s *AuthService) convertUserToDto(user *entity.User, roleIds []uint64) dto.UserDto {
 	var lastLoginTime *string
 	if user.LastLoginTime != nil {
-		lastLoginTime = basic.Ptr(util.Format(user.LastLoginTime))
+		lastLoginTime = typex.Ptr(util.Format(user.LastLoginTime))
 	}
 
 	return dto.UserDto{

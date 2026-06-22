@@ -1,6 +1,6 @@
 package enums
 
-import "github.com/bucketheadv/infra-go/basic"
+import "github.com/bucketheadv/infra-go/typex"
 
 // Status 状态枚举
 type Status string
@@ -22,7 +22,7 @@ func StatusFromCode(code string) *Status {
 		"deleted":  StatusDeleted,
 	}
 	if status, ok := statuses[code]; ok {
-		return basic.Ptr(status)
+		return typex.Ptr(status)
 	}
 	return nil
 }

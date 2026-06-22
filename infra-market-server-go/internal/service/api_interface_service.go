@@ -1,10 +1,10 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/bucketheadv/infra-go/typex"
 	"net/http"
 	"net/url"
 	"strings"
@@ -40,7 +40,7 @@ func NewApiInterfaceService(
 // FindPage 分页查询接口
 func (s *ApiInterfaceService) FindPage(query dto.ApiInterfaceQueryDto) dto.ApiData[dto.PageResult[dto.ApiInterfaceDto]] {
 	interfaces, total, err := s.apiInterfaceRepo.Page(query)
-	return PageResultBuilder(interfaces, total, err, s.convertToDto, basic.Ptr(query))
+	return PageResultBuilder(interfaces, total, err, s.convertToDto, typex.Ptr(query))
 }
 
 // FindMostUsedInterfaces 获取最近最热门的接口
@@ -100,7 +100,7 @@ func (s *ApiInterfaceService) Save(form dto.ApiInterfaceFormDto) dto.ApiData[dto
 	apiInterface.CreateTime = now
 	apiInterface.UpdateTime = now
 	status := 1
-	apiInterface.Status = basic.Ptr(status)
+	apiInterface.Status = typex.Ptr(status)
 
 	if err := s.apiInterfaceRepo.Create(apiInterface); err != nil {
 		name := ""
@@ -158,7 +158,7 @@ func (s *ApiInterfaceService) UpdateStatus(id uint64, status int) dto.ApiData[dt
 		return dto.Error[dto.ApiInterfaceDto]("接口不存在", http.StatusNotFound)
 	}
 
-	apiInterface.Status = basic.Ptr(status)
+	apiInterface.Status = typex.Ptr(status)
 	apiInterface.UpdateTime = time.Now().UnixMilli()
 
 	if err := s.apiInterfaceRepo.Update(apiInterface); err != nil {
@@ -186,7 +186,7 @@ func (s *ApiInterfaceService) Copy(id uint64) dto.ApiData[dto.ApiInterfaceDto] {
 	newInterface.CreateTime = now
 	newInterface.UpdateTime = now
 	status := 1
-	newInterface.Status = basic.Ptr(status)
+	newInterface.Status = typex.Ptr(status)
 
 	if err := s.apiInterfaceRepo.Create(&newInterface); err != nil {
 		return dto.Error[dto.ApiInterfaceDto]("复制接口失败", http.StatusInternalServerError)
@@ -385,14 +385,14 @@ func (s *ApiInterfaceService) executeHTTPRequest(apiInterface *entity.ApiInterfa
 	response := &dto.ApiExecuteResponseDto{
 		Status:       resp.StatusCode(),
 		Headers:      responseHeaders,
-		Body:         basic.Ptr(bodyStr),
+		Body:         typex.Ptr(bodyStr),
 		ResponseTime: resp.Time().Milliseconds(),
 		Success:      resp.IsSuccess(),
 	}
 
 	if !resp.IsSuccess() {
 		errMsg := bodyStr
-		response.Error = basic.Ptr(errMsg)
+		response.Error = typex.Ptr(errMsg)
 	}
 
 	return response, nil
@@ -435,7 +435,7 @@ func (s *ApiInterfaceService) extractValueByPath(jsonString, path string) *strin
 		resultStr = fmt.Sprintf("%v", v)
 	}
 
-	return basic.Ptr(resultStr)
+	return typex.Ptr(resultStr)
 }
 
 // saveExecutionRecord 保存执行记录
@@ -473,21 +473,21 @@ func (s *ApiInterfaceService) saveExecutionRecord(
 	}
 
 	record := &entity.ApiInterfaceExecutionRecord{
-		InterfaceID:     basic.Ptr(interfaceID),
+		InterfaceID:     typex.Ptr(interfaceID),
 		ExecutorID:      executorID,
 		ExecutorName:    executorName,
 		RequestParams:   stringPtr(string(requestParamsJSON)),
 		RequestHeaders:  stringPtr(string(requestHeadersJSON)),
 		RequestBody:     stringPtr(string(requestBodyJSON)),
-		ResponseStatus:  basic.Ptr(response.Status),
+		ResponseStatus:  typex.Ptr(response.Status),
 		ResponseHeaders: stringPtr(string(responseHeadersJSON)),
 		ResponseBody:    response.Body,
-		ExecutionTime:   basic.Ptr(response.ResponseTime),
-		Success:         basic.Ptr(response.Success),
+		ExecutionTime:   typex.Ptr(response.ResponseTime),
+		Success:         typex.Ptr(response.Success),
 		ErrorMessage:    response.Error,
 		Remark:          remark,
-		ClientIP:        basic.Ptr(clientIP),
-		UserAgent:       basic.Ptr(userAgent),
+		ClientIP:        typex.Ptr(clientIP),
+		UserAgent:       typex.Ptr(userAgent),
 	}
 
 	if err := s.apiInterfaceExecutionRecordRepo.Create(record); err != nil {
@@ -619,10 +619,10 @@ func (s *ApiInterfaceService) convertToDto(entity *entity.ApiInterface) dto.ApiI
 	updateTime := util.Format(&entity.UpdateTime)
 
 	return dto.ApiInterfaceDto{
-		ID:           basic.Ptr(entity.ID),
-		Name:         basic.Ptr(entity.Name),
-		Method:       basic.Ptr(entity.Method),
-		URL:          basic.Ptr(entity.URL),
+		ID:           typex.Ptr(entity.ID),
+		Name:         typex.Ptr(entity.Name),
+		Method:       typex.Ptr(entity.Method),
+		URL:          typex.Ptr(entity.URL),
 		Description:  entity.Description,
 		Status:       entity.Status,
 		PostType:     entity.PostType,
@@ -632,8 +632,8 @@ func (s *ApiInterfaceService) convertToDto(entity *entity.ApiInterface) dto.ApiI
 		URLParams:    urlParams,
 		HeaderParams: headerParams,
 		BodyParams:   bodyParams,
-		CreateTime:   basic.Ptr(createTime),
-		UpdateTime:   basic.Ptr(updateTime),
+		CreateTime:   typex.Ptr(createTime),
+		UpdateTime:   typex.Ptr(updateTime),
 	}
 }
 
@@ -657,9 +657,9 @@ func (s *ApiInterfaceService) convertToEntity(form *dto.ApiInterfaceFormDto) *en
 		if err != nil {
 			logx.Errorf(context.Background(), logx.NameApp, "序列化参数失败: %v\n", err)
 			// 如果序列化失败，使用空字符串
-			paramsJSON = basic.Ptr("[]")
+			paramsJSON = typex.Ptr("[]")
 		} else {
-			paramsJSON = basic.Ptr(string(jsonBytes))
+			paramsJSON = typex.Ptr(string(jsonBytes))
 		}
 	}
 
@@ -765,5 +765,5 @@ func (s *ApiInterfaceService) processParams(apiInterface *entity.ApiInterface, r
 
 // stringPtr 字符串指针辅助函数
 func stringPtr(s string) *string {
-	return basic.Ptr(s)
+	return typex.Ptr(s)
 }

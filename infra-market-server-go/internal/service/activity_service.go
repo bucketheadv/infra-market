@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
 	"encoding/json"
+	"github.com/bucketheadv/infra-go/typex"
 	"net/http"
 
 	"github.com/bucketheadv/infra-go/logx"
@@ -266,7 +266,7 @@ func (s *ActivityService) serializeConfigData(configData map[string]any) (*strin
 		return nil, err
 	}
 
-	return basic.Ptr(string(jsonBytes)), nil
+	return typex.Ptr(string(jsonBytes)), nil
 }
 
 // parseConfigData 解析配置数据JSON字符串

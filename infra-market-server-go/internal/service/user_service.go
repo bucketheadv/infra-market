@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/bucketheadv/infra-go/basic"
 	"context"
 	"crypto/rand"
+	"github.com/bucketheadv/infra-go/typex"
 	"math/big"
 	"net/http"
 
@@ -365,7 +365,7 @@ func (s *UserService) convertUserToDto(user *entity.User, roleIds []uint64) dto.
 	var lastLoginTime *string
 	if user.LastLoginTime != nil {
 		formatted := util.Format(user.LastLoginTime)
-		lastLoginTime = basic.Ptr(formatted)
+		lastLoginTime = typex.Ptr(formatted)
 	}
 
 	return dto.UserDto{
