@@ -26,6 +26,12 @@ data class ApiInterfaceExecutionRecordDto(
     var interfaceId: Long? = null,
 
     /**
+     * 接口名称
+     * 冗余字段，便于显示
+     */
+    var interfaceName: String? = null,
+
+    /**
      * 执行人ID
      * 执行接口的用户ID
      */

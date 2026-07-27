@@ -79,7 +79,13 @@
         }"
       >
         <template #bodyCell="{ column, record }">
-          <template v-if="column.key === 'success'">
+          <template v-if="column.key === 'interfaceName'">
+            <span v-if="getInterfaceName(record)" :title="getInterfaceName(record) || undefined">
+              {{ getInterfaceName(record) }}
+            </span>
+            <span v-else class="text-muted">-</span>
+          </template>
+          <template v-else-if="column.key === 'success'">
             <a-tag :color="record.success ? 'success' : 'error'">
               {{ record.success ? '成功' : '失败' }}
             </a-tag>
@@ -177,6 +183,7 @@
         <a-descriptions :column="2" bordered>
           <a-descriptions-item label="记录ID">{{ selectedRecord.id }}</a-descriptions-item>
           <a-descriptions-item label="接口ID">{{ selectedRecord.interfaceId }}</a-descriptions-item>
+          <a-descriptions-item label="接口名称">{{ getInterfaceName(selectedRecord) || '-' }}</a-descriptions-item>
           <a-descriptions-item label="执行人">{{ selectedRecord.executorName }}</a-descriptions-item>
           <a-descriptions-item label="执行结果">
             <a-tag :color="selectedRecord.success ? 'success' : 'error'">
@@ -520,6 +527,13 @@ const columns = [
     align: 'center'
   },
   {
+    title: '接口名称',
+    dataIndex: 'interfaceName',
+    key: 'interfaceName',
+    width: 180,
+    ellipsis: true
+  },
+  {
     title: '环境',
     key: 'environment',
     width: 100,
@@ -553,17 +567,17 @@ const columns = [
     align: 'center'
   },
   {
-    title: '创建时间',
-    dataIndex: 'createTime',
-    key: 'createTime',
-    width: 180
-  },
-  {
     title: '备注',
     dataIndex: 'remark',
     key: 'remark',
     width: 150,
     ellipsis: true
+  },
+  {
+    title: '创建时间',
+    dataIndex: 'createTime',
+    key: 'createTime',
+    width: 180
   },
   {
     title: '操作',
@@ -637,6 +651,14 @@ const getInterfaceEnvironment = (interfaceId?: number): string | null => {
   if (!interfaceId) return null
   const interfaceInfo = interfaceMap.value.get(interfaceId)
   return interfaceInfo?.environment || null
+}
+
+// 获取接口名称（优先使用列表返回值，缺失时回退接口详情缓存）
+const getInterfaceName = (record?: ApiInterfaceExecutionRecord | null): string | null => {
+  if (!record) return null
+  if (record.interfaceName) return record.interfaceName
+  if (!record.interfaceId) return null
+  return interfaceMap.value.get(record.interfaceId)?.name || null
 }
 
 // 搜索

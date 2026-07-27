@@ -8,6 +8,7 @@ import io.infra.market.vertx.dto.ApiInterfaceExecutionRecordQueryDto
 import io.infra.market.vertx.dto.ApiInterfaceExecutionRecordStatsDto
 import io.infra.market.vertx.dto.PageResultDto
 import io.infra.market.vertx.entity.ApiInterfaceExecutionRecord
+import io.infra.market.vertx.repository.ApiInterfaceDao
 import io.infra.market.vertx.repository.ApiInterfaceExecutionRecordDao
 import io.infra.market.vertx.util.TimeUtil
 
@@ -18,7 +19,8 @@ import io.infra.market.vertx.util.TimeUtil
  */
 @Singleton
 class ApiInterfaceExecutionRecordService @Inject constructor(
-    private val apiInterfaceExecutionRecordDao: ApiInterfaceExecutionRecordDao
+    private val apiInterfaceExecutionRecordDao: ApiInterfaceExecutionRecordDao,
+    private val apiInterfaceDao: ApiInterfaceDao
 ) {
     
     suspend fun list(query: ApiInterfaceExecutionRecordQueryDto): ApiData<PageResultDto<ApiInterfaceExecutionRecordDto>> {
@@ -26,19 +28,19 @@ class ApiInterfaceExecutionRecordService @Inject constructor(
         val size = query.size ?: 10
         
         val pageResult = apiInterfaceExecutionRecordDao.page(query.interfaceId, query.executorId, query.keyword, page, size)
-        val recordDtos = pageResult.records.map { convertToDto(it) }
+        val recordDtos = convertToDtos(pageResult.records)
         return ApiData.success(PageResultDto(recordDtos, pageResult.total, pageResult.page, pageResult.size))
     }
     
     suspend fun detail(id: Long): ApiData<ApiInterfaceExecutionRecordDto?> {
         val record = apiInterfaceExecutionRecordDao.findById(id) ?: return ApiData.error("执行记录不存在")
 
-        return ApiData.success(convertToDto(record))
+        return ApiData.success(convertToDtos(listOf(record)).firstOrNull())
     }
     
     suspend fun getByExecutorId(executorId: Long, limit: Int): ApiData<List<ApiInterfaceExecutionRecordDto>> {
         val records = apiInterfaceExecutionRecordDao.findByExecutorId(executorId, limit)
-        val recordDtos = records.map { convertToDto(it) }
+        val recordDtos = convertToDtos(records)
         return ApiData.success(recordDtos)
     }
     
@@ -58,11 +60,36 @@ class ApiInterfaceExecutionRecordService @Inject constructor(
         val deletedCount = apiInterfaceExecutionRecordDao.deleteByTimeBefore(beforeTime)
         return ApiData.success(deletedCount)
     }
+
+    private suspend fun convertToDtos(records: List<ApiInterfaceExecutionRecord>): List<ApiInterfaceExecutionRecordDto> {
+        if (records.isEmpty()) {
+            return emptyList()
+        }
+        val interfaceNameMap = loadInterfaceNameMap(records.mapNotNull { it.interfaceId }.distinct())
+        return records.map { convertToDto(it, interfaceNameMap[it.interfaceId]) }
+    }
+
+    private suspend fun loadInterfaceNameMap(interfaceIds: List<Long>): Map<Long, String> {
+        if (interfaceIds.isEmpty()) {
+            return emptyMap()
+        }
+        return apiInterfaceDao.findByIds(interfaceIds)
+            .mapNotNull { apiInterface ->
+                val id = apiInterface.id ?: return@mapNotNull null
+                val name = apiInterface.name ?: return@mapNotNull null
+                id to name
+            }
+            .toMap()
+    }
     
-    private fun convertToDto(entity: ApiInterfaceExecutionRecord): ApiInterfaceExecutionRecordDto {
+    private fun convertToDto(
+        entity: ApiInterfaceExecutionRecord,
+        interfaceName: String? = null
+    ): ApiInterfaceExecutionRecordDto {
         return ApiInterfaceExecutionRecordDto(
             id = entity.id,
             interfaceId = entity.interfaceId,
+            interfaceName = interfaceName,
             executorId = entity.executorId,
             executorName = entity.executorName,
             requestParams = entity.requestParams,

@@ -1,6 +1,10 @@
 package io.infra.market.service
 
-import io.infra.market.dto.*
+import io.infra.market.dto.ApiInterfaceExecutionRecordDto
+import io.infra.market.dto.ApiInterfaceExecutionRecordQueryDto
+import io.infra.market.dto.ApiInterfaceExecutionRecordStatsDto
+import io.infra.market.dto.PageResultDto
+import io.infra.market.repository.dao.ApiInterfaceDao
 import io.infra.market.repository.dao.ApiInterfaceExecutionRecordDao
 import io.infra.market.repository.entity.ApiInterfaceExecutionRecord
 import io.infra.market.util.TimeUtil
@@ -18,12 +22,13 @@ import org.springframework.stereotype.Service
  */
 @Service
 class ApiInterfaceExecutionRecordService(
-    private val apiInterfaceExecutionRecordDao: ApiInterfaceExecutionRecordDao
+    private val apiInterfaceExecutionRecordDao: ApiInterfaceExecutionRecordDao,
+    private val apiInterfaceDao: ApiInterfaceDao
 ) {
 
     fun findPage(queryDto: ApiInterfaceExecutionRecordQueryDto): PageResultDto<ApiInterfaceExecutionRecordDto> {
         val page = apiInterfaceExecutionRecordDao.page(queryDto)
-        val recordDtos = page.records.map { convertToDto(it) }
+        val recordDtos = convertToDtos(page.records)
         
         return PageResultDto(
             records = recordDtos,
@@ -41,7 +46,7 @@ class ApiInterfaceExecutionRecordService(
      */
     fun getById(id: Long): ApiInterfaceExecutionRecordDto? {
         val record = apiInterfaceExecutionRecordDao.getById(id)
-        return record?.let { convertToDto(it) }
+        return record?.let { convertToDtos(listOf(it)).firstOrNull() }
     }
 
     /**
@@ -53,7 +58,7 @@ class ApiInterfaceExecutionRecordService(
      */
     fun findByExecutorId(executorId: Long, limit: Int = 10): List<ApiInterfaceExecutionRecordDto> {
         val records = apiInterfaceExecutionRecordDao.findByExecutorId(executorId, limit)
-        return records.map { convertToDto(it) }
+        return convertToDtos(records)
     }
 
     /**
@@ -92,15 +97,44 @@ class ApiInterfaceExecutionRecordService(
     }
 
     /**
+     * 批量将实体转换为DTO，并填充接口名称
+     */
+    private fun convertToDtos(records: List<ApiInterfaceExecutionRecord>): List<ApiInterfaceExecutionRecordDto> {
+        if (records.isEmpty()) {
+            return emptyList()
+        }
+        val interfaceNameMap = loadInterfaceNameMap(records.mapNotNull { it.interfaceId }.distinct())
+        return records.map { convertToDto(it, interfaceNameMap[it.interfaceId]) }
+    }
+
+    private fun loadInterfaceNameMap(interfaceIds: List<Long>): Map<Long, String> {
+        if (interfaceIds.isEmpty()) {
+            return emptyMap()
+        }
+        return apiInterfaceDao.listByIds(interfaceIds)
+            .mapNotNull { apiInterface ->
+                val id = apiInterface.id ?: return@mapNotNull null
+                val name = apiInterface.name ?: return@mapNotNull null
+                id to name
+            }
+            .toMap()
+    }
+
+    /**
      * 将实体转换为DTO
      * 
      * @param record 执行记录实体
+     * @param interfaceName 接口名称
      * @return 执行记录DTO
      */
-    private fun convertToDto(record: ApiInterfaceExecutionRecord): ApiInterfaceExecutionRecordDto {
+    private fun convertToDto(
+        record: ApiInterfaceExecutionRecord,
+        interfaceName: String? = null
+    ): ApiInterfaceExecutionRecordDto {
         return ApiInterfaceExecutionRecordDto(
             id = record.id,
             interfaceId = record.interfaceId,
+            interfaceName = interfaceName,
             executorId = record.executorId,
             executorName = record.executorName,
             requestParams = record.requestParams,

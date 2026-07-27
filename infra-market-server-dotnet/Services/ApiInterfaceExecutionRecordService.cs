@@ -13,7 +13,7 @@ public class ApiInterfaceExecutionRecordService(
     public async Task<ApiData<PageResult<ApiInterfaceExecutionRecordDto>>> ListAsync(ApiInterfaceExecutionRecordQueryDto query)
     {
         var (records, total) = await repository.PageAsync(query);
-        var recordDtos = records.Select(ConvertToDto).ToList();
+        var recordDtos = await ConvertToDtosWithInterfaceNameAsync(records);
 
         var result = new PageResult<ApiInterfaceExecutionRecordDto>
         {
@@ -34,14 +34,14 @@ public class ApiInterfaceExecutionRecordService(
             return ApiData<ApiInterfaceExecutionRecordDto>.Error("执行记录不存在", 404);
         }
 
-        var dto = await ConvertToDtoWithInterfaceNameAsync(record);
+        var dto = (await ConvertToDtosWithInterfaceNameAsync([record])).First();
         return ApiData<ApiInterfaceExecutionRecordDto>.Success(dto);
     }
 
     public async Task<ApiData<List<ApiInterfaceExecutionRecordDto>>> GetByExecutorIdAsync(ulong executorId, int limit)
     {
         var records = await repository.FindByExecutorIdAsync(executorId, limit);
-        var recordDtos = records.Select(ConvertToDto).ToList();
+        var recordDtos = await ConvertToDtosWithInterfaceNameAsync(records);
         return ApiData<List<ApiInterfaceExecutionRecordDto>>.Success(recordDtos);
     }
 
@@ -143,15 +143,39 @@ public class ApiInterfaceExecutionRecordService(
         };
     }
 
-    private async Task<ApiInterfaceExecutionRecordDto> ConvertToDtoWithInterfaceNameAsync(ApiInterfaceExecutionRecord record)
+    private async Task<List<ApiInterfaceExecutionRecordDto>> ConvertToDtosWithInterfaceNameAsync(
+        IReadOnlyList<ApiInterfaceExecutionRecord> records)
     {
-        var dto = ConvertToDto(record);
+        if (records.Count == 0)
+        {
+            return [];
+        }
 
-        // 获取接口名称
-        if (!record.InterfaceId.HasValue) return dto;
-        var apiInterface = await apiInterfaceRepository.FindByIdAsync(record.InterfaceId.Value);
-        dto.InterfaceName = apiInterface?.Name;
+        var interfaceIds = records
+            .Where(r => r.InterfaceId.HasValue)
+            .Select(r => r.InterfaceId!.Value)
+            .Distinct()
+            .ToList();
 
-        return dto;
+        var nameMap = new Dictionary<ulong, string>();
+        if (interfaceIds.Count > 0)
+        {
+            var interfaces = await apiInterfaceRepository.FindByIDsAsync(interfaceIds);
+            foreach (var apiInterface in interfaces)
+            {
+                nameMap[apiInterface.Id] = apiInterface.Name;
+            }
+        }
+
+        return records.Select(record =>
+        {
+            var dto = ConvertToDto(record);
+            if (record.InterfaceId.HasValue &&
+                nameMap.TryGetValue(record.InterfaceId.Value, out var interfaceName))
+            {
+                dto.InterfaceName = interfaceName;
+            }
+            return dto;
+        }).ToList();
     }
 }

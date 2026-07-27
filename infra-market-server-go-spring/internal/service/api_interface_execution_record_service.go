@@ -10,17 +10,30 @@ import (
 )
 
 type ApiInterfaceExecutionRecordService struct {
-	repo *repository.ApiInterfaceExecutionRecordRepository
+	repo             *repository.ApiInterfaceExecutionRecordRepository
+	apiInterfaceRepo *repository.ApiInterfaceRepository
 }
 
-func NewApiInterfaceExecutionRecordService(repo *repository.ApiInterfaceExecutionRecordRepository) *ApiInterfaceExecutionRecordService {
-	return &ApiInterfaceExecutionRecordService{repo: repo}
+func NewApiInterfaceExecutionRecordService(
+	repo *repository.ApiInterfaceExecutionRecordRepository,
+	apiInterfaceRepo *repository.ApiInterfaceRepository,
+) *ApiInterfaceExecutionRecordService {
+	return &ApiInterfaceExecutionRecordService{
+		repo:             repo,
+		apiInterfaceRepo: apiInterfaceRepo,
+	}
 }
 
 // FindPage 分页查询
 func (s *ApiInterfaceExecutionRecordService) FindPage(query dto.ApiInterfaceExecutionRecordQueryDto) dto.ApiData[dto.PageResult[dto.ApiInterfaceExecutionRecordDto]] {
 	records, total, err := s.repo.Page(query)
-	return PageResultBuilder(records, total, err, s.convertToDto, &query)
+	if err != nil {
+		return dto.Error[dto.PageResult[dto.ApiInterfaceExecutionRecordDto]]("查询失败", http.StatusInternalServerError)
+	}
+	nameMap := s.loadInterfaceNameMap(records)
+	return PageResultBuilder(records, total, nil, func(record *entity.ApiInterfaceExecutionRecord) dto.ApiInterfaceExecutionRecordDto {
+		return s.convertToDto(record, nameMap)
+	}, &query)
 }
 
 // GetByID 根据ID查询
@@ -30,7 +43,8 @@ func (s *ApiInterfaceExecutionRecordService) GetByID(id uint64) dto.ApiData[dto.
 		return dto.Error[dto.ApiInterfaceExecutionRecordDto]("执行记录不存在", http.StatusNotFound)
 	}
 
-	recordDto := s.convertToDto(record)
+	nameMap := s.loadInterfaceNameMap([]entity.ApiInterfaceExecutionRecord{*record})
+	recordDto := s.convertToDto(record, nameMap)
 	return dto.Success(recordDto)
 }
 
@@ -41,9 +55,10 @@ func (s *ApiInterfaceExecutionRecordService) FindByExecutorID(executorID uint64,
 		return dto.Error[[]dto.ApiInterfaceExecutionRecordDto]("查询失败", http.StatusInternalServerError)
 	}
 
+	nameMap := s.loadInterfaceNameMap(records)
 	recordDtos := make([]dto.ApiInterfaceExecutionRecordDto, len(records))
-	for i, record := range records {
-		recordDtos[i] = s.convertToDto(&record)
+	for i := range records {
+		recordDtos[i] = s.convertToDto(&records[i], nameMap)
 	}
 
 	return dto.Success(recordDtos)
@@ -60,9 +75,16 @@ func (s *ApiInterfaceExecutionRecordService) GetExecutionStats(interfaceID uint6
 		return dto.Error[dto.ApiInterfaceExecutionRecordStatsDto]("查询失败", http.StatusInternalServerError)
 	}
 
+	var interfaceName *string
+	if apiInterfaces, err := s.apiInterfaceRepo.FindByIDs([]uint64{interfaceID}); err == nil && len(apiInterfaces) > 0 {
+		name := apiInterfaces[0].Name
+		interfaceName = &name
+	}
+
 	if len(records) == 0 {
 		return dto.Success(dto.ApiInterfaceExecutionRecordStatsDto{
-			InterfaceID: &interfaceID,
+			InterfaceID:   &interfaceID,
+			InterfaceName: interfaceName,
 		})
 	}
 
@@ -115,6 +137,7 @@ func (s *ApiInterfaceExecutionRecordService) GetExecutionStats(interfaceID uint6
 
 	stats := dto.ApiInterfaceExecutionRecordStatsDto{
 		InterfaceID:       &interfaceID,
+		InterfaceName:     interfaceName,
 		TotalExecutions:   totalExecutions,
 		SuccessExecutions: successCount,
 		FailedExecutions:  failedExecutions,
@@ -146,14 +169,55 @@ func (s *ApiInterfaceExecutionRecordService) DeleteByTimeBefore(beforeTime int64
 	return dto.Success(deletedCount)
 }
 
+func (s *ApiInterfaceExecutionRecordService) loadInterfaceNameMap(records []entity.ApiInterfaceExecutionRecord) map[uint64]string {
+	ids := make([]uint64, 0)
+	seen := make(map[uint64]struct{})
+	for _, record := range records {
+		if record.InterfaceID == nil {
+			continue
+		}
+		id := *record.InterfaceID
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	if len(ids) == 0 {
+		return map[uint64]string{}
+	}
+
+	interfaces, err := s.apiInterfaceRepo.FindByIDs(ids)
+	if err != nil {
+		return map[uint64]string{}
+	}
+
+	nameMap := make(map[uint64]string, len(interfaces))
+	for _, apiInterface := range interfaces {
+		nameMap[apiInterface.ID] = apiInterface.Name
+	}
+	return nameMap
+}
+
 // convertToDto 转换实体为DTO
-func (s *ApiInterfaceExecutionRecordService) convertToDto(record *entity.ApiInterfaceExecutionRecord) dto.ApiInterfaceExecutionRecordDto {
+func (s *ApiInterfaceExecutionRecordService) convertToDto(
+	record *entity.ApiInterfaceExecutionRecord,
+	nameMap map[uint64]string,
+) dto.ApiInterfaceExecutionRecordDto {
 	createTime := util.Format(&record.CreateTime)
 	updateTime := util.Format(&record.UpdateTime)
+
+	var interfaceName *string
+	if record.InterfaceID != nil {
+		if name, ok := nameMap[*record.InterfaceID]; ok {
+			interfaceName = &name
+		}
+	}
 
 	return dto.ApiInterfaceExecutionRecordDto{
 		ID:              &record.ID,
 		InterfaceID:     record.InterfaceID,
+		InterfaceName:   interfaceName,
 		ExecutorID:      record.ExecutorID,
 		ExecutorName:    &record.ExecutorName,
 		RequestParams:   record.RequestParams,

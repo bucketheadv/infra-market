@@ -212,6 +212,7 @@ export const TAGS = [
 export interface ApiInterfaceExecutionRecord {
   id: number
   interfaceId: number
+  interfaceName?: string
   executorId: number
   executorName: string
   requestParams?: string
