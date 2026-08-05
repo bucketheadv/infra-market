@@ -80,22 +80,23 @@ class SqlLoggingPool(private val delegate: Pool) : Pool by delegate {
         }
     }
     
-    override fun <T> withTransaction(function: Function<SqlConnection?, Future<T?>>): Future<T?> {
+    // 对齐 Vert.x：Future<@Nullable T> -> Future<T?>
+    override fun <T> withTransaction(function: Function<SqlConnection, Future<T?>>): Future<T?> {
         return delegate.withTransaction { connection ->
             function.apply(SqlLoggingConnection(connection))
         }
     }
     
     override fun <T> withTransaction(
-        txPropagation: TransactionPropagation?,
-        function: Function<SqlConnection?, Future<T?>>
+        txPropagation: TransactionPropagation,
+        function: Function<SqlConnection, Future<T?>>
     ): Future<T?> {
         return delegate.withTransaction(txPropagation) { connection ->
             function.apply(SqlLoggingConnection(connection))
         }
     }
     
-    override fun <T> withConnection(function: Function<SqlConnection?, Future<T?>>): Future<T?> {
+    override fun <T> withConnection(function: Function<SqlConnection, Future<T?>>): Future<T?> {
         return delegate.withConnection { connection ->
             function.apply(SqlLoggingConnection(connection))
         }

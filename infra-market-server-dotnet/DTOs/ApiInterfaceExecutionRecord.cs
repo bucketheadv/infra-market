@@ -27,6 +27,7 @@ public class ApiInterfaceExecutionRecordQueryDto
 {
     public ulong? InterfaceId { get; set; }
     public string? Keyword { get; set; }
+    public string? Remark { get; set; }
     public ulong? ExecutorId { get; set; }
     public string? ExecutorName { get; set; }
     public bool? Success { get; set; }

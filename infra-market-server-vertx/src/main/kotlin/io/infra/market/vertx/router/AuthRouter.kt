@@ -4,11 +4,12 @@ import com.google.inject.Inject
 import com.google.inject.Singleton
 import io.infra.market.vertx.dto.ChangePasswordRequest
 import io.infra.market.vertx.dto.LoginRequest
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.requireUid
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.AuthService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -46,42 +47,39 @@ class AuthRouter @Inject constructor(
     }
     
     private suspend fun handleLogin(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<LoginRequest>(validate = true)
+        val request = ctx.bodyAs<LoginRequest>(validate = true)
         val result = authService.login(request)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleGetCurrentUser(ctx: RoutingContext) {
-        val uid = ctx.get<Long>("uid")
+        val uid = ctx.requireUid()
         val result = authService.getCurrentUser(uid)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleGetUserMenus(ctx: RoutingContext) {
-        val uid = ctx.get<Long>("uid")
+        val uid = ctx.requireUid()
         val result = authService.getUserMenus(uid)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleRefreshToken(ctx: RoutingContext) {
-        val uid = ctx.get<Long>("uid")
+        val uid = ctx.requireUid()
         val result = authService.refreshToken(uid)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleLogout(ctx: RoutingContext) {
-        val uid = ctx.get<Long>("uid")
+        val uid = ctx.requireUid()
         val result = authService.logout(uid)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleChangePassword(ctx: RoutingContext) {
-        val uid = ctx.get<Long>("uid")
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<ChangePasswordRequest>(validate = true)
+        val uid = ctx.requireUid()
+        val request = ctx.bodyAs<ChangePasswordRequest>(validate = true)
         val result = authService.changePassword(uid, request)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-

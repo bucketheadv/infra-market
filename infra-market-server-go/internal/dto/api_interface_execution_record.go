@@ -27,6 +27,7 @@ type ApiInterfaceExecutionRecordDto struct {
 type ApiInterfaceExecutionRecordQueryDto struct {
 	InterfaceID      *uint64 `form:"interfaceId"`
 	Keyword          *string `form:"keyword"`
+	Remark           *string `form:"remark"`
 	ExecutorID       *uint64 `form:"executorId"`
 	ExecutorName     *string `form:"executorName"`
 	Success          *bool   `form:"success"`

@@ -4,13 +4,14 @@ import com.google.inject.Inject
 import com.google.inject.Singleton
 import io.infra.market.vertx.dto.ActivityTemplateFormDto
 import io.infra.market.vertx.dto.ActivityTemplateQueryDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.ActivityTemplateService
 import io.infra.market.vertx.util.QueryParamUtil
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -53,52 +54,39 @@ class ActivityTemplateRouter @Inject constructor(
     }
     
     private suspend fun handleGetActivityTemplate(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("模板ID无效")
-        
+        val id = ctx.requirePathLong("id", "模板ID无效")
         val result = activityTemplateService.getActivityTemplate(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreateActivityTemplate(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ActivityTemplateFormDto>(validate = true)
+        val form = ctx.bodyAs<ActivityTemplateFormDto>(validate = true)
         val result = activityTemplateService.createActivityTemplate(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateActivityTemplate(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("模板ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ActivityTemplateFormDto>(validate = true)
+        val id = ctx.requirePathLong("id", "模板ID无效")
+        val form = ctx.bodyAs<ActivityTemplateFormDto>(validate = true)
         val result = activityTemplateService.updateActivityTemplate(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDeleteActivityTemplate(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("模板ID无效")
-        
+        val id = ctx.requirePathLong("id", "模板ID无效")
         val result = activityTemplateService.deleteActivityTemplate(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("模板ID无效")
-        
+        val id = ctx.requirePathLong("id", "模板ID无效")
         val status = QueryParamUtil.getStatus(ctx)
-        
         val result = activityTemplateService.updateActivityTemplateStatus(id, status)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCopyActivityTemplate(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("模板ID无效")
-        
+        val id = ctx.requirePathLong("id", "模板ID无效")
         val result = activityTemplateService.copyActivityTemplate(id)
         ResponseUtil.sendResponse(ctx, result)
     }

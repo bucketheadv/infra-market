@@ -27,7 +27,7 @@ class ApiInterfaceExecutionRecordService @Inject constructor(
         val page = query.page ?: 1
         val size = query.size ?: 10
         
-        val pageResult = apiInterfaceExecutionRecordDao.page(query.interfaceId, query.executorId, query.keyword, page, size)
+        val pageResult = apiInterfaceExecutionRecordDao.page(query.interfaceId, query.executorId, query.keyword, query.remark, page, size)
         val recordDtos = convertToDtos(pageResult.records)
         return ApiData.success(PageResultDto(recordDtos, pageResult.total, pageResult.page, pageResult.size))
     }

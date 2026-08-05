@@ -234,6 +234,7 @@ export interface ApiInterfaceExecutionRecord {
 export interface ApiInterfaceExecutionRecordQuery {
   interfaceId?: number
   keyword?: string
+  remark?: string
   executorId?: number
   success?: boolean
   minExecutionTime?: number

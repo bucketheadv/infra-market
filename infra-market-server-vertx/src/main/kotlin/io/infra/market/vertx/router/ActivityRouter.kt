@@ -4,13 +4,14 @@ import com.google.inject.Inject
 import com.google.inject.Singleton
 import io.infra.market.vertx.dto.ActivityFormDto
 import io.infra.market.vertx.dto.ActivityQueryDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.ActivityService
 import io.infra.market.vertx.util.QueryParamUtil
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -46,44 +47,33 @@ class ActivityRouter @Inject constructor(
     }
     
     private suspend fun handleGetActivity(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("活动ID无效")
-        
+        val id = ctx.requirePathLong("id", "活动ID无效")
         val result = activityService.getActivity(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreateActivity(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ActivityFormDto>(validate = true)
+        val form = ctx.bodyAs<ActivityFormDto>(validate = true)
         val result = activityService.createActivity(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateActivity(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("活动ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ActivityFormDto>(validate = true)
+        val id = ctx.requirePathLong("id", "活动ID无效")
+        val form = ctx.bodyAs<ActivityFormDto>(validate = true)
         val result = activityService.updateActivity(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDeleteActivity(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("活动ID无效")
-        
+        val id = ctx.requirePathLong("id", "活动ID无效")
         val result = activityService.deleteActivity(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("活动ID无效")
-        
+        val id = ctx.requirePathLong("id", "活动ID无效")
         val status = QueryParamUtil.getStatus(ctx)
-        
         val result = activityService.updateActivityStatus(id, status)
         ResponseUtil.sendResponse(ctx, result)
     }

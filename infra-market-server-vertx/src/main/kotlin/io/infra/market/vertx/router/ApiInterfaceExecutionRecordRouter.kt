@@ -3,11 +3,12 @@ package io.infra.market.vertx.router
 import com.google.inject.Inject
 import com.google.inject.Singleton
 import io.infra.market.vertx.dto.ApiInterfaceExecutionRecordQueryDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.ApiInterfaceExecutionRecordService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -37,34 +38,26 @@ class ApiInterfaceExecutionRecordRouter @Inject constructor(
     }
     
     private suspend fun handleList(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val query = body.mapTo<ApiInterfaceExecutionRecordQueryDto>(validate = true)
+        val query = ctx.bodyAs<ApiInterfaceExecutionRecordQueryDto>(validate = true)
         val result = apiInterfaceExecutionRecordService.list(query)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDetail(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("记录ID无效")
-        
+        val id = ctx.requirePathLong("id", "记录ID无效")
         val result = apiInterfaceExecutionRecordService.detail(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleGetByExecutorId(ctx: RoutingContext) {
-        val executorId = ctx.pathParam("executorId").toLongOrNull()
-            ?: throw IllegalArgumentException("执行人ID无效")
-        
+        val executorId = ctx.requirePathLong("executorId", "执行人ID无效")
         val limit = ctx.queryParams().get("limit")?.toIntOrNull() ?: 10
-        
         val result = apiInterfaceExecutionRecordService.getByExecutorId(executorId, limit)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleGetExecutionStats(ctx: RoutingContext) {
-        val interfaceId = ctx.pathParam("interfaceId").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
+        val interfaceId = ctx.requirePathLong("interfaceId", "接口ID无效")
         val result = apiInterfaceExecutionRecordService.getExecutionStats(interfaceId)
         ResponseUtil.sendResponse(ctx, result)
     }
@@ -74,7 +67,6 @@ class ApiInterfaceExecutionRecordRouter @Inject constructor(
             ?: throw IllegalArgumentException("开始时间参数无效")
         val endTime = ctx.queryParams().get("endTime")?.toLongOrNull()
             ?: throw IllegalArgumentException("结束时间参数无效")
-        
         val result = apiInterfaceExecutionRecordService.getExecutionCount(startTime, endTime)
         ResponseUtil.sendResponse(ctx, result)
     }
@@ -82,9 +74,7 @@ class ApiInterfaceExecutionRecordRouter @Inject constructor(
     private suspend fun handleCleanup(ctx: RoutingContext) {
         val beforeTime = ctx.queryParams().get("beforeTime")?.toLongOrNull()
             ?: throw IllegalArgumentException("时间参数无效")
-        
         val result = apiInterfaceExecutionRecordService.cleanup(beforeTime)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-

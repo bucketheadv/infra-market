@@ -35,10 +35,11 @@ class ApiInterfaceExecutionRecordDao @Inject constructor(pool: Pool) : BaseDao(p
         return rows.map { rowToRecord(it) }
     }
     
-    suspend fun page(interfaceId: Long?, executorId: Long?, keyword: String?, page: Int, size: Int): PageWrapper<ApiInterfaceExecutionRecord> {
+    suspend fun page(interfaceId: Long?, executorId: Long?, keyword: String?, remark: String?, page: Int, size: Int): PageWrapper<ApiInterfaceExecutionRecord> {
         val dynamicConditions = mutableListOf<Pair<String, Any?>>().apply {
             interfaceId?.let { add("interface_id = ?" to it) }
             executorId?.let { add("executor_id = ?" to it) }
+            remark?.takeIf { it.isNotBlank() }?.let { add("remark LIKE ?" to "%$it%") }
         }
         
         val multiParamConditions = if (!keyword.isNullOrBlank()) {

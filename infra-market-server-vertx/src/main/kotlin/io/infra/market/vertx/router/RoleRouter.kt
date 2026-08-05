@@ -6,12 +6,13 @@ import io.infra.market.vertx.dto.BatchRequest
 import io.infra.market.vertx.dto.RoleFormDto
 import io.infra.market.vertx.dto.RoleQueryDto
 import io.infra.market.vertx.dto.StatusUpdateDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.RoleService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -54,53 +55,40 @@ class RoleRouter @Inject constructor(
     }
     
     private suspend fun handleGetRole(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("角色ID无效")
-        
+        val id = ctx.requirePathLong("id", "角色ID无效")
         val result = roleService.getRole(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreateRole(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<RoleFormDto>(validate = true)
+        val form = ctx.bodyAs<RoleFormDto>(validate = true)
         val result = roleService.createRole(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateRole(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("角色ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<RoleFormDto>(validate = true)
+        val id = ctx.requirePathLong("id", "角色ID无效")
+        val form = ctx.bodyAs<RoleFormDto>(validate = true)
         val result = roleService.updateRole(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDeleteRole(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("角色ID无效")
-        
+        val id = ctx.requirePathLong("id", "角色ID无效")
         val result = roleService.deleteRole(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("角色ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<StatusUpdateDto>(validate = true)
+        val id = ctx.requirePathLong("id", "角色ID无效")
+        val request = ctx.bodyAs<StatusUpdateDto>(validate = true)
         val result = roleService.updateRoleStatus(id, request.status)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleBatchDelete(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<BatchRequest>(validate = true)
+        val request = ctx.bodyAs<BatchRequest>(validate = true)
         val result = roleService.batchDeleteRoles(request.ids)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-

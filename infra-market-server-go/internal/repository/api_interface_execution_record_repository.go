@@ -42,6 +42,9 @@ func (r *ApiInterfaceExecutionRecordRepository) Page(query dto.ApiInterfaceExecu
 		keyword := "%" + *query.Keyword + "%"
 		db = db.Where("executor_name LIKE ? OR error_message LIKE ? OR remark LIKE ?", keyword, keyword, keyword)
 	}
+	if !stringx.IsEmpty(query.Remark) {
+		db = db.Where("remark LIKE ?", "%"+*query.Remark+"%")
+	}
 
 	if query.ExecutorID != nil {
 		db = db.Where("executor_id = ?", *query.ExecutorID)

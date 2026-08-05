@@ -1,0 +1,43 @@
+---
+description: 复杂业务按步骤拆分：外层查数编排，步骤方法只消费入参
+globs: "{infra-market-server,infra-market-server-vertx}/src/main/kotlin/**/*.kt"
+alwaysApply: false
+---
+
+# 复杂业务步骤拆分
+
+复杂业务逻辑（多校验、多读写、多分支）拆为「编排方法 + 多个步骤方法」；步骤方法聚焦单一职责，便于阅读、复用与单测。
+
+## 编排与步骤职责
+
+- 外层编排方法负责：加载必要数据、串联步骤、控制事务与返回结果。
+- 每个步骤一个独立方法，命名表达业务语义（如 `validateXxx`、`buildXxx`、`applyXxx`）。
+- 步骤方法所需数据由外层传入参数/上下文对象，禁止在步骤内再次按同一主键重复查库。
+- 仅当步骤内确实需要「基于前序结果的增量查询」或「无法提前获知」时，才允许步骤内查数，并在方法名或注释中体现原因。
+- 步骤方法尽量纯：入参明确、副作用可控；校验类步骤以抛业务异常或返回结果表达失败，不偷偷查改数据。
+
+## 推荐形态
+
+```kotlin
+// ✅ 外层查齐数据并传入步骤
+fun createOrder(req: CreateOrderReq): OrderVO {
+    val user = userDao.findById(req.userId) ?: throw BizException("用户不存在")
+    val sku = skuDao.findById(req.skuId) ?: throw BizException("商品不存在")
+    validateCreateOrder(user, sku, req)
+    val order = buildOrder(user, sku, req)
+    orderDao.insert(order)
+    return toOrderVO(order)
+}
+
+// ❌ 步骤内各自重复查同一批数据
+fun validateCreateOrder(req: CreateOrderReq) {
+    val user = userDao.findById(req.userId) // 与外层重复
+    ...
+}
+```
+
+## 边界
+
+- 简单 CRUD（单查单写）不必强行拆步骤。
+- 步骤过多时，用私有方法或小型上下文对象（如 `CreateOrderContext`）传递，避免参数列表过长。
+- 跨聚合的远程调用/缓存读取同样优先在编排层完成，再注入步骤，减少隐藏 I/O。

@@ -523,6 +523,12 @@
                 </div>
                 <div class="section-title">执行记录</div>
                 <div class="section-actions">
+                  <a-input-search
+                    v-model:value="recordRemark"
+                    placeholder="按备注筛选"
+                    allow-clear
+                    @search="handleRecordRemarkSearch"
+                  />
                   <ThemeButton 
                     variant="secondary" 
                     size="small"
@@ -1061,6 +1067,7 @@ const warningShown = ref(false)
 // 执行记录相关
 const recordsLoading = ref(false)
 const executionRecords = ref<ApiInterfaceExecutionRecord[]>([])
+const recordRemark = ref('')
 const recordDetailVisible = ref(false)
 const selectedRecord = ref<ApiInterfaceExecutionRecord | null>(null)
 const detailActiveTab = ref('request')
@@ -1894,6 +1901,7 @@ const loadExecutionRecords = async () => {
     recordsLoading.value = true
     const query: ApiInterfaceExecutionRecordQuery = {
       interfaceId: Number(interfaceId),
+      remark: recordRemark.value.trim() || undefined,
       page: recordPagination.current,
       size: recordPagination.pageSize
     }
@@ -1909,6 +1917,12 @@ const loadExecutionRecords = async () => {
   } finally {
     recordsLoading.value = false
   }
+}
+
+// 按备注筛选执行记录
+const handleRecordRemarkSearch = () => {
+  recordPagination.current = 1
+  loadExecutionRecords()
 }
 
 // 表格变化处理
@@ -2951,6 +2965,13 @@ const handleFillParamsFromRecord = () => {
 /* 执行记录相关样式 */
 .section-actions {
   margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.section-actions :deep(.ant-input-search) {
+  width: 200px;
 }
 
 .execution-records-container {

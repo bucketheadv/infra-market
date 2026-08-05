@@ -7,12 +7,13 @@ import io.infra.market.vertx.dto.StatusUpdateDto
 import io.infra.market.vertx.dto.UserFormDto
 import io.infra.market.vertx.dto.UserQueryDto
 import io.infra.market.vertx.dto.UserUpdateDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.UserService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -50,63 +51,46 @@ class UserRouter @Inject constructor(
     }
     
     private suspend fun handleGetUser(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("用户ID无效")
-        
+        val id = ctx.requirePathLong("id", "用户ID无效")
         val result = userService.getUser(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreateUser(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        // 使用 validate = true 启用参数验证（类似 Spring 的 @Valid）
-        val form = body.mapTo<UserFormDto>(validate = true)
+        val form = ctx.bodyAs<UserFormDto>(validate = true)
         val result = userService.createUser(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateUser(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("用户ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        // 使用 validate = true 启用参数验证（类似 Spring 的 @Valid）
-        val form = body.mapTo<UserUpdateDto>(validate = true)
+        val id = ctx.requirePathLong("id", "用户ID无效")
+        val form = ctx.bodyAs<UserUpdateDto>(validate = true)
         val result = userService.updateUser(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDeleteUser(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("用户ID无效")
-        
+        val id = ctx.requirePathLong("id", "用户ID无效")
         val result = userService.deleteUser(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("用户ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<StatusUpdateDto>(validate = true)
+        val id = ctx.requirePathLong("id", "用户ID无效")
+        val request = ctx.bodyAs<StatusUpdateDto>(validate = true)
         val result = userService.updateStatus(id, request.status)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleResetPassword(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("用户ID无效")
-        
+        val id = ctx.requirePathLong("id", "用户ID无效")
         val result = userService.resetPassword(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleBatchDelete(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<BatchRequest>(validate = true)
+        val request = ctx.bodyAs<BatchRequest>(validate = true)
         val result = userService.batchDeleteUsers(request.ids)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-

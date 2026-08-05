@@ -6,12 +6,13 @@ import io.infra.market.vertx.dto.BatchRequest
 import io.infra.market.vertx.dto.PermissionFormDto
 import io.infra.market.vertx.dto.PermissionQueryDto
 import io.infra.market.vertx.dto.StatusUpdateDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.PermissionService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -54,53 +55,40 @@ class PermissionRouter @Inject constructor(
     }
     
     private suspend fun handleGetPermission(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("权限ID无效")
-        
+        val id = ctx.requirePathLong("id", "权限ID无效")
         val result = permissionService.getPermission(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreatePermission(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<PermissionFormDto>(validate = true)
+        val form = ctx.bodyAs<PermissionFormDto>(validate = true)
         val result = permissionService.createPermission(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdatePermission(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("权限ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<PermissionFormDto>(validate = true)
+        val id = ctx.requirePathLong("id", "权限ID无效")
+        val form = ctx.bodyAs<PermissionFormDto>(validate = true)
         val result = permissionService.updatePermission(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDeletePermission(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("权限ID无效")
-        
+        val id = ctx.requirePathLong("id", "权限ID无效")
         val result = permissionService.deletePermission(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("权限ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<StatusUpdateDto>(validate = true)
+        val id = ctx.requirePathLong("id", "权限ID无效")
+        val request = ctx.bodyAs<StatusUpdateDto>(validate = true)
         val result = permissionService.updatePermissionStatus(id, request.status)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleBatchDelete(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<BatchRequest>(validate = true)
+        val request = ctx.bodyAs<BatchRequest>(validate = true)
         val result = permissionService.batchDeletePermissions(request.ids)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-

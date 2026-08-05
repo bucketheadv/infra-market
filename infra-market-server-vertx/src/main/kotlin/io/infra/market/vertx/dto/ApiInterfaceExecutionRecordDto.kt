@@ -151,6 +151,12 @@ data class ApiInterfaceExecutionRecordQueryDto(
     var keyword: String? = null,
 
     /**
+     * 备注
+     * 支持模糊查询
+     */
+    var remark: String? = null,
+
+    /**
      * 执行人ID
      * 精确匹配查询
      */

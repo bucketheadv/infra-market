@@ -59,6 +59,10 @@ class ApiInterfaceExecutionRecordDao : ServiceImpl<ApiInterfaceExecutionRecordMa
                     ApiInterfaceExecutionRecord::remark.like(keyword)
                 )
             }
+
+            if (!queryDto.remark.isNullOrBlank()) {
+                condition = condition and ApiInterfaceExecutionRecord::remark.like("%${queryDto.remark}%")
+            }
             
             if (queryDto.executorId != null) {
                 condition = condition and ApiInterfaceExecutionRecord::executorId.eq(queryDto.executorId)

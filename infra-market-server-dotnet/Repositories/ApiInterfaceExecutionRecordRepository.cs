@@ -31,6 +31,12 @@ public class ApiInterfaceExecutionRecordRepository(ApplicationDbContext context)
                 (r.Remark != null && EF.Functions.Like(r.Remark, keyword)));
         }
 
+        if (!string.IsNullOrEmpty(query.Remark))
+        {
+            queryable = queryable.Where(r =>
+                r.Remark != null && EF.Functions.Like(r.Remark, $"%{query.Remark}%"));
+        }
+
         if (query.ExecutorId.HasValue)
         {
             queryable = queryable.Where(r => r.ExecutorId == query.ExecutorId);

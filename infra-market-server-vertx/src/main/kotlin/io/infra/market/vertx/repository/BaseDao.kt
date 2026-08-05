@@ -100,29 +100,31 @@ abstract class BaseDao(protected val pool: Pool) {
     suspend fun <T> withTransaction(
         block: suspend (SqlConnection) -> T
     ): T {
-        return pool.withTransaction { connection: SqlConnection? ->
+        // 对齐 Vert.x：withTransaction 返回 Future<T?>，await 后再收窄为业务侧 T
+        val result = pool.withTransaction { connection ->
             executeInTransaction(connection, block)
         }.awaitForResult()
+        @Suppress("UNCHECKED_CAST")
+        return result as T
     }
     
     /**
      * 在已有事务上下文中执行 suspend 函数
      * 
-     * @param connection 数据库连接
+     * @param connection 数据库连接（由 Pool.withTransaction 提供，非空）
      * @param block 执行块
-     * @return Future 结果
+     * @return Future 结果（对齐 Vert.x 的 Future<T?>）
      */
     fun <T> executeInTransaction(
-        connection: SqlConnection?,
+        connection: SqlConnection,
         block: suspend (SqlConnection) -> T
-    ): Future<T> {
+    ): Future<T?> {
         return Future.future { promise ->
             // 使用 CoroutineScope 配合 Dispatchers.IO 在 IO 线程池中执行协程，避免阻塞 event loop
             // 这种方式比 GlobalScope 更安全，因为可以控制协程的生命周期
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-                    val result = block(connection!!)
-                    promise.complete(result)
+                    promise.complete(block(connection))
                 } catch (e: Exception) {
                     promise.fail(e)
                 }

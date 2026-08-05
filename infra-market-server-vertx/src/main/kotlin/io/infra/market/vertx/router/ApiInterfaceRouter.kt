@@ -6,12 +6,13 @@ import io.infra.market.vertx.dto.ApiExecuteRequestDto
 import io.infra.market.vertx.dto.ApiInterfaceFormDto
 import io.infra.market.vertx.dto.ApiInterfaceQueryDto
 import io.infra.market.vertx.dto.MostUsedInterfacesQueryDto
+import io.infra.market.vertx.extensions.bodyAs
+import io.infra.market.vertx.extensions.coroutineHandler
+import io.infra.market.vertx.extensions.queryParamsTo
+import io.infra.market.vertx.extensions.requirePathLong
 import io.infra.market.vertx.middleware.AuthMiddleware
 import io.infra.market.vertx.service.ApiInterfaceService
 import io.infra.market.vertx.util.ResponseUtil
-import io.infra.market.vertx.extensions.coroutineHandler
-import io.infra.market.vertx.extensions.mapTo
-import io.infra.market.vertx.extensions.queryParamsTo
 import io.vertx.core.Vertx
 import io.vertx.ext.web.Router
 import io.vertx.ext.web.RoutingContext
@@ -56,61 +57,46 @@ class ApiInterfaceRouter @Inject constructor(
     }
     
     private suspend fun handleDetail(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
+        val id = ctx.requirePathLong("id", "接口ID无效")
         val result = apiInterfaceService.detail(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCreate(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ApiInterfaceFormDto>(validate = true)
+        val form = ctx.bodyAs<ApiInterfaceFormDto>(validate = true)
         val result = apiInterfaceService.create(form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdate(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
-        val body = ctx.body().asJsonObject()
-        val form = body.mapTo<ApiInterfaceFormDto>(validate = true)
+        val id = ctx.requirePathLong("id", "接口ID无效")
+        val form = ctx.bodyAs<ApiInterfaceFormDto>(validate = true)
         val result = apiInterfaceService.update(id, form)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleDelete(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
+        val id = ctx.requirePathLong("id", "接口ID无效")
         val result = apiInterfaceService.delete(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleUpdateStatus(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
+        val id = ctx.requirePathLong("id", "接口ID无效")
         val status = ctx.queryParams().get("status")?.toIntOrNull() ?: 1
-        
         val result = apiInterfaceService.updateStatus(id, status)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleCopy(ctx: RoutingContext) {
-        val id = ctx.pathParam("id").toLongOrNull()
-            ?: throw IllegalArgumentException("接口ID无效")
-        
+        val id = ctx.requirePathLong("id", "接口ID无效")
         val result = apiInterfaceService.copy(id)
         ResponseUtil.sendResponse(ctx, result)
     }
     
     private suspend fun handleExecute(ctx: RoutingContext) {
-        val body = ctx.body().asJsonObject()
-        val request = body.mapTo<ApiExecuteRequestDto>(validate = true)
+        val request = ctx.bodyAs<ApiExecuteRequestDto>(validate = true)
         val result = apiInterfaceService.execute(request, ctx)
         ResponseUtil.sendResponse(ctx, result)
     }
 }
-
