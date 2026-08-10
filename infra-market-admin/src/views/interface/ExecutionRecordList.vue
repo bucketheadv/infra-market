@@ -143,7 +143,7 @@
                 size="small" 
                 class="action-btn execute-btn"
                 :icon="PlayCircleOutlined"
-                @click="handleGoToExecute(record.interfaceId)"
+                @click="handleGoToExecute(record)"
               >
                 执行
               </ThemeButton>
@@ -171,7 +171,7 @@
             v-if="selectedRecord?.interfaceId"
             variant="primary"
             :icon="PlayCircleOutlined"
-            @click="handleGoToExecute(selectedRecord.interfaceId)"
+            @click="handleGoToExecute(selectedRecord)"
             class="go-to-execute-btn"
           >
             跳转到执行
@@ -763,9 +763,12 @@ const handleViewDetail = async (record: ApiInterfaceExecutionRecord) => {
 }
 
 // 跳转到执行页
-const handleGoToExecute = (interfaceId: number) => {
-  if (interfaceId) {
-    router.push(`/tools/interface/${interfaceId}/execute`)
+const handleGoToExecute = (record: ApiInterfaceExecutionRecord) => {
+  if (record.interfaceId) {
+    router.push({
+      path: `/tools/interface/${record.interfaceId}/execute`,
+      query: { executionRecordId: String(record.id) }
+    })
     // 如果弹窗打开，关闭弹窗
     if (detailVisible.value) {
       detailVisible.value = false

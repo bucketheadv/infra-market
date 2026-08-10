@@ -1238,6 +1238,7 @@ onMounted(async () => {
   if (interfaceId) {
     await loadInterfaceData()
     await loadExecutionRecords()
+    await restoreParamsFromExecutionRecord()
   } else {
     message.error('接口ID不存在')
     router.back()
@@ -1307,6 +1308,26 @@ const initializeFormData = () => {
     }
   })
   
+}
+
+const restoreParamsFromExecutionRecord = async () => {
+  const recordId = Number(route.query.executionRecordId)
+  if (!Number.isInteger(recordId) || recordId <= 0) return
+
+  try {
+    const response = await executionRecordApi.getById(recordId)
+    const record = response.data
+    if (!record || record.interfaceId !== Number(interfaceId)) {
+      message.warning('执行记录与当前接口不匹配，未恢复参数')
+      return
+    }
+
+    fillExecuteFormFromRecord(record)
+    message.success('已恢复该条执行日志的请求参数')
+  } catch (error) {
+    console.error('恢复执行日志参数失败:', error)
+    message.error('执行日志参数恢复失败')
+  }
 }
 
 // 返回上一页
@@ -2219,34 +2240,7 @@ const handleFillParamsFromRecord = () => {
   }
   
   try {
-    // 解析并填充 URL 参数
-    if (selectedRecord.value.requestParams) {
-      const params = JSON.parse(selectedRecord.value.requestParams)
-      Object.keys(params).forEach(key => {
-        executeForm.params[key] = params[key]
-      })
-    }
-    
-    // 解析并填充 Header 参数
-    if (selectedRecord.value.requestHeaders) {
-      const headers = JSON.parse(selectedRecord.value.requestHeaders)
-      Object.keys(headers).forEach(key => {
-        executeForm.headers[key] = headers[key]
-      })
-    }
-    
-    // 解析并填充 Body 参数
-    if (selectedRecord.value.requestBody) {
-      const bodyParams = JSON.parse(selectedRecord.value.requestBody)
-      Object.keys(bodyParams).forEach(key => {
-        executeForm.bodyParams[key] = bodyParams[key]
-      })
-    }
-    
-    // 填充备注
-    if (selectedRecord.value.remark) {
-      executeForm.remark = selectedRecord.value.remark
-    }
+    fillExecuteFormFromRecord(selectedRecord.value)
     
     // 切换到执行标签页
     mainActiveTab.value = 'execute'
@@ -2257,6 +2251,20 @@ const handleFillParamsFromRecord = () => {
     console.error('填充参数失败:', error)
     message.error('参数填充失败，请检查记录数据格式')
   }
+}
+
+const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
+  const assignPayload = (payload: string | undefined, target: Record<string, any>) => {
+    if (!payload) return
+    const values = JSON.parse(payload)
+    if (!values || typeof values !== 'object' || Array.isArray(values)) return
+    Object.assign(target, values)
+  }
+
+  assignPayload(record.requestParams, executeForm.params)
+  assignPayload(record.requestHeaders, executeForm.headers)
+  assignPayload(record.requestBody, executeForm.bodyParams)
+  executeForm.remark = record.remark || ''
 }
 </script>
 
