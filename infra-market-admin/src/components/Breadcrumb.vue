@@ -458,4 +458,95 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 :root.theme-red .breadcrumb :deep(.ant-breadcrumb-separator) {
   color: #ffadd2;
 }
+
+/* Page-level navigation, intentionally restrained rather than card-like. */
+.breadcrumb-container {
+  height: 48px;
+  padding: 0 0 0 12px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  box-shadow: none;
+}
+
+.breadcrumb-container::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--primary-color);
+}
+
+.breadcrumb {
+  color: #8b98a8;
+  font-size: 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+}
+
+.breadcrumb :deep(.ant-breadcrumb-separator) {
+  margin: 0 7px;
+  color: #b5c0ce;
+  font-size: 11px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 20px;
+}
+
+.breadcrumb :deep(.ant-breadcrumb-item) {
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 20px;
+}
+
+.breadcrumb :deep(.ant-breadcrumb-link) {
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 20px;
+}
+
+.breadcrumb-link,
+.breadcrumb-text,
+.breadcrumb-current {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.35;
+  height: 20px;
+  align-items: center;
+}
+
+.breadcrumb-link {
+  color: #718198;
+}
+
+.breadcrumb-link:hover {
+  color: var(--primary-color);
+  background: transparent;
+}
+
+.breadcrumb-text {
+  color: #718198;
+}
+
+.breadcrumb-current {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.breadcrumb-icon {
+  color: var(--primary-color);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+}
 </style>

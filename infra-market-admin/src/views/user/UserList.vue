@@ -93,21 +93,15 @@
               >
                 编辑
               </ThemeButton>
-              <a-popconfirm
-                title="确定要重置该用户的密码吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleResetPassword(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn reset-btn"
+                :icon="KeyOutlined"
+                @click="confirmResetPassword(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn reset-btn"
-                  :icon="KeyOutlined"
-                >
-                  重置密码
-                </ThemeButton>
-              </a-popconfirm>
+                重置密码
+              </ThemeButton>
               <ThemeButton
                 variant="ghost"
                 size="small"
@@ -118,21 +112,15 @@
               >
                 {{ record.status === 'active' ? '禁用' : '启用' }}
               </ThemeButton>
-              <a-popconfirm
-                title="确定要删除这个用户吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -158,6 +146,7 @@ import {
 import { userApi } from '@/api/user'
 import { roleApi } from '@/api/role'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 import type { User, Role, PageParams } from '@/types'
 
 const router = useRouter()
@@ -363,6 +352,18 @@ const handleDelete = async (record: User) => {
     fetchUsers()
   } catch (error: any) {
     message.error(error.message || '删除失败')
+  }
+}
+
+const confirmResetPassword = async (record: User) => {
+  if (await showConfirm({ title: '确认重置用户密码', description: '系统将生成新密码，请在操作后妥善保存。', subject: record.username, confirmText: '确认重置', kind: 'warning' })) {
+    await handleResetPassword(record)
+  }
+}
+
+const confirmDelete = async (record: User) => {
+  if (await showConfirm({ title: '确认删除用户', description: '删除后将无法恢复该用户及其关联数据。', subject: record.username, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
   }
 }
 

@@ -10,15 +10,16 @@
           <div class="header-subtitle">{{ interfaceData?.name || '接口测试' }}</div>
         </div>
         <div class="header-actions">
-          <ThemeButton 
-            variant="secondary"
-            size="small"
-            :icon="EditOutlined"
-            @click="handleEdit"
-            class="edit-btn"
-          >
-            编辑接口
-          </ThemeButton>
+          <a-tooltip title="编辑接口">
+            <ThemeButton
+              variant="secondary"
+              size="small"
+              :icon="EditOutlined"
+              aria-label="编辑接口"
+              @click="handleEdit"
+              class="edit-btn"
+            />
+          </a-tooltip>
         </div>
       </div>
     </div>
@@ -29,7 +30,7 @@
         <div class="form-section">
           <div class="section-header">
             <div class="section-icon">
-              <span>📋</span>
+              <ProfileOutlined />
             </div>
             <div class="section-title">接口基本信息</div>
           </div>
@@ -38,45 +39,60 @@
             <a-spin size="large" />
           </div>
           <div v-else-if="interfaceData" class="interface-info">
-            <a-descriptions :column="2" :bordered="false" size="small">
-              <a-descriptions-item label="接口名称">
-                <span class="info-value">{{ interfaceData.name }}</span>
-              </a-descriptions-item>
-              <a-descriptions-item label="请求方法">
-                <a-tag :color="getMethodColor(interfaceData.method)" class="method-tag">
-                  {{ interfaceData.method }}
-                </a-tag>
-              </a-descriptions-item>
-              <a-descriptions-item label="请求URL" :span="2">
-                <code class="url-text">{{ interfaceData.url }}</code>
-              </a-descriptions-item>
-              <a-descriptions-item label="接口描述" :span="2">
-                <span class="description-text">{{ interfaceData.description || '暂无描述' }}</span>
-              </a-descriptions-item>
-              <a-descriptions-item v-if="interfaceData.postType" label="POST类型">
-                <a-tag color="blue" class="post-type-tag">{{ getPostTypeLabel(interfaceData.postType) }}</a-tag>
-              </a-descriptions-item>
-              <a-descriptions-item v-if="interfaceData.environment" label="接口环境">
-                <a-tag :color="getTagColor(interfaceData.environment)" class="tag-tag">{{ getTagLabel(interfaceData.environment) }}</a-tag>
-              </a-descriptions-item>
-              <a-descriptions-item label="状态">
-                <a-tag :color="interfaceData.status === 1 ? 'green' : 'red'" class="status-tag">
-                  {{ interfaceData.status === 1 ? '启用' : '禁用' }}
-                </a-tag>
-              </a-descriptions-item>
-              <a-descriptions-item v-if="interfaceData.timeout" label="超时时间">
-                <span class="timeout-text">{{ formatTimeout(interfaceData.timeout) }}</span>
-              </a-descriptions-item>
-              <a-descriptions-item v-if="interfaceData.valuePath" label="取值路径">
-                <code class="value-path-text">{{ interfaceData.valuePath }}</code>
-              </a-descriptions-item>
-              <a-descriptions-item label="创建时间">
-                <span class="time-text">{{ formatDateTime(interfaceData.createTime) }}</span>
-              </a-descriptions-item>
-              <a-descriptions-item label="更新时间">
-                <span class="time-text">{{ formatDateTime(interfaceData.updateTime) }}</span>
-              </a-descriptions-item>
-            </a-descriptions>
+            <table class="interface-info-table">
+              <tbody>
+                <tr>
+                  <th scope="row">接口名称</th>
+                  <td><span class="info-value">{{ interfaceData.name }}</span></td>
+                  <th scope="row">请求方法</th>
+                  <td>
+                    <a-tag :color="getMethodColor(interfaceData.method)" class="method-tag">
+                      {{ interfaceData.method }}
+                    </a-tag>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">请求 URL</th>
+                  <td colspan="3"><code class="url-text">{{ interfaceData.url }}</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">接口描述</th>
+                  <td colspan="3"><span class="description-text">{{ interfaceData.description || '暂无描述' }}</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">POST 类型</th>
+                  <td>
+                    <a-tag v-if="interfaceData.postType" color="blue" class="post-type-tag">{{ getPostTypeLabel(interfaceData.postType) }}</a-tag>
+                    <span v-else class="text-muted">-</span>
+                  </td>
+                  <th scope="row">接口环境</th>
+                  <td>
+                    <a-tag v-if="interfaceData.environment" :color="getTagColor(interfaceData.environment)" class="tag-tag">{{ getTagLabel(interfaceData.environment) }}</a-tag>
+                    <span v-else class="text-muted">-</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">状态</th>
+                  <td>
+                    <a-tag :color="interfaceData.status === 1 ? 'green' : 'red'" class="status-tag">
+                      {{ interfaceData.status === 1 ? '启用' : '禁用' }}
+                    </a-tag>
+                  </td>
+                  <th scope="row">超时时间</th>
+                  <td><span class="timeout-text">{{ interfaceData.timeout ? formatTimeout(interfaceData.timeout) : '-' }}</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">取值路径</th>
+                  <td><code v-if="interfaceData.valuePath" class="value-path-text">{{ interfaceData.valuePath }}</code><span v-else class="text-muted">-</span></td>
+                  <th scope="row">创建时间</th>
+                  <td><span class="time-text">{{ formatDateTime(interfaceData.createTime) }}</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">更新时间</th>
+                  <td colspan="3"><span class="time-text">{{ formatDateTime(interfaceData.updateTime) }}</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -86,7 +102,7 @@
           <a-tab-pane key="execute">
             <template #tab>
               <span class="tab-content">
-                <span class="tab-icon">🚀</span>
+                <RocketOutlined class="tab-icon" />
                 <span>接口执行</span>
               </span>
             </template>
@@ -96,7 +112,7 @@
                 <div class="form-section">
                   <div class="section-header">
                     <div class="section-icon">
-                      <span>⚙️</span>
+                      <SlidersOutlined />
                     </div>
                     <div class="section-title">参数配置</div>
                   </div>
@@ -141,7 +157,7 @@
                                       @click.stop="openCodeEditor(param, 'params')"
                                     >
                                       <template #icon>
-                                        <span>📝</span>
+                                        <ProfileOutlined />
                                       </template>
                                       编辑
                                     </ThemeButton>
@@ -199,7 +215,7 @@
                                       @click.stop="openCodeEditor(param, 'headers')"
                                     >
                                       <template #icon>
-                                        <span>📝</span>
+                                        <ProfileOutlined />
                                       </template>
                                       编辑
                                     </ThemeButton>
@@ -257,7 +273,7 @@
                                       @click.stop="openCodeEditor(param, 'bodyParams')"
                                     >
                                       <template #icon>
-                                        <span>📝</span>
+                                        <ProfileOutlined />
                                       </template>
                                       编辑
                                     </ThemeButton>
@@ -308,7 +324,7 @@
                 <div class="form-section">
                   <div class="section-header">
                     <div class="section-icon">
-                      <span>📊</span>
+                      <BarChartOutlined />
                     </div>
                     <div class="section-title">执行结果</div>
                   </div>
@@ -326,7 +342,21 @@
                     </div>
                   </div>
                   <div v-else-if="!executeResult" class="no-result">
-                    <a-empty description="点击执行按钮开始测试接口" />
+                    <div class="result-empty-state">
+                      <div class="result-empty-icon"><BarChartOutlined /></div>
+                      <div class="result-empty-title">等待执行</div>
+                      <div class="result-empty-description">执行后将在此展示响应结果</div>
+                      <ThemeButton
+                        variant="primary"
+                        size="small"
+                        :icon="PlayCircleOutlined"
+                        :disabled="interfaceData?.status !== 1"
+                        @click="handleExecute"
+                        class="result-empty-action"
+                      >
+                        执行接口
+                      </ThemeButton>
+                    </div>
                   </div>
                   <div v-else>
                     <a-tabs v-model:activeKey="activeTab">
@@ -353,7 +383,8 @@
                                   :class="{ 'readonly-active': extractedValueReadonly }"
                                 >
                                   <template #icon>
-                                    <span>{{ extractedValueReadonly ? '🔒' : '🔓' }}</span>
+                                      <LockOutlined v-if="extractedValueReadonly" />
+                                      <EditOutlined v-else />
                                   </template>
                                   {{ extractedValueReadonly ? '只读' : '编辑' }}
                                 </ThemeButton>
@@ -365,7 +396,7 @@
                                     class="copy-btn"
                                   >
                                     <template #icon>
-                                      <span>📋</span>
+                                      <CopyOutlined />
                                     </template>
                                     拷贝
                                   </ThemeButton>
@@ -376,7 +407,7 @@
                                     class="copy-btn"
                                   >
                                     <template #icon>
-                                      <span>🗜️</span>
+                                      <FileZipOutlined />
                                     </template>
                                     拷贝压缩
                                   </ThemeButton>
@@ -396,7 +427,7 @@
                                   lineNumbers: 'on',
                                   folding: false,
                                   fontSize: 10,
-                                  fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                                  fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                                   lineHeight: 16,
                                   readOnly: extractedValueReadonly
                                 }"
@@ -416,7 +447,8 @@
                                     :class="{ 'readonly-active': responseBodyReadonly }"
                                   >
                                     <template #icon>
-                                      <span>{{ responseBodyReadonly ? '🔒' : '🔓' }}</span>
+                                      <LockOutlined v-if="responseBodyReadonly" />
+                                      <EditOutlined v-else />
                                     </template>
                                     {{ responseBodyReadonly ? '只读' : '编辑' }}
                                   </ThemeButton>
@@ -428,7 +460,7 @@
                                       class="copy-btn"
                                     >
                                       <template #icon>
-                                        <span>📋</span>
+                                        <CopyOutlined />
                                       </template>
                                       拷贝
                                     </ThemeButton>
@@ -439,7 +471,7 @@
                                       class="copy-btn"
                                     >
                                       <template #icon>
-                                        <span>🗜️</span>
+                                        <FileZipOutlined />
                                       </template>
                                       拷贝压缩
                                     </ThemeButton>
@@ -459,7 +491,7 @@
                               <CodeEditor
                                 v-model="responseBodyContent"
                                 :readonly="responseBodyReadonly"
-                                :height="400"
+                                :height="getResponseEditorHeight(responseBodyContent)"
                                 :language="detectResponseLanguage(executeResult.body)"
                                 :options="{
                                   minimap: { enabled: true },
@@ -468,7 +500,7 @@
                                   lineNumbers: 'on',
                                   folding: true,
                                   fontSize: 10,
-                                  fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                                  fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                                   lineHeight: 16,
                                   readOnly: responseBodyReadonly,
                                   renderLineHighlight: 'gutter',
@@ -493,7 +525,14 @@
                       </a-tab-pane>
                       <a-tab-pane key="headers" tab="响应头">
                         <div class="headers-container">
-                          <pre>{{ formatHeaders(executeResult.headers) }}</pre>
+                          <table class="response-headers-table">
+                            <tbody>
+                              <tr v-for="header in getHeaderEntries(executeResult.headers)" :key="header.name">
+                                <th scope="row">{{ header.name }}</th>
+                                <td>{{ header.value }}</td>
+                              </tr>
+                            </tbody>
+                          </table>
                         </div>
                       </a-tab-pane>
                       <a-tab-pane v-if="executeResult.error" key="error" tab="错误信息">
@@ -512,14 +551,14 @@
           <a-tab-pane key="records">
             <template #tab>
               <span class="tab-content">
-                <span class="tab-icon">📋</span>
+                <HistoryOutlined class="tab-icon" />
                 <span>执行记录</span>
               </span>
             </template>
             <div class="form-section">
               <div class="section-header">
                 <div class="section-icon">
-                  <span>📋</span>
+                  <HistoryOutlined />
                 </div>
                 <div class="section-title">执行记录</div>
                 <div class="section-actions">
@@ -660,21 +699,26 @@
     <!-- 执行记录详情弹窗 -->
     <a-modal
       v-model:open="recordDetailVisible"
-      title="执行记录详情"
-      width="80%"
+      width="960px"
       class="record-detail-modal"
     >
+      <template #title>
+        <span class="record-modal-title">
+          <HistoryOutlined />
+          执行记录详情
+        </span>
+      </template>
       <template #footer>
         <div class="modal-footer-content">
           <ThemeButton
             variant="primary"
             size="medium"
             @click="handleFillParamsFromRecord"
-            class="fill-params-btn"
-          >
-            <template #icon>
-              <span>📝</span>
-            </template>
+          class="fill-params-btn"
+        >
+          <template #icon>
+              <ProfileOutlined />
+          </template>
             使用此配置填充参数
           </ThemeButton>
           <ThemeButton
@@ -688,41 +732,49 @@
         </div>
       </template>
       <div v-if="selectedRecord" class="record-detail-content">
-        <a-descriptions :column="2" :bordered="true" size="small">
-          <a-descriptions-item label="执行ID">
-            {{ selectedRecord.id }}
-          </a-descriptions-item>
-          <a-descriptions-item label="执行人">
-            {{ selectedRecord.executorName }}
-          </a-descriptions-item>
-          <a-descriptions-item label="执行状态">
-            <a-tag :color="selectedRecord.success ? 'green' : 'red'">
-              {{ selectedRecord.success ? '成功' : '失败' }}
-            </a-tag>
-          </a-descriptions-item>
-          <a-descriptions-item label="响应状态码">
-            <a-tag v-if="selectedRecord.responseStatus" :color="getStatusColor(selectedRecord.responseStatus)">
-              {{ selectedRecord.responseStatus }}
-            </a-tag>
-            <span v-else class="text-muted">-</span>
-          </a-descriptions-item>
-          <a-descriptions-item label="执行时间">
-            <span v-if="selectedRecord.executionTime">{{ selectedRecord.executionTime }}ms</span>
-            <span v-else class="text-muted">-</span>
-          </a-descriptions-item>
-          <a-descriptions-item label="客户端IP">
-            {{ selectedRecord.clientIp || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item label="执行时间" :span="2">
-            {{ selectedRecord.createTime || '暂无' }}
-          </a-descriptions-item>
-          <a-descriptions-item v-if="selectedRecord.remark" label="备注" :span="2">
-            <div class="remark-content">{{ selectedRecord.remark }}</div>
-          </a-descriptions-item>
-          <a-descriptions-item v-if="selectedRecord.errorMessage" label="错误信息" :span="2">
-            <div class="error-message">{{ selectedRecord.errorMessage }}</div>
-          </a-descriptions-item>
-        </a-descriptions>
+        <table class="record-summary-table">
+          <tbody>
+            <tr>
+              <th scope="row">执行ID</th>
+              <td>{{ selectedRecord.id }}</td>
+              <th scope="row">执行人</th>
+              <td>{{ selectedRecord.executorName || '-' }}</td>
+            </tr>
+            <tr>
+              <th scope="row">执行状态</th>
+              <td>
+                <a-tag :color="selectedRecord.success ? 'green' : 'red'">
+                  {{ selectedRecord.success ? '成功' : '失败' }}
+                </a-tag>
+              </td>
+              <th scope="row">响应状态码</th>
+              <td>
+                <a-tag v-if="selectedRecord.responseStatus" :color="getStatusColor(selectedRecord.responseStatus)">
+                  {{ selectedRecord.responseStatus }}
+                </a-tag>
+                <span v-else class="text-muted">-</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">执行耗时</th>
+              <td>{{ selectedRecord.executionTime ? `${selectedRecord.executionTime}ms` : '-' }}</td>
+              <th scope="row">客户端IP</th>
+              <td>{{ selectedRecord.clientIp || '-' }}</td>
+            </tr>
+            <tr>
+              <th scope="row">创建时间</th>
+              <td colspan="3">{{ selectedRecord.createTime || '暂无' }}</td>
+            </tr>
+            <tr v-if="selectedRecord.remark">
+              <th scope="row">备注</th>
+              <td colspan="3">{{ selectedRecord.remark }}</td>
+            </tr>
+            <tr v-if="selectedRecord.errorMessage">
+              <th scope="row">错误信息</th>
+              <td colspan="3"><div class="error-message">{{ selectedRecord.errorMessage }}</div></td>
+            </tr>
+          </tbody>
+        </table>
 
         <a-tabs v-model:activeKey="detailActiveTab" class="detail-tabs">
           <a-tab-pane key="request" tab="请求参数">
@@ -751,7 +803,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -795,7 +847,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -839,7 +891,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -883,7 +935,8 @@
                         :class="{ 'readonly-active': recordExtractedValueReadonly }"
                       >
                         <template #icon>
-                          <span>{{ recordExtractedValueReadonly ? '🔒' : '🔓' }}</span>
+                          <LockOutlined v-if="recordExtractedValueReadonly" />
+                          <EditOutlined v-else />
                         </template>
                         {{ recordExtractedValueReadonly ? '只读' : '编辑' }}
                       </ThemeButton>
@@ -895,7 +948,7 @@
                           class="copy-btn"
                         >
                           <template #icon>
-                            <span>📋</span>
+                            <CopyOutlined />
                           </template>
                           拷贝
                         </ThemeButton>
@@ -906,7 +959,7 @@
                           class="copy-btn"
                         >
                           <template #icon>
-                            <span>🗜️</span>
+                            <FileZipOutlined />
                           </template>
                           拷贝压缩
                         </ThemeButton>
@@ -917,11 +970,11 @@
                     <CodeEditor
                       v-model="recordExtractedValueContent"
                       :readonly="recordExtractedValueReadonly"
-                      :height="300"
+                      :height="getResponseEditorHeight(recordExtractedValueContent)"
                       :language="detectResponseLanguage(recordExtractedValue)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: false },
                         readOnly: recordExtractedValueReadonly
@@ -948,7 +1001,8 @@
                           :class="{ 'readonly-active': recordResponseBodyReadonly }"
                         >
                           <template #icon>
-                            <span>{{ recordResponseBodyReadonly ? '🔒' : '🔓' }}</span>
+                            <LockOutlined v-if="recordResponseBodyReadonly" />
+                            <EditOutlined v-else />
                           </template>
                           {{ recordResponseBodyReadonly ? '只读' : '编辑' }}
                         </ThemeButton>
@@ -960,7 +1014,7 @@
                             class="copy-btn"
                           >
                             <template #icon>
-                              <span>📋</span>
+                              <CopyOutlined />
                             </template>
                             拷贝
                           </ThemeButton>
@@ -971,7 +1025,7 @@
                             class="copy-btn"
                           >
                             <template #icon>
-                              <span>🗜️</span>
+                              <FileZipOutlined />
                             </template>
                             拷贝压缩
                           </ThemeButton>
@@ -993,11 +1047,11 @@
                     <CodeEditor
                       v-model="recordResponseBodyContent"
                       :readonly="recordResponseBodyReadonly"
-                      :height="300"
+                      :height="getResponseEditorHeight(recordResponseBodyContent)"
                       :language="detectResponseLanguage(selectedRecord.responseBody)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: true },
                         readOnly: recordResponseBodyReadonly
@@ -1015,7 +1069,7 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18
                   }"
                 />
@@ -1034,12 +1088,13 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, onUnmounted, h } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { message, Modal } from 'ant-design-vue'
-import { PlayCircleOutlined, CloseOutlined, QuestionCircleOutlined, ReloadOutlined, EyeOutlined, EditOutlined, DownOutlined, UpOutlined } from '@ant-design/icons-vue'
+import { message } from 'ant-design-vue'
+import { BarChartOutlined, CloseOutlined, CopyOutlined, DownOutlined, EditOutlined, EyeOutlined, FileZipOutlined, HistoryOutlined, LockOutlined, PlayCircleOutlined, ProfileOutlined, QuestionCircleOutlined, ReloadOutlined, RocketOutlined, SlidersOutlined, UpOutlined } from '@ant-design/icons-vue'
 import { interfaceApi, executionRecordApi, POST_TYPES, TAGS, type ApiInterface, type ApiParam, type ApiExecuteRequest, type ApiExecuteResponse, type ApiInterfaceExecutionRecord, type ApiInterfaceExecutionRecordQuery } from '@/api/interface'
 import ThemeButton from '@/components/ThemeButton.vue'
 import CodeEditor from '@/components/CodeEditor.vue'
 import CodeEditorModal from '@/components/CodeEditorModal.vue'
+import { showConfirm } from '@/composables/useConfirm'
 
 const route = useRoute()
 const router = useRouter()
@@ -1269,49 +1324,13 @@ const handleEdit = () => {
 }
 
 // 显示生产环境确认弹窗
-const showProductionConfirm = (): Promise<boolean> => {
-  return new Promise((resolve) => {
-    Modal.confirm({
-      title: '⚠️ 生产环境接口执行确认',
-      content: h('div', { style: 'line-height: 1.6;' }, [
-        h('div', { 
-          style: 'background: #fff2f0; border: 1px solid #ffccc7; border-radius: 6px; padding: 12px; margin-bottom: 16px;' 
-        }, [
-          h('p', { 
-            style: 'margin: 0 0 8px 0; color: #ff4d4f; font-weight: 600; font-size: 14px;' 
-          }, '⚠️ 您即将执行生产环境的接口！'),
-          h('p', { 
-            style: 'margin: 0; color: #d4380d; font-size: 13px;' 
-          }, '此操作可能对生产环境造成影响，请谨慎操作。')
-        ]),
-        h('div', { style: 'margin-bottom: 12px;' }, [
-          h('p', { 
-            style: 'margin: 0 0 8px 0; font-weight: 500; color: #262626;' 
-          }, '接口信息：'),
-          h('div', { style: 'background: #fafafa; padding: 8px 12px; border-radius: 4px; font-size: 13px;' }, [
-            h('div', { style: 'margin-bottom: 4px;' }, `接口名称：${interfaceData.value?.name || '未知'}`),
-            h('div', { style: 'margin-bottom: 4px;' }, `请求方法：${interfaceData.value?.method || '未知'}`),
-            h('div', { style: 'word-break: break-all;' }, `请求URL：${interfaceData.value?.url || '未知'}`)
-          ])
-        ]),
-        h('p', { 
-          style: 'margin: 0; color: #ff4d4f; font-weight: 500; text-align: center;' 
-        }, '请确认您了解执行此接口可能对生产环境造成的影响！')
-      ]),
-      okText: '确认执行',
-      cancelText: '取消',
-      okType: 'danger',
-      centered: true,
-      width: 520,
-      onOk() {
-        resolve(true)
-      },
-      onCancel() {
-        resolve(false)
-      }
-    })
-  })
-}
+const showProductionConfirm = (): Promise<boolean> => showConfirm({
+  title: '执行生产环境接口？',
+  description: `接口：${interfaceData.value?.name || '未知'}\n${interfaceData.value?.method || '未知'} ${interfaceData.value?.url || '未知'}\n该操作可能影响生产环境，请确认后继续。`,
+  subject: interfaceData.value?.name || '生产环境接口',
+  confirmText: '确认执行',
+  kind: 'warning'
+})
 
 // 开始倒计时
 const startCountdown = (timeout: number) => {
@@ -1599,7 +1618,7 @@ const getCodeEditorProps = (param: ApiParam) => {
         lineNumbers: 'on' as const,
         folding: true,
         fontSize: 16,
-        fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
         lineHeight: 24,
         readOnly: false
       }
@@ -1623,6 +1642,13 @@ const formatHeaders = (headers: Record<string, string>) => {
   return Object.entries(headers)
     .map(([key, value]) => `${key}: ${value}`)
     .join('\n')
+}
+
+const getHeaderEntries = (headers?: Record<string, unknown>) => {
+  return Object.entries(headers || {}).map(([name, value]) => ({
+    name,
+    value: String(value ?? '')
+  }))
 }
 
 // 检测响应语言
@@ -2074,6 +2100,11 @@ const formatJson = (jsonString: string | undefined): string => {
   }
 }
 
+const getResponseEditorHeight = (content?: string) => {
+  const lineCount = Math.max(1, content?.split('\n').length || 1)
+  return Math.min(400, Math.max(96, lineCount * 16 + 24))
+}
+
 // 获取状态码颜色
 const getStatusColor = (status: number): string => {
   if (status >= 200 && status < 300) return 'green'
@@ -2247,7 +2278,7 @@ const handleFillParamsFromRecord = () => {
   align-items: center;
   background: #fff;
   border-radius: 6px;
-  padding: 12px 16px;
+  padding: 8px 12px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   border: 1px solid #f0f0f0;
 }
@@ -2318,20 +2349,20 @@ const handleFillParamsFromRecord = () => {
 }
 
 .section-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  background: linear-gradient(135deg, var(--primary-color, #1890ff), var(--secondary-color, #40a9ff));
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary-color) 12%, white);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 6px;
-  box-shadow: 0 1px 3px var(--shadow-color, rgba(24, 144, 255, 0.12));
+  margin-right: 8px;
+  box-shadow: none;
 }
 
 .section-icon :deep(.anticon) {
-  font-size: 10px;
-  color: white;
+  font-size: 14px;
+  color: var(--primary-color);
 }
 
 .section-title {
@@ -2391,7 +2422,55 @@ const handleFillParamsFromRecord = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 200px;
+  min-height: 220px;
+  padding: 20px;
+}
+
+.result-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+  padding: 22px 20px 18px;
+  border: 1px dashed #cfdaea;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.result-empty-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary-color, #397ed7) 10%, #ffffff);
+  color: var(--primary-color, #397ed7);
+}
+
+.result-empty-icon :deep(.anticon) {
+  font-size: 18px;
+}
+
+.result-empty-title {
+  margin-top: 10px;
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.result-empty-description {
+  margin-top: 4px;
+  color: #8b98a8;
+  font-size: 12px;
+}
+
+.result-empty-action {
+  margin-top: 14px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
 }
 
 .executing-container {
@@ -2399,25 +2478,52 @@ const handleFillParamsFromRecord = () => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 200px;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 1px solid #bae6fd;
-  border-radius: 8px;
-  padding: 20px;
+  min-height: 220px;
+  padding: 22px 20px;
+  border: 1px dashed #cfdaea;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.executing-container :deep(.ant-spin-dot-item) {
+  background-color: var(--primary-color, #397ed7);
 }
 
 .executing-text {
-  margin-top: 16px;
-  font-size: 14px;
-  color: #0369a1;
-  font-weight: 500;
+  margin-top: 12px;
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
   text-align: center;
 }
 
 .timeout-countdown {
-  margin-top: 12px;
+  margin-top: 10px;
   width: 100%;
-  max-width: 300px;
+  max-width: 260px;
+}
+
+.countdown-alert {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.countdown-alert.ant-alert-info,
+.countdown-alert.ant-alert-warning,
+.countdown-alert.ant-alert-error {
+  border: 1px solid #dce4ef;
+  background: #f5f9ff;
+  animation: none;
+}
+
+.countdown-alert.ant-alert-warning {
+  border-color: #f1d7aa;
+  background: #fffaf1;
+}
+
+.countdown-alert.ant-alert-error {
+  border-color: #efc6c6;
+  background: #fff7f7;
 }
 
 .countdown-alert {
@@ -2474,14 +2580,20 @@ const handleFillParamsFromRecord = () => {
 }
 
 .param-row {
+  align-items: center;
   margin-bottom: 8px;
 }
 
+.param-row :deep(.ant-form-item) {
+  margin-bottom: 0;
+}
+
 .param-label {
+  min-height: 36px;
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   font-weight: 500;
   font-size: 12px;
   color: #333;
@@ -2726,10 +2838,11 @@ const handleFillParamsFromRecord = () => {
 
 .headers-container,
 .error-container {
-  padding: 16px;
-  border: 1px solid #d9d9d9;
-  border-radius: 6px;
-  background: #fafafa;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #ffffff;
   max-height: 300px;
   overflow-y: auto;
 }
@@ -2737,8 +2850,41 @@ const handleFillParamsFromRecord = () => {
 .headers-container pre,
 .error-container pre {
   margin: 0;
+  padding: 12px;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.response-headers-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #53657d;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 12px;
+}
+
+.response-headers-table th,
+.response-headers-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.response-headers-table tr:last-child th,
+.response-headers-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.response-headers-table th {
+  width: 34%;
+  background: #f8faff;
+  color: #718198;
+  font-weight: 600;
 }
 
 /* 代码编辑器输入样式 */
@@ -2747,46 +2893,60 @@ const handleFillParamsFromRecord = () => {
 }
 
 .code-editor-input :deep(.ant-input) {
-  font-family: Intel One Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
 }
 
 .code-preview-input {
+  height: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 10px;
+  border: 1px solid #dce4ef;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: none;
   cursor: pointer;
 }
 
 .code-preview-input :deep(.ant-input) {
-  background-color: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
+  height: 34px;
+  min-height: 0;
+  padding: 0 7px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
   color: #666;
-  font-family: Intel One Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
   font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease;
-  height: 32px;
-  padding: 4px 8px;
 }
 
 .code-preview-input :deep(.ant-input):hover {
-  border-color: #40a9ff;
+  border-color: transparent;
 }
 
 .code-preview-input :deep(.ant-input):focus {
-  border-color: #40a9ff;
+  border-color: transparent;
   box-shadow: none;
   outline: none;
 }
 
 .code-preview-input :deep(.ant-input-suffix) {
-  padding-right: 4px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 0;
 }
 
-.code-preview-input :deep(.ant-input-suffix .ant-btn) {
-  border-radius: 3px;
+.code-preview-input :deep(.theme-button) {
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 5px;
   font-size: 11px;
-  height: 24px;
-  padding: 0 8px;
-  line-height: 22px;
+  line-height: 1;
 }
 
 /* 基本信息样式 */
@@ -2889,6 +3049,74 @@ const handleFillParamsFromRecord = () => {
   padding: 8px 0;
 }
 
+.interface-info-table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #e1e8f2;
+  border-radius: 8px;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  background: #ffffff;
+  color: #34445a;
+  font-size: 13px;
+}
+
+.interface-info-table th,
+.interface-info-table td {
+  height: 40px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.interface-info-table tr:last-child th,
+.interface-info-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.interface-info-table th {
+  width: 12%;
+  background: #f8faff;
+  color: #8491a2;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.interface-info-table td {
+  width: 38%;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.interface-info-table th:not(:first-child) {
+  border-left: 1px solid #edf1f6;
+}
+
+.interface-info-table :deep(.ant-tag) {
+  margin: 0;
+}
+
+.interface-info-table .url-text {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid #dce8f7;
+  border-radius: 4px;
+  background: #f7fbff;
+  color: #397ed7;
+  font-size: 12px;
+}
+
+.interface-info-table .value-path-text {
+  padding: 2px 5px;
+  border-color: #f1d7aa;
+  border-radius: 4px;
+  background: #fffaf1;
+}
+
 .info-value {
   font-weight: 500;
   color: #333;
@@ -2898,7 +3126,7 @@ const handleFillParamsFromRecord = () => {
   background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
   padding: 6px 12px;
   border-radius: 6px;
-  font-family: "Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace;
   font-size: 13px;
   color: #1890ff;
   word-break: break-all;
@@ -2918,6 +3146,12 @@ const handleFillParamsFromRecord = () => {
   padding: 2px 8px;
 }
 
+.post-type-tag,
+.value-path-text,
+.value-path-badge {
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+}
+
 .time-text {
   color: #999;
   font-size: 13px;
@@ -2933,7 +3167,7 @@ const handleFillParamsFromRecord = () => {
   background: linear-gradient(135deg, #fff7e6 0%, #fffbe6 100%);
   padding: 2px 6px;
   border-radius: 3px;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
   font-size: 11px;
   color: #fa8c16;
   word-break: break-all;
@@ -3004,21 +3238,181 @@ const handleFillParamsFromRecord = () => {
 
 /* 执行记录详情弹窗样式 */
 .record-detail-modal :deep(.ant-modal-header) {
-  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-  border-bottom: 1px solid #f0f0f0;
+  min-height: 62px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e7edf5;
+  background: #ffffff;
+}
+
+.record-detail-modal :deep(.ant-modal-content) {
+  overflow: hidden;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 20px 54px rgba(32, 58, 95, 0.18);
+}
+
+.record-detail-modal :deep(.ant-modal-close) {
+  top: 20px;
+  color: #8b98a8;
+}
+
+.record-detail-modal :deep(.ant-modal-body) {
+  padding: 20px 22px 0;
+}
+
+.record-detail-modal :deep(.ant-modal-footer) {
+  margin-top: 0;
+  padding: 16px 22px 20px;
+  border-top: 1px solid #edf1f6;
+}
+
+.record-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #34445a;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.record-modal-title :deep(.anticon) {
+  color: var(--primary-color);
+  font-size: 16px;
+}
+
+.modal-footer-content {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .record-detail-content {
-  max-height: 70vh;
+  max-height: calc(80vh - 150px);
   overflow-y: auto;
+  padding-right: 2px;
+}
+
+.record-summary {
+  padding: 8px 12px 2px;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 16%, #dfe7f2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--primary-color) 4%, white);
+}
+
+.record-summary :deep(.ant-descriptions-row > th),
+.record-summary :deep(.ant-descriptions-row > td) {
+  padding-bottom: 7px;
+}
+
+.record-summary :deep(.ant-descriptions-item-container) {
+  align-items: center;
+}
+
+.record-summary :deep(.ant-descriptions-item-label) {
+  color: #8491a2;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 72px;
+  margin-inline-end: 10px;
+}
+
+.record-summary :deep(.ant-descriptions-item-content) {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.record-summary :deep(.ant-tag) {
+  margin: 0;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.record-summary-table {
+  width: 100%;
+  border: 1px solid #e1e8f2;
+  border-radius: 8px;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  background: #ffffff;
+  color: #34445a;
+  font-size: 13px;
+}
+
+.record-summary-table th,
+.record-summary-table td {
+  height: 38px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.record-summary-table tr:last-child th,
+.record-summary-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.record-summary-table th {
+  width: 13%;
+  background: #f8faff;
+  color: #8491a2;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.record-summary-table td {
+  width: 37%;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.record-summary-table th:not(:first-child) {
+  border-left: 1px solid #edf1f6;
+}
+
+.record-summary-table :deep(.ant-tag) {
+  margin: 0;
+  border-radius: 4px;
+  font-weight: 600;
 }
 
 .detail-tabs {
-  margin-top: 16px;
+  margin-top: 18px;
+}
+
+.detail-tabs :deep(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.detail-tabs :deep(.ant-tabs-tab) {
+  padding: 9px 2px;
+  color: #718198;
+  font-size: 13px;
+}
+
+.detail-tabs :deep(.ant-tabs-tab + .ant-tabs-tab) {
+  margin-left: 28px;
+}
+
+.detail-tabs :deep(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--primary-color);
+  font-weight: 650;
+}
+
+.detail-tabs :deep(.ant-tabs-ink-bar) {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary-color);
 }
 
 .detail-content {
-  padding: 16px 0;
+  padding: 18px 0 2px;
 }
 
 .param-section {
@@ -3027,7 +3421,7 @@ const handleFillParamsFromRecord = () => {
 
 .param-section h4 {
   margin-bottom: 8px;
-  color: #1890ff;
+  color: var(--primary-color);
   font-weight: 600;
   font-size: 13px;
 }
@@ -3070,25 +3464,24 @@ const handleFillParamsFromRecord = () => {
 
 /* 编辑按钮样式 */
 .edit-btn.theme-button.theme-button--secondary {
-  border-radius: 4px !important;
+  border-radius: 5px !important;
   transition: all 0.2s ease !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  padding: 4px 12px !important;
+  width: 28px !important;
+  min-width: 28px !important;
   height: 28px !important;
-  min-width: 90px !important;
-  background: #f0f9ff !important;
-  border: 1px solid #bae6fd !important;
-  color: #0369a1 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #dce4ef !important;
+  color: #60738b !important;
   backdrop-filter: none !important;
 }
 
 .edit-btn.theme-button.theme-button--secondary:hover:not(.theme-button--disabled) {
-  transform: translateY(-1px) !important;
-  box-shadow: 0 2px 8px rgba(3, 105, 161, 0.15) !important;
-  background: #e0f2fe !important;
-  border-color: #7dd3fc !important;
-  color: #0c4a6e !important;
+  transform: none !important;
+  box-shadow: none !important;
+  background: #f5f9ff !important;
+  border-color: #b8d5f5 !important;
+  color: var(--primary-color, #397ed7) !important;
 }
 
 .edit-btn.theme-button.theme-button--secondary:active,
@@ -3096,29 +3489,29 @@ const handleFillParamsFromRecord = () => {
 .edit-btn.theme-button.theme-button--secondary:focus-visible {
   transform: translateY(0) !important;
   box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.2) !important;
-  background: #e0f2fe !important;
-  border-color: #0369a1 !important;
-  color: #0c4a6e !important;
+  background: #f5f9ff !important;
+  border-color: #b8d5f5 !important;
+  color: var(--primary-color, #397ed7) !important;
   outline: none !important;
 }
 
 .edit-btn :deep(.theme-button__icon) {
-  font-size: 12px !important;
-  margin-right: 4px !important;
+  font-size: 13px !important;
+  margin: 0 !important;
 }
 
 /* 执行记录参数显示样式 */
 .record-params-container {
-  background: #fafafa;
+  padding: 14px;
+  border: 1px solid #e5ebf3;
   border-radius: 8px;
-  padding: 16px;
-  border: 1px solid #e8e8e8;
+  background: #fafcff;
 }
 
 .record-param-row {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   padding: 8px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #edf1f6;
 }
 
 .record-param-row:last-child {
@@ -3132,7 +3525,7 @@ const handleFillParamsFromRecord = () => {
   gap: 4px;
   font-weight: 500;
   font-size: 12px;
-  color: #333;
+  color: #53657d;
   padding-top: 4px;
 }
 
@@ -3141,10 +3534,10 @@ const handleFillParamsFromRecord = () => {
 }
 
 .readonly-input {
-  background: #fff !important;
-  border: 1px solid #d9d9d9 !important;
-  border-radius: 4px;
-  color: #595959 !important;
+  background: #ffffff !important;
+  border: 1px solid #dce4ef !important;
+  border-radius: 6px;
+  color: #53657d !important;
   font-size: 13px;
   cursor: default;
 }
@@ -3217,7 +3610,7 @@ const handleFillParamsFromRecord = () => {
   padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid #b7eb8f;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
   letter-spacing: 0.5px;
 }
 
@@ -3371,5 +3764,261 @@ const handleFillParamsFromRecord = () => {
 .close-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 执行结果响应区：采用单层代码面板，去除旧版渐变与高饱和描边。 */
+.extracted-value-section,
+.response-body {
+  position: static;
+  overflow: hidden;
+  margin: 12px 0 0;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.extracted-value-section {
+  margin-bottom: 12px;
+}
+
+.extracted-value-section::before,
+.response-body::before {
+  display: none;
+}
+
+.extracted-value-header,
+.response-body-header {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e8edf4;
+  background: #f8faff;
+}
+
+.response-body-header.clickable:hover {
+  background: #f3f7fc;
+}
+
+.extracted-value-header h4,
+.response-body-header h4 {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.extracted-value-header h4::before,
+.response-body-header h4::before {
+  display: none;
+}
+
+.response-header-right {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.response-size {
+  padding: 2px 7px;
+  border: 1px solid #dce4ef;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #718198;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.response-body-content,
+.extracted-value-content {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.response-body-content :deep(.code-editor-container),
+.extracted-value-content :deep(.code-editor-container) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.response-body-content :deep(.code-editor-container:hover),
+.response-body-content :deep(.code-editor-container:focus-within),
+.extracted-value-content :deep(.code-editor-container:hover),
+.extracted-value-content :deep(.code-editor-container:focus-within) {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.response-body .action-buttons,
+.extracted-value-section .action-buttons {
+  gap: 6px;
+}
+
+.response-body .readonly-toggle-btn,
+.response-body .copy-btn,
+.extracted-value-section .readonly-toggle-btn,
+.extracted-value-section .copy-btn {
+  min-width: auto !important;
+  height: 28px !important;
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.response-body .readonly-toggle-btn.readonly-active,
+.extracted-value-section .readonly-toggle-btn.readonly-active {
+  border-color: #b8d5f5 !important;
+  background: #f5f9ff !important;
+  color: var(--primary-color, #397ed7) !important;
+}
+
+.response-body .readonly-toggle-btn:not(.readonly-active),
+.extracted-value-section .readonly-toggle-btn:not(.readonly-active) {
+  border-color: #dce4ef !important;
+  background: #ffffff !important;
+  color: #53657d !important;
+}
+
+.response-body .copy-btn,
+.extracted-value-section .copy-btn {
+  border-color: #dce4ef !important;
+  background: #ffffff !important;
+  color: #53657d !important;
+}
+
+.response-body .copy-btn:hover,
+.extracted-value-section .copy-btn:hover,
+.response-body .readonly-toggle-btn:hover,
+.extracted-value-section .readonly-toggle-btn:hover {
+  border-color: #b8d5f5 !important;
+  background: #f5f9ff !important;
+  color: var(--primary-color, #397ed7) !important;
+}
+
+/* 执行页的记录详情弹窗沿用同一响应面板规范。 */
+.record-detail-modal .extracted-value-section-record,
+.record-detail-modal .response-body-record {
+  position: static;
+  overflow: hidden;
+  margin: 12px 0 0;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.record-detail-modal .extracted-value-section-record {
+  margin-bottom: 12px;
+}
+
+.record-detail-modal .extracted-value-section-record::before,
+.record-detail-modal .response-body-record::before {
+  display: none;
+}
+
+.record-detail-modal .extracted-value-header-record,
+.record-detail-modal .response-body-header-record {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e8edf4;
+  background: #f8faff;
+}
+
+.record-detail-modal .response-body-header-record.clickable:hover {
+  background: #f3f7fc;
+}
+
+.record-detail-modal .extracted-value-header-record h4,
+.record-detail-modal .response-body-header-record h4 {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-modal .extracted-value-header-record h4::before,
+.record-detail-modal .response-body-header-record h4::before {
+  display: none;
+}
+
+.record-detail-modal .response-header-right-record {
+  gap: 8px;
+}
+
+.record-detail-modal .value-path-badge,
+.record-detail-modal .response-size-record {
+  padding: 2px 7px;
+  border: 1px solid #dce4ef;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #718198;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.record-detail-modal .extracted-value-content-record,
+.record-detail-modal .response-body-content-record {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:hover),
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:focus-within),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container:hover),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container:focus-within) {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.record-detail-modal .action-buttons {
+  gap: 6px;
+}
+
+.record-detail-modal .readonly-toggle-btn,
+.record-detail-modal .copy-btn {
+  min-width: auto !important;
+  height: 28px !important;
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.record-detail-modal .readonly-toggle-btn.readonly-active {
+  border-color: #b8d5f5 !important;
+  background: #f5f9ff !important;
+  color: var(--primary-color, #397ed7) !important;
+}
+
+.record-detail-modal .readonly-toggle-btn:not(.readonly-active),
+.record-detail-modal .copy-btn {
+  border-color: #dce4ef !important;
+  background: #ffffff !important;
+  color: #53657d !important;
+}
+
+.record-detail-modal .copy-btn:hover,
+.record-detail-modal .readonly-toggle-btn:hover {
+  border-color: #b8d5f5 !important;
+  background: #f5f9ff !important;
+  color: var(--primary-color, #397ed7) !important;
 }
 </style>

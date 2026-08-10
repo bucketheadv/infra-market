@@ -707,4 +707,238 @@ onMounted(() => {
 .theme-purple .user-list-item {
   border-color: var(--border-color);
 }
+
+/* Dashboard visual language aligned to the refreshed sign-in page. */
+.dashboard {
+  padding: 20px 0 0;
+  background: transparent;
+}
+
+.welcome-banner {
+  margin-bottom: 16px;
+  padding: 24px 26px;
+  color: #1c2b42;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.banner-title {
+  margin-bottom: 7px;
+  color: #1c2b42;
+  font-size: 22px;
+  font-weight: 650;
+  text-shadow: none;
+}
+
+.banner-subtitle {
+  color: #8491a2;
+  font-size: 13px;
+  opacity: 1;
+}
+
+.banner-decoration {
+  right: 26px;
+  width: 178px;
+}
+
+.decoration-circle {
+  border: 1px solid #cddcf0;
+  background: transparent;
+}
+
+.decoration-circle:nth-child(1) {
+  width: 74px;
+  height: 74px;
+  top: 18px;
+  right: 8px;
+}
+
+.decoration-circle:nth-child(2) {
+  width: 114px;
+  height: 114px;
+  top: 44px;
+  right: 58px;
+  border-color: #e1eaf7;
+}
+
+.decoration-circle:nth-child(3) {
+  width: 13px;
+  height: 13px;
+  top: 37px;
+  right: 76px;
+  border: 0;
+  background: #397ed7;
+}
+
+.stats-grid {
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  min-height: 118px;
+  padding: 18px;
+  gap: 13px;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.stat-card:hover {
+  transform: none;
+  border-color: #c4d8f3;
+  box-shadow: 0 8px 18px rgba(45, 78, 124, 0.06);
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #eaf2ff !important;
+  color: #397ed7;
+  font-size: 18px;
+}
+
+.stat-card-roles .stat-icon { background: #eef3fb !important; color: #5d7599; }
+.stat-card-permissions .stat-icon { background: #edf5ff !important; color: #4a85ce; }
+.stat-card-online .stat-icon { background: #f1f5f9 !important; color: #64748b; }
+
+.stat-value {
+  margin-bottom: 5px;
+  color: #1c2b42;
+  font-size: 23px;
+  font-weight: 650;
+}
+
+.stat-label,
+.trend-text {
+  color: #8491a2;
+  opacity: 1;
+}
+
+.trend-value.positive { color: #2e9b65; }
+.trend-value.negative { color: #d86464; }
+
+.content-grid {
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.content-card {
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.card-header {
+  padding: 15px 18px;
+  border-color: #edf1f6;
+  background: #ffffff;
+}
+
+.card-title {
+  color: #34445a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.card-title-icon { color: #397ed7; }
+
+.card-content { padding: 12px 18px 16px; }
+
+.user-list-item,
+.info-item {
+  border-color: #edf1f6;
+}
+
+.user-avatar {
+  border-radius: 7px;
+  background: #eaf2ff;
+  color: #397ed7;
+}
+
+.username,
+.info-value { color: #34445a; }
+.login-time,
+.status-text,
+.info-label { color: #8491a2; opacity: 1; }
+.status-dot.online { background: #2e9b65; }
+
+.quick-actions { margin-top: 18px; }
+
+.section-title {
+  margin-bottom: 12px;
+  color: #34445a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.actions-grid { gap: 12px; }
+
+.action-button {
+  height: 40px;
+  border-radius: 7px;
+  background: #397ed7;
+  box-shadow: none;
+}
+
+.action-button:hover {
+  transform: none;
+  background: #286bc5;
+  box-shadow: none;
+}
+
+/* Use the active theme across dashboard hierarchy and action surfaces. */
+.dashboard {
+  --dashboard-tint: color-mix(in srgb, var(--primary-color) 10%, white);
+  --dashboard-tint-strong: color-mix(in srgb, var(--primary-color) 16%, white);
+}
+
+.welcome-banner {
+  border-color: color-mix(in srgb, var(--primary-color) 17%, #dfe7f2);
+}
+
+.decoration-circle:nth-child(1),
+.decoration-circle:nth-child(2) {
+  border-color: color-mix(in srgb, var(--primary-color) 28%, white);
+}
+
+.decoration-circle:nth-child(3) {
+  background: var(--primary-color);
+}
+
+.stat-card:hover,
+.content-card:hover {
+  border-color: color-mix(in srgb, var(--primary-color) 30%, #dfe7f2);
+}
+
+.stat-icon,
+.stat-card-roles .stat-icon,
+.stat-card-permissions .stat-icon,
+.stat-card-online .stat-icon {
+  background: var(--dashboard-tint) !important;
+  color: var(--primary-color);
+}
+
+.card-title-icon {
+  color: var(--primary-color);
+}
+
+.user-avatar {
+  background: var(--dashboard-tint);
+  color: var(--primary-color);
+}
+
+.action-button,
+.action-button:hover {
+  background: var(--primary-color);
+}
+
+.action-button:hover {
+  background: var(--secondary-color);
+}
 </style>

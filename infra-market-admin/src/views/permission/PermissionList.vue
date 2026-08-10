@@ -118,21 +118,15 @@
               >
                 {{ record.status === 'active' ? '禁用' : '启用' }}
               </ThemeButton>
-              <a-popconfirm
-                title="确定要删除这个权限吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+              <ThemeButton
+                variant="ghost"
+                size="small"
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -160,6 +154,7 @@ import {
 } from '@ant-design/icons-vue'
 import { permissionApi } from '@/api/permission'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 import type { Permission, PageParams } from '@/types'
 
 const router = useRouter()
@@ -362,6 +357,12 @@ const handleDelete = async (record: Permission) => {
     fetchPermissions()
   } catch (error: any) {
     message.error(error.message || '删除失败')
+  }
+}
+
+const confirmDelete = async (record: Permission) => {
+  if (await showConfirm({ title: '确认删除权限', description: '删除后将无法恢复该权限配置。', subject: record.name, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
   }
 }
 

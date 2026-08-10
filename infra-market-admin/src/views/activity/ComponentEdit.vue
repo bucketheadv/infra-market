@@ -211,17 +211,36 @@
     <!-- 字段编辑对话框 -->
     <a-modal
       v-model:open="fieldModalVisible"
-      :title="editingFieldIndex !== null ? '编辑字段' : '添加字段'"
-      width="800px"
+      class="field-editor-modal"
+      wrap-class-name="field-editor-modal-wrap"
+      width="720px"
       @ok="handleSaveField"
       @cancel="handleCancelField"
     >
+      <template #title>
+        <div class="field-editor-modal__title">
+          <span class="field-editor-modal__title-icon">
+            <EditOutlined v-if="editingFieldIndex !== null" />
+            <PlusOutlined v-else />
+          </span>
+          <span>{{ editingFieldIndex !== null ? '编辑字段' : '添加字段' }}</span>
+        </div>
+      </template>
+      <template #footer>
+        <div class="field-editor-modal__footer">
+          <a-button @click="handleCancelField">取消</a-button>
+          <a-button type="primary" @click="handleSaveField">
+            <CheckOutlined /> 保存字段
+          </a-button>
+        </div>
+      </template>
       <a-form
         ref="fieldFormRef"
         :model="fieldForm"
         :rules="fieldRules"
-        :label-col="{ span: 6 }"
-        :wrapper-col="{ span: 18 }"
+        :label-col="{ flex: '104px' }"
+        :wrapper-col="{ flex: '1' }"
+        class="field-editor-form"
       >
         <a-form-item label="字段名" name="name">
           <a-input v-model:value="fieldForm.name" placeholder="请输入字段名（英文）" />

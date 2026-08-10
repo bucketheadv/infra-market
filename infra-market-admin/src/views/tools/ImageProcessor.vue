@@ -7,7 +7,7 @@
         <!-- 输入方式选择 -->
         <a-form :model="{ inputMethod }" class="input-methods">
           <a-form-item label="输入方式">
-            <a-radio-group v-model:value="inputMethod">
+            <a-radio-group v-model:value="inputMethod" class="input-method-switch">
               <a-radio-button value="upload">
                 <UploadOutlined />
                 文件上传
@@ -22,30 +22,30 @@
 
         <!-- 图片地址输入 -->
         <div v-if="inputMethod === 'url'" class="url-input-section">
-          <a-form :model="{ imageUrl }">
+          <a-form :model="{ imageUrl }" class="url-load-form">
             <a-form-item label="图片地址">
-              <a-input
-                v-model:value="imageUrl"
-                placeholder="请输入图片地址，支持 http/https 链接"
-                @pressEnter="loadImageFromUrl"
-              >
-                <template #addonAfter>
-                  <a-button 
-                    type="primary" 
-                    :loading="loading"
-                    @click="loadImageFromUrl"
-                    :disabled="!imageUrl.trim()"
-                  >
-                    加载图片
-                  </a-button>
-                </template>
-              </a-input>
+              <div class="url-load-control">
+                <a-input
+                  v-model:value="imageUrl"
+                  placeholder="请输入图片地址，支持 http/https 链接"
+                  @pressEnter="loadImageFromUrl"
+                />
+                <a-button
+                  class="url-load-btn"
+                  :loading="loading"
+                  @click="loadImageFromUrl"
+                  :disabled="!imageUrl.trim()"
+                >
+                  <span class="url-load-btn__icon"><PictureOutlined /></span>
+                  <span>加载图片</span>
+                </a-button>
+              </div>
             </a-form-item>
           </a-form>
           
           <!-- 示例图片链接 -->
-          <a-form-item label="快速测试">
-            <a-space wrap>
+          <a-form-item label="快速测试" class="quick-test-form">
+            <a-space wrap class="quick-test-buttons">
               <a-button 
                 size="small" 
                 @click="loadExampleImage('https://picsum.photos/800/600')"
@@ -272,7 +272,8 @@ import {
   ReloadOutlined,
   PlayCircleOutlined,
   PauseCircleOutlined,
-  StopOutlined
+  StopOutlined,
+  PictureOutlined
 } from '@ant-design/icons-vue'
 import type { UploadFile } from 'ant-design-vue'
 
@@ -1206,8 +1207,163 @@ onUnmounted(() => {
   margin-bottom: 24px;
 }
 
+.input-methods :deep(.ant-form-item) {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.input-methods :deep(.ant-form-item-label) {
+  padding: 0 10px 0 0;
+}
+
+.input-methods :deep(.ant-form-item-label > label) {
+  height: 34px;
+  color: #53657d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+.input-methods :deep(.ant-form-item-control) {
+  flex: 0 0 auto;
+}
+
+.input-method-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e1e8f2;
+  border-radius: 7px;
+  background: #f4f7fb;
+}
+
+.input-method-switch :deep(.ant-radio-button-wrapper) {
+  height: 28px;
+  padding: 0 10px;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent;
+  color: #718198;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+  box-shadow: none !important;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.input-method-switch :deep(.ant-radio-button-wrapper:not(:first-child)::before) {
+  display: none;
+}
+
+.input-method-switch :deep(.ant-radio-button-wrapper:hover) {
+  color: var(--primary-color);
+}
+
+.input-method-switch :deep(.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)) {
+  background: #ffffff;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(45, 78, 124, 0.12) !important;
+}
+
+.input-method-switch :deep(.anticon) {
+  margin-right: 5px;
+  font-size: 13px;
+}
+
 .url-input-section {
   margin-bottom: 24px;
+}
+
+.url-load-btn {
+  min-width: 108px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px 0 5px;
+  border-color: #d7e2ef;
+  border-radius: 6px;
+  background: #f7faff;
+  color: #415b78;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.url-load-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.url-load-control :deep(.ant-input) {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+}
+
+.url-load-btn__icon {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #e8f1fc;
+  color: #397ed7;
+  font-size: 13px;
+}
+
+.url-load-btn:hover:not(:disabled),
+.url-load-btn:focus:not(:disabled) {
+  border-color: #9dbce0;
+  background: #edf5ff;
+  color: #286bc5;
+}
+
+.url-load-btn:hover:not(:disabled) .url-load-btn__icon,
+.url-load-btn:focus:not(:disabled) .url-load-btn__icon {
+  background: #397ed7;
+  color: #ffffff;
+}
+
+.quick-test-buttons {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px;
+  border: 1px solid #e1e8f2;
+  border-radius: 7px;
+  background: #f6f8fb;
+}
+
+.quick-test-buttons :deep(.ant-space-item) {
+  display: flex;
+}
+
+.quick-test-buttons :deep(.ant-btn) {
+  height: 26px;
+  padding: 0 9px;
+  border-color: transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #60728a;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.quick-test-buttons :deep(.ant-btn:hover) {
+  border-color: #d4e1f0;
+  background: #ffffff;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(45, 78, 124, 0.1);
+}
+
+.quick-test-buttons :deep(.ant-btn:active) {
+  border-color: color-mix(in srgb, var(--primary-color) 35%, #d4e1f0);
+  background: color-mix(in srgb, var(--primary-color) 6%, white);
 }
 
 .upload-section {
@@ -1604,6 +1760,3 @@ onUnmounted(() => {
   }
 }
 </style>
-
-
-

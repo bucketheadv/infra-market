@@ -1,11 +1,12 @@
 <template>
   <div id="app">
     <router-view />
+    <ConfirmModal />
   </div>
 </template>
 
 <script setup lang="ts">
-// 根组件
+import ConfirmModal from '@/components/ConfirmModal.vue'
 </script>
 
 <style>

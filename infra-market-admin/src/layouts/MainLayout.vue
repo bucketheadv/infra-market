@@ -2,37 +2,8 @@
   <a-layout class="main-layout">
     <a-layout-header class="header">
       <div class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- 主建筑结构 -->
-            <path d="M4 8L12 4L20 8V18L12 22L4 18V8Z" fill="url(#gradient1)" stroke="url(#gradient2)" stroke-width="0.5"/>
-            <!-- 内部结构线 -->
-            <path d="M12 4V22" stroke="url(#gradient2)" stroke-width="0.5" opacity="0.6"/>
-            <path d="M4 8L20 8" stroke="url(#gradient2)" stroke-width="0.5" opacity="0.6"/>
-            <path d="M4 18L20 18" stroke="url(#gradient2)" stroke-width="0.5" opacity="0.6"/>
-            <!-- 连接点 -->
-            <circle cx="12" cy="8" r="1.5" fill="url(#gradient3)"/>
-            <circle cx="12" cy="18" r="1.5" fill="url(#gradient3)"/>
-            <!-- 装饰性元素 -->
-            <path d="M8 6L16 6" stroke="url(#gradient2)" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
-            <path d="M8 20L16 20" stroke="url(#gradient2)" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
-            <!-- 渐变定义 -->
-            <defs>
-              <linearGradient id="gradient1" x1="4" y1="4" x2="20" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="var(--primary-color, #1890ff)"/>
-                <stop offset="0.5" stop-color="var(--secondary-color, #40a9ff)"/>
-                <stop offset="1" stop-color="var(--accent-color, #69c0ff)"/>
-              </linearGradient>
-              <linearGradient id="gradient2" x1="4" y1="4" x2="20" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="var(--primary-color, #1890ff)"/>
-                <stop offset="1" stop-color="var(--secondary-color, #40a9ff)"/>
-              </linearGradient>
-              <linearGradient id="gradient3" x1="10.5" y1="6.5" x2="13.5" y2="19.5" gradientUnits="userSpaceOnUse">
-                <stop stop-color="var(--light-color, #ffffff)"/>
-                <stop offset="1" stop-color="var(--light-accent-color, #e6f7ff)"/>
-              </linearGradient>
-            </defs>
-          </svg>
+        <div class="logo-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
         </div>
         <div class="logo-text">
           <span class="logo-title">基础设施市场</span>
@@ -69,24 +40,24 @@
                   <div class="menu-status">在线</div>
                 </div>
               </div>
-              <div style="height: 1px; background: #f0f0f0; margin: 6px 0;"></div>
-              <div @click="handleChangePassword" class="custom-menu-item" style="display: flex; align-items: center; padding: 10px 14px; cursor: pointer; transition: background 0.3s ease; border-radius: 8px; margin: 3px 6px;">
-                <div style="width: 28px; height: 28px; border-radius: 50%; background: rgba(24, 144, 255, 0.1); display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0; color: #1890ff;">
+              <div class="menu-divider"></div>
+              <div @click="handleChangePassword" class="custom-menu-item">
+                <div class="menu-action-icon">
                   <KeyOutlined />
                 </div>
-                <div style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
-                  <div style="font-size: 13px; font-weight: 600; color: #333; margin: 0; line-height: 1.2;">修改密码</div>
-                  <div style="font-size: 11px; color: #666; margin: 1px 0 0 0; line-height: 1.2;">更新您的账户密码</div>
+                <div class="menu-action-copy">
+                  <div class="menu-action-title">修改密码</div>
+                  <div class="menu-action-desc">更新您的账户密码</div>
                 </div>
               </div>
-              <div style="height: 1px; background: #f0f0f0; margin: 6px 0;"></div>
-              <div @click="handleLogout" class="custom-menu-item" style="display: flex; align-items: center; padding: 10px 14px; cursor: pointer; transition: background 0.3s ease; border-radius: 8px; margin: 3px 6px;">
-                <div style="width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 77, 79, 0.1); display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0; color: #ff4d4f;">
+              <div class="menu-divider"></div>
+              <div @click="handleLogout" class="custom-menu-item custom-menu-item-danger">
+                <div class="menu-action-icon">
                   <LogoutOutlined />
                 </div>
-                <div style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
-                  <div style="font-size: 13px; font-weight: 600; color: #333; margin: 0; line-height: 1.2;">退出登录</div>
-                  <div style="font-size: 11px; color: #666; margin: 1px 0 0 0; line-height: 1.2;">安全退出系统</div>
+                <div class="menu-action-copy">
+                  <div class="menu-action-title">退出登录</div>
+                  <div class="menu-action-desc">安全退出系统</div>
                 </div>
               </div>
             </a-menu>
@@ -973,5 +944,370 @@ const handleLogout = async () => {
   .user-menu {
     min-width: 200px;
   }
+}
+
+/* Blue-gray admin shell shared with the access page. */
+.main-layout {
+  background: #f5f7fb;
+}
+
+.header {
+  height: 64px;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf1;
+  box-shadow: none;
+}
+
+.header::before {
+  display: none;
+}
+
+.logo {
+  padding: 0;
+}
+
+.logo:hover {
+  transform: none;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  margin-right: 11px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  border-radius: 9px;
+  background: #397ed7;
+}
+
+.logo-mark span {
+  display: block;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.logo-mark span:nth-child(2),
+.logo-mark span:nth-child(3) {
+  opacity: 0.38;
+}
+
+.logo-title {
+  margin: 0;
+  color: #1c2b42;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.logo-subtitle {
+  margin-top: 4px;
+  color: #8491a2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+
+.header-right {
+  gap: 10px;
+}
+
+.user-dropdown {
+  min-width: auto;
+  padding: 4px 8px 4px 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.user-dropdown::before {
+  display: none;
+}
+
+.user-dropdown:hover {
+  border-color: #b7ceed;
+  background: #f8fbff;
+  box-shadow: none;
+}
+
+.user-avatar,
+.user-dropdown:hover .user-avatar {
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border: 0;
+  background: #e7f0ff;
+  color: #397ed7;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+.username,
+.user-dropdown:hover .username {
+  color: #34445a;
+  font-size: 12px;
+}
+
+.user-role,
+.user-dropdown:hover .user-role {
+  color: #8b98a8;
+  font-size: 10px;
+}
+
+.dropdown-icon,
+.user-dropdown:hover .dropdown-icon {
+  color: #8794a4;
+  transform: none;
+}
+
+.sider {
+  width: 224px !important;
+  min-width: 224px !important;
+  background: #ffffff;
+  border-right: 1px solid #e5eaf1;
+  height: calc(100vh - 64px);
+}
+
+.sider :deep(.ant-menu) {
+  padding: 14px 10px;
+  background: #ffffff;
+  color: #627085;
+  font-size: 13px;
+}
+
+.sider :deep(.ant-menu-item),
+.sider :deep(.ant-menu-submenu-title) {
+  height: 38px;
+  margin: 3px 0;
+  width: 100%;
+  line-height: 38px;
+  border-radius: 6px;
+}
+
+.sider :deep(.ant-menu-sub) {
+  background: transparent;
+}
+
+.sider :deep(.ant-menu-item-selected) {
+  background: #eaf2ff !important;
+  border-right: 0 !important;
+  color: #276dc7 !important;
+  font-weight: 600;
+}
+
+.sider :deep(.ant-menu-item-selected::after) {
+  display: none;
+}
+
+.sider :deep(.ant-menu-item-selected .anticon),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
+  color: #276dc7 !important;
+}
+
+.sider :deep(.ant-menu-item:hover),
+.sider :deep(.ant-menu-submenu-title:hover) {
+  background: #f5f8fc !important;
+  color: #344d70;
+}
+
+.main-content {
+  min-height: calc(100vh - 64px);
+  padding: 0 24px 30px;
+  background: #f5f7fb;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .sider {
+    width: 200px !important;
+    min-width: 200px !important;
+  }
+
+  .main-content {
+    padding: 0 14px 24px;
+  }
+}
+
+/* Account menu aligned to the compact admin shell. */
+.user-menu {
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid #e1e8f2;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(37, 62, 100, 0.13);
+}
+
+.menu-header {
+  margin: 0;
+  padding: 13px 12px;
+  border-radius: 6px;
+  background: #1e3e70;
+  box-shadow: none;
+}
+
+.menu-header::before {
+  display: none;
+}
+
+.menu-avatar-wrapper {
+  margin-right: 10px;
+}
+
+.menu-avatar {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: #e7f0ff;
+  color: #397ed7;
+  box-shadow: none;
+}
+
+.online-indicator {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #1e3e70;
+  background: #54ae77;
+}
+
+.menu-username {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: none;
+}
+
+.menu-role,
+.menu-status {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 10px;
+  text-shadow: none;
+}
+
+.menu-divider {
+  height: 1px;
+  margin: 6px 4px;
+  background: #edf1f6;
+}
+
+.custom-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.custom-menu-item:hover {
+  background: #f4f8ff !important;
+}
+
+.menu-action-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: #eaf2ff;
+  color: #397ed7;
+  font-size: 14px;
+}
+
+.menu-action-copy {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.menu-action-title {
+  color: #34445a;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.menu-action-desc {
+  margin-top: 2px;
+  color: #8b98a8;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.custom-menu-item-danger .menu-action-icon {
+  background: #fff0f0;
+  color: #d86464;
+}
+
+.custom-menu-item-danger:hover {
+  background: #fff7f7 !important;
+}
+
+/* Theme variables deliberately drive the shell, not just individual buttons. */
+.main-layout {
+  --theme-tint: color-mix(in srgb, var(--primary-color) 10%, white);
+  --theme-tint-strong: color-mix(in srgb, var(--primary-color) 16%, white);
+}
+
+.logo-mark {
+  background: var(--primary-color);
+}
+
+.user-dropdown:hover {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--primary-color) 4%, white);
+}
+
+.user-avatar,
+.user-dropdown:hover .user-avatar {
+  background: var(--theme-tint);
+  color: var(--primary-color);
+}
+
+.sider :deep(.ant-menu-item-selected) {
+  background: var(--theme-tint) !important;
+  color: var(--primary-color) !important;
+}
+
+.sider :deep(.ant-menu-item-selected .anticon),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
+  color: var(--primary-color) !important;
+}
+
+.sider :deep(.ant-menu-item:hover),
+.sider :deep(.ant-menu-submenu-title:hover) {
+  background: color-mix(in srgb, var(--primary-color) 13%, white) !important;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.sider :deep(.ant-menu-item:hover .anticon),
+.sider :deep(.ant-menu-submenu-title:hover .anticon) {
+  color: var(--primary-color);
+}
+
+.menu-header {
+  background: var(--primary-color);
+}
+
+.online-indicator {
+  border-color: var(--primary-color);
+}
+
+.menu-action-icon {
+  background: var(--theme-tint);
+  color: var(--primary-color);
 }
 </style>

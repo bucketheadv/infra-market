@@ -222,7 +222,7 @@
         <a-textarea
           v-model:value="param.description"
           placeholder="请输入参数描述（可选）"
-          :rows="3"
+          :auto-size="{ minRows: 3, maxRows: 8 }"
           :disabled="disabled"
           class="modern-textarea"
         />
@@ -756,6 +756,43 @@ const handleCodeCancel = () => {
   margin-bottom: 4px;
 }
 
+.form-item-modern :deep(.ant-form-item-explain),
+.form-item-modern :deep(.ant-form-item-extra) {
+  min-height: 15px;
+  margin-top: 3px;
+  text-align: left;
+}
+
+.form-item-modern :deep(.ant-form-item-explain-error) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d86464;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.form-item-modern :deep(.ant-form-item-explain-error::before) {
+  content: '!';
+  width: 13px;
+  height: 13px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #d86464;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.form-item-modern :deep(.ant-form-item-has-error .ant-input),
+.form-item-modern :deep(.ant-form-item-has-error .ant-select-selector) {
+  border-color: #e7a3a3 !important;
+  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
+}
+
 .form-item-modern :deep(.ant-form-item-label) {
   font-weight: 500;
   color: #24292f;
@@ -848,6 +885,13 @@ const handleCodeCancel = () => {
   font-size: 12px;
 }
 
+/* Ant Select renders its own selector: keep the border on that inner element only. */
+.modern-select {
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent;
+}
+
 .modern-input:focus,
 .modern-select:focus,
 .modern-textarea:focus {
@@ -893,7 +937,7 @@ const handleCodeCancel = () => {
   height: 32px !important;
   background-color: #fafafa;
   border: 1px solid #d9d9d9;
-  border-radius: 4px;
+  border-radius: 6px !important;
   padding: 4px 8px;
   font-size: 12px;
   display: flex;
@@ -1318,26 +1362,35 @@ const handleCodeCancel = () => {
 }
 
 .code-editor-input :deep(.ant-input) {
-  font-family: Intel One Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
 }
 
 .code-preview-input {
+  height: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 10px;
+  border: 1px solid #dce4ef;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: none;
   cursor: pointer;
 }
 
 .code-preview-input :deep(.ant-input) {
-  background-color: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
+  height: 34px;
+  min-height: 0;
+  padding: 0 7px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
   color: #666;
-  font-family: Intel One Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
   font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease;
-  height: 32px;
-  padding: 4px 8px;
-  margin-top: 4px;
-  margin-bottom: 4px;
 }
 
 .code-preview-input :deep(.ant-input):hover {
@@ -1351,14 +1404,17 @@ const handleCodeCancel = () => {
 }
 
 .code-preview-input :deep(.ant-input-suffix) {
-  padding-right: 4px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 0;
 }
 
-.code-preview-input :deep(.ant-input-suffix .ant-btn) {
-  border-radius: 3px;
+.code-preview-input :deep(.theme-button) {
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 5px;
   font-size: 11px;
-  height: 24px;
-  padding: 0 8px;
-  line-height: 22px;
+  line-height: 1;
 }
 </style>

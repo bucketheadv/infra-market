@@ -165,11 +165,11 @@ const waitForFonts = async (): Promise<void> => {
     // 等待所有字体加载完成
     await document.fonts.ready
     
-    // 额外检查 Intel One Mono 字体是否可用
+    // 额外检查 Space Mono 字体是否可用
     const fonts = document.fonts
     let intelOneMonoLoaded = false
     fonts.forEach((font) => {
-      if (font.family.includes('Intel One Mono')) {
+      if (font.family.includes('Space Mono')) {
         intelOneMonoLoaded = true
       }
     })
@@ -179,7 +179,7 @@ const waitForFonts = async (): Promise<void> => {
       await new Promise(resolve => setTimeout(resolve, 200))
     }
   } catch (error) {
-    console.warn('Failed to load Intel One Mono font:', error)
+    console.warn('Failed to load Space Mono font:', error)
   }
 }
 
@@ -193,9 +193,9 @@ const createEditor = async () => {
   // 定义自定义主题
   defineCustomTheme()
 
-  // 应用自定义选项和字体样式 - 使用 Intel One Mono 作为默认字体
+  // 应用自定义选项和字体样式 - 使用 Space Mono 作为默认字体
   const fontSize = props.options.fontSize || 12
-  const fontFamily = props.options.fontFamily || '"Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
+  const fontFamily = props.options.fontFamily || '"Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
 
   const editorOptions: editor.IStandaloneEditorConstructionOptions = {
     value: props.modelValue || '',
@@ -499,7 +499,7 @@ watch(() => [props.options?.fontSize, props.options?.fontFamily], () => {
   if (!editorInstance.value) return
   
   const fontSize = props.options.fontSize || 12
-  const fontFamily = props.options.fontFamily || '"Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
+  const fontFamily = props.options.fontFamily || '"Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
   
   editorInstance.value.updateOptions({
     fontSize: fontSize,
@@ -582,21 +582,21 @@ defineExpose({
   background-color: #fafafa;
 }
 
-/* 强制应用 Intel One Mono 字体到所有编辑器文本 */
+/* 强制应用 Space Mono 字体到所有编辑器文本 */
 .code-editor-container :deep(.monaco-editor .lines-content),
 .code-editor-container :deep(.monaco-editor .view-lines),
 .code-editor-container :deep(.monaco-editor .view-line),
 .code-editor-container :deep(.monaco-editor .monaco-mouse-cursor-text) {
-  font-family: "Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
 }
 
 /* Hover 提示框字体 */
 :deep(.monaco-hover) {
-  font-family: "Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
 }
 
 :deep(.monaco-hover .monaco-hover-content) {
-  font-family: "Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
 }
 
 /* 响应式设计 */

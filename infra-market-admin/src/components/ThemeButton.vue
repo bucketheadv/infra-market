@@ -265,4 +265,62 @@ const handleClick = (event: MouseEvent) => {
     min-height: 32px;
   }
 }
+
+/* Compact controls shared by list and form pages. */
+.theme-button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.theme-button--small {
+  min-height: 26px;
+  padding: 3px 9px;
+}
+
+.theme-button--medium {
+  min-height: 32px;
+  padding: 5px 12px;
+}
+
+.theme-button--large {
+  min-height: 38px;
+  padding: 7px 16px;
+}
+
+.theme-button--primary {
+  background: var(--primary-color);
+  box-shadow: none;
+}
+
+.theme-button--primary:hover:not(.theme-button--disabled) {
+  background: var(--secondary-color);
+  transform: none;
+  box-shadow: none;
+}
+
+.theme-button--secondary {
+  border-color: #d8e2f0;
+  background: #ffffff;
+  color: #4a6284;
+}
+
+.theme-button--secondary:hover:not(.theme-button--disabled) {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--primary-color) 5%, white);
+  color: var(--primary-color);
+  transform: none;
+  box-shadow: none;
+}
+
+.theme-button--ghost {
+  color: var(--primary-color);
+}
+
+.theme-button--ghost:hover:not(.theme-button--disabled) {
+  background: color-mix(in srgb, var(--primary-color) 10%, white);
+  color: var(--secondary-color);
+  transform: none;
+}
 </style>

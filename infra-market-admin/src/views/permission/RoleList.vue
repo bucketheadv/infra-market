@@ -96,21 +96,15 @@
               >
                 {{ record.status === 'active' ? '禁用' : '启用' }}
               </ThemeButton>
-              <a-popconfirm
-                title="确定要删除这个角色吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+              <ThemeButton
+                variant="ghost"
+                size="small"
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -134,6 +128,7 @@ import {
 } from '@ant-design/icons-vue'
 import { roleApi } from '@/api/role'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 import type { Role, PageParams } from '@/types'
 
 const router = useRouter()
@@ -305,6 +300,12 @@ const handleDelete = async (record: Role) => {
     fetchRoles()
   } catch (error: any) {
     message.error(error.message || '删除失败')
+  }
+}
+
+const confirmDelete = async (record: Role) => {
+  if (await showConfirm({ title: '确认删除角色', description: '删除后将无法恢复该角色及其权限配置。', subject: record.name, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
   }
 }
 

@@ -4,7 +4,7 @@
     <a-card v-if="mostUsedInterfaces.length > 0" class="recommend-card">
       <template #title>
         <span class="recommend-title">
-          <FireOutlined style="color: #ff4d4f; margin-right: 8px;" />
+          <FireOutlined class="recommend-title-icon" />
           您可能想要找
         </span>
       </template>
@@ -213,21 +213,15 @@
               >
                 编辑
               </ThemeButton>
-              <a-popconfirm
-                title="确定要复制这个接口吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleCopy(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn copy-btn"
+                :icon="CopyOutlined"
+                @click="confirmCopy(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn copy-btn"
-                  :icon="CopyOutlined"
-                >
-                  复制
-                </ThemeButton>
-              </a-popconfirm>
+                复制
+              </ThemeButton>
               <ThemeButton
                 variant="ghost"
                 size="small"
@@ -247,21 +241,15 @@
               >
                 执行
               </ThemeButton>
-              <a-popconfirm
-                title="确定要删除这个接口吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -278,6 +266,7 @@ import { message } from 'ant-design-vue'
 import { PlusOutlined, SearchOutlined, ReloadOutlined, EditOutlined, PlayCircleOutlined, DeleteOutlined, CheckCircleOutlined, StopOutlined, CopyOutlined, EnvironmentOutlined, FireOutlined } from '@ant-design/icons-vue'
 import { interfaceApi, HTTP_METHODS, TAGS, type ApiInterface } from '@/api/interface'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 
 const router = useRouter()
 
@@ -507,6 +496,18 @@ const handleDelete = async (record: ApiInterface) => {
   }
 }
 
+const confirmCopy = async (record: ApiInterface) => {
+  if (await showConfirm({ title: '确认复制接口', description: '将创建一份相同配置的接口副本。', subject: record.name, confirmText: '确认复制', kind: 'copy' })) {
+    await handleCopy(record)
+  }
+}
+
+const confirmDelete = async (record: ApiInterface) => {
+  if (await showConfirm({ title: '确认删除接口', description: '删除后将无法恢复该接口及其配置。', subject: record.name, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
+  }
+}
+
 const handleExecute = (record: ApiInterface) => {
   router.push(`/tools/interface/${record.id}/execute`)
 }
@@ -638,15 +639,15 @@ onMounted(() => {
 /* 推荐卡片样式 */
 .recommend-card {
   margin-bottom: 16px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
-  border: 1px solid #ffd666;
+  border-radius: 10px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--primary-color) 4%, white);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 24%, #dfe7f2);
 }
 
 .recommend-card :deep(.ant-card-head) {
-  border-bottom: 1px solid #ffe58f;
-  background: linear-gradient(135deg, #fffbe6 0%, #ffffff 100%);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary-color) 14%, #dfe7f2);
+  background: transparent;
 }
 
 .recommend-title {
@@ -654,7 +655,12 @@ onMounted(() => {
   align-items: center;
   font-weight: 600;
   font-size: 16px;
-  color: #333;
+  color: #34445a;
+}
+
+.recommend-title-icon {
+  margin-right: 8px;
+  color: var(--primary-color);
 }
 
 .recommend-content {
@@ -665,17 +671,17 @@ onMounted(() => {
 
 .recommend-item {
   padding: 12px;
-  border-radius: 6px;
+  border-radius: 7px;
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #e5ebf3;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .recommend-item:hover {
-  border-color: #ffd666;
-  box-shadow: 0 4px 12px rgba(255, 214, 102, 0.3);
-  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  box-shadow: 0 6px 14px rgba(45, 78, 124, 0.08);
+  transform: none;
 }
 
 .recommend-item-header {
@@ -797,16 +803,16 @@ onMounted(() => {
 
 /* 生产环境行特殊样式 */
 .interface-table :deep(.ant-table-tbody > tr.production-row) {
-  background: linear-gradient(90deg, #fff2f0 0%, #ffffff 100%);
+  background: #ffffff;
   border-left: 3px solid #ff4d4f;
 }
 
 .interface-table :deep(.ant-table-tbody > tr.production-row:hover) {
-  background: linear-gradient(90deg, #ffebe6 0%, #f6f8fa 100%) !important;
+  background: #fff8f7 !important;
 }
 
 .interface-table :deep(.ant-table-tbody > tr.production-row > td) {
-  border-bottom: 1px solid #ffccc7;
+  border-bottom: 1px solid #edf1f6;
 }
 
 /* 环境标签特殊样式 */

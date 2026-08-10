@@ -25,7 +25,7 @@
           layout="horizontal"
         >
           <!-- 基本信息区域 -->
-          <div class="form-section">
+          <div class="form-section basic-info-section">
             <div class="section-header">
               <div class="section-icon">
                 <IdcardOutlined />
@@ -33,7 +33,7 @@
               <div class="section-title">基本信息</div>
             </div>
             
-            <a-form-item label="接口名称" name="name">
+            <a-form-item label="接口名称" name="name" class="basic-info-item">
               <a-input
                 v-model:value="form.name"
                 placeholder="请输入接口名称"
@@ -46,7 +46,7 @@
               </a-input>
             </a-form-item>
 
-            <a-form-item label="请求方法" name="method">
+            <a-form-item label="请求方法" name="method" class="basic-info-item">
               <a-select
                 v-model:value="form.method"
                 placeholder="请选择请求方法"
@@ -69,6 +69,7 @@
               label="POST类型" 
               name="postType"
               :rules="[{ required: true, message: '请选择POST类型' }]"
+              class="basic-info-item basic-info-item--wide"
             >
               <a-select
                 v-model:value="form.postType"
@@ -86,7 +87,7 @@
               </a-select>
             </a-form-item>
 
-            <a-form-item label="请求URL" name="url">
+            <a-form-item label="请求URL" name="url" class="basic-info-item basic-info-item--wide">
               <a-input
                 v-model:value="form.url"
                 placeholder="请输入请求URL"
@@ -99,7 +100,7 @@
               </a-input>
             </a-form-item>
 
-            <a-form-item label="接口环境" name="environment">
+            <a-form-item label="接口环境" name="environment" class="basic-info-item">
               <a-select
                 v-model:value="form.environment"
                 placeholder="请选择接口环境"
@@ -123,7 +124,7 @@
               </a-select>
             </a-form-item>
 
-            <a-form-item label="超时时间" name="timeout">
+            <a-form-item label="超时时间" name="timeout" class="basic-info-item">
               <a-input-number
                 v-model:value="form.timeout"
                 :min="1"
@@ -144,12 +145,12 @@
               </div>
             </a-form-item>
 
-            <a-form-item label="取值路径" name="valuePath">
+            <a-form-item label="取值路径" name="valuePath" class="basic-info-item basic-info-item--wide">
               <a-input
                 v-model:value="form.valuePath"
                 placeholder="例如：$.data.result 或 $.items[0].name"
                 size="middle"
-                class="form-input"
+                class="form-input value-path-input"
                 allow-clear
               >
                 <template #prefix>
@@ -173,7 +174,7 @@
               </div>
             </a-form-item>
 
-            <a-form-item label="接口描述" name="description">
+            <a-form-item label="接口描述" name="description" class="basic-info-item basic-info-item--wide">
               <a-textarea
                 v-model:value="form.description"
                 placeholder="请输入接口描述"
@@ -948,9 +949,16 @@ const validateParamNames = (): boolean => {
   width: 100%;
 }
 
-/* URL 输入框样式 - 使用 Intel One Mono 字体 */
+/* URL 输入框样式 - 使用 Space Mono 字体 */
 .url-input :deep(input) {
-  font-family: "Intel One Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+}
+
+/* POST 类型和 JSONPath 均为技术字段，使用统一等宽字体。 */
+.post-type-select :deep(.ant-select-selection-item),
+.post-type-select :deep(.ant-select-selection-placeholder),
+.value-path-input :deep(.ant-input) {
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
 }
 
 /* 文本域样式 */
@@ -1347,5 +1355,110 @@ const validateParamNames = (): boolean => {
   color: #999;
   margin-top: 4px;
   line-height: 1.4;
+}
+
+/* 基本信息：将高频字段成对排列，长文本字段独占一行。 */
+.basic-info-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  align-items: start;
+}
+
+.basic-info-section .section-header {
+  grid-column: 1 / -1;
+}
+
+.basic-info-section .basic-info-item {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.basic-info-section .basic-info-item--wide {
+  grid-column: 1 / -1;
+}
+
+.basic-info-section :deep(.ant-form-item-label) {
+  flex: 0 0 100px;
+  max-width: 100px;
+  height: 34px;
+  padding: 0 8px 0 0;
+  text-align: right;
+  overflow: visible;
+}
+
+.basic-info-section .basic-info-item :deep(.ant-col-2) {
+  flex: 0 0 100px;
+  max-width: 100px;
+}
+
+.basic-info-section .basic-info-item :deep(.ant-col-22) {
+  flex: 1 1 0;
+  max-width: none;
+  margin-left: 0;
+}
+
+.basic-info-section :deep(.ant-form-item-label > label) {
+  height: 34px;
+  color: #53657d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.basic-info-section :deep(.ant-form-item-control) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.basic-info-section :deep(.ant-form-item-control-input) {
+  min-height: 34px;
+}
+
+.basic-info-section :deep(.ant-input),
+.basic-info-section :deep(.ant-input-affix-wrapper),
+.basic-info-section :deep(.ant-select-selector),
+.basic-info-section :deep(.ant-input-number) {
+  border-color: #dce4ef;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.basic-info-section :deep(.ant-input:hover),
+.basic-info-section :deep(.ant-input-affix-wrapper:hover),
+.basic-info-section :deep(.ant-select:hover .ant-select-selector),
+.basic-info-section :deep(.ant-input-number:hover) {
+  border-color: #b8d5f5;
+}
+
+.basic-info-section :deep(.ant-input:focus),
+.basic-info-section :deep(.ant-input-affix-wrapper-focused),
+.basic-info-section :deep(.ant-select-focused .ant-select-selector),
+.basic-info-section :deep(.ant-input-number-focused) {
+  border-color: var(--primary-color, #397ed7);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #397ed7) 12%, transparent);
+}
+
+.basic-info-section .form-textarea {
+  min-height: 92px;
+  border-color: #dce4ef;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.basic-info-section .form-help-text {
+  margin-top: 3px;
+  color: #8b98a8;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .basic-info-section {
+    grid-template-columns: 1fr;
+  }
+
+  .basic-info-section .basic-info-item--wide,
+  .basic-info-section .section-header {
+    grid-column: auto;
+  }
 }
 </style>

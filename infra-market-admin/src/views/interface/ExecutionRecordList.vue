@@ -156,10 +156,15 @@
     <!-- 详情弹窗 -->
     <a-modal
       v-model:open="detailVisible"
-      title="执行记录详情"
       width="80%"
       class="record-detail-modal"
     >
+      <template #title>
+        <div class="record-modal-title">
+          <EyeOutlined />
+          <span>执行记录详情</span>
+        </div>
+      </template>
       <template #footer>
         <div class="modal-footer-content">
           <ThemeButton 
@@ -180,7 +185,7 @@
         </div>
       </template>
       <div v-if="selectedRecord" class="detail-content">
-        <a-descriptions :column="2" bordered>
+        <a-descriptions :column="2" :bordered="false" class="record-summary">
           <a-descriptions-item label="记录ID">{{ selectedRecord.id }}</a-descriptions-item>
           <a-descriptions-item label="接口ID">{{ selectedRecord.interfaceId }}</a-descriptions-item>
           <a-descriptions-item label="接口名称">{{ getInterfaceName(selectedRecord) || '-' }}</a-descriptions-item>
@@ -236,7 +241,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -280,7 +285,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -311,7 +316,7 @@
                     :language="detectResponseLanguage(selectedRecord.requestParams)"
                     :options="{
                       fontSize: 12,
-                      fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                      fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                       lineHeight: 18,
                       minimap: { enabled: true },
                       readOnly: true
@@ -352,7 +357,7 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -379,7 +384,7 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18,
                     minimap: { enabled: true },
                     readOnly: true
@@ -406,11 +411,11 @@
                     <CodeEditor
                       :model-value="recordExtractedValueContent"
                       :readonly="true"
-                      :height="300"
+                      :height="getResponseEditorHeight(recordExtractedValueContent)"
                       :language="detectResponseLanguage(recordExtractedValue)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: false },
                         readOnly: true
@@ -431,11 +436,11 @@
                     <CodeEditor
                       :model-value="recordResponseBodyContent"
                       :readonly="true"
-                      :height="300"
+                      :height="getResponseEditorHeight(recordResponseBodyContent)"
                       :language="detectResponseLanguage(selectedRecord.responseBody)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: true },
                         readOnly: true
@@ -453,7 +458,7 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Intel One Mono, SF Mono, Monaco, Menlo, monospace',
+                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18
                   }"
                 />
@@ -785,6 +790,11 @@ const formatJson = (jsonStr?: string) => {
   } catch {
     return jsonStr
   }
+}
+
+const getResponseEditorHeight = (content?: string) => {
+  const lineCount = Math.max(1, content?.split('\n').length || 1)
+  return Math.min(300, Math.max(96, lineCount * 18 + 24))
 }
 
 // 获取状态码颜色
@@ -1481,21 +1491,314 @@ onMounted(() => {
 }
 
 .view-btn {
-  color: #1890ff;
+  color: #1677ff;
 }
 
 .view-btn:hover {
-  background-color: #1890ff;
+  background-color: #1677ff;
   color: white;
 }
 
 .execute-btn {
-  color: #722ed1;
+  color: #d46b08;
 }
 
 .execute-btn:hover {
-  background-color: #722ed1;
+  background-color: #d46b08;
   color: white;
 }
-</style>
 
+/* 执行记录详情：与接口执行页保持一致的低噪蓝灰样式。 */
+.record-detail-modal :deep(.ant-modal-content) {
+  overflow: hidden;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 20px 54px rgba(32, 58, 95, 0.18);
+}
+
+.record-detail-modal :deep(.ant-modal-header) {
+  min-height: 62px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e7edf5;
+  background: #ffffff;
+}
+
+.record-detail-modal :deep(.ant-modal-close) {
+  top: 20px;
+  color: #8b98a8;
+}
+
+.record-detail-modal :deep(.ant-modal-body) {
+  padding: 20px 22px 0;
+}
+
+.record-detail-modal :deep(.ant-modal-footer) {
+  margin-top: 0;
+  padding: 16px 22px 20px;
+  border-top: 1px solid #edf1f6;
+}
+
+.record-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #34445a;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.record-modal-title :deep(.anticon) {
+  color: var(--primary-color, #397ed7);
+  font-size: 16px;
+}
+
+.record-detail-modal > :deep(.ant-modal) {
+  max-width: calc(100vw - 48px);
+}
+
+.record-detail-modal .detail-content {
+  padding: 18px 0 2px;
+}
+
+.record-detail-modal > :deep(.ant-modal-content) .detail-content:first-of-type {
+  max-height: calc(80vh - 150px);
+  overflow-y: auto;
+  padding-top: 0;
+  padding-right: 2px;
+}
+
+.record-summary {
+  padding: 14px 16px 4px;
+  border: 1px solid color-mix(in srgb, var(--primary-color, #397ed7) 16%, #dfe7f2);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary-color, #397ed7) 4%, #ffffff);
+}
+
+.record-summary :deep(.ant-descriptions-view) {
+  border: 0;
+}
+
+.record-summary :deep(.ant-descriptions-row > th),
+.record-summary :deep(.ant-descriptions-row > td) {
+  padding-bottom: 12px;
+}
+
+.record-summary :deep(.ant-descriptions-item-label) {
+  color: #8491a2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.record-summary :deep(.ant-descriptions-item-content) {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.record-summary :deep(.ant-tag) {
+  margin: 0;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.record-detail-modal .detail-tabs {
+  margin-top: 18px;
+}
+
+.record-detail-modal .detail-tabs :deep(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.record-detail-modal .detail-tabs :deep(.ant-tabs-tab) {
+  padding: 9px 2px;
+  color: #718198;
+  font-size: 13px;
+}
+
+.record-detail-modal .detail-tabs :deep(.ant-tabs-tab + .ant-tabs-tab) {
+  margin-left: 28px;
+}
+
+.record-detail-modal .detail-tabs :deep(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--primary-color, #397ed7);
+  font-weight: 650;
+}
+
+.record-detail-modal .detail-tabs :deep(.ant-tabs-ink-bar) {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary-color, #397ed7);
+}
+
+.record-detail-modal .param-section {
+  margin-bottom: 16px;
+}
+
+.record-detail-modal .param-section h4 {
+  margin-bottom: 8px;
+  color: var(--primary-color, #397ed7);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-modal .record-params-container {
+  padding: 14px;
+  border: 1px solid #e5ebf3;
+  border-radius: 8px;
+  background: #fafcff;
+}
+
+.record-detail-modal .record-param-row {
+  align-items: center;
+  margin-bottom: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.record-detail-modal .record-param-label {
+  min-height: 32px;
+  gap: 4px;
+  color: #53657d;
+  font-size: 12px;
+  padding: 0;
+}
+
+.record-detail-modal .readonly-input,
+.record-detail-modal .readonly-input :deep(.ant-input) {
+  background: #ffffff !important;
+  border-color: #dce4ef !important;
+  border-radius: 6px;
+  color: #53657d !important;
+  font-size: 13px;
+  cursor: default;
+}
+
+.record-detail-modal .readonly-input:hover,
+.record-detail-modal .readonly-input:focus {
+  border-color: #dce4ef !important;
+  box-shadow: none !important;
+}
+
+.record-detail-modal .code-value-display,
+.record-detail-modal .code-content {
+  overflow: hidden;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.record-detail-modal .code-content {
+  margin-top: 0;
+}
+
+.record-detail-modal .error-message {
+  padding: 10px 12px;
+  border: 1px solid #efc6c6;
+  border-radius: 6px;
+  background: #fff7f7;
+  color: #c94d4d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.record-detail-modal .modal-footer-content {
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+}
+
+.record-detail-modal .go-to-execute-btn {
+  min-width: auto;
+  height: auto;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.record-detail-modal .go-to-execute-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 响应内容使用轻量代码面板，避免旧版渐变与厚重高亮描边。 */
+.record-detail-modal .extracted-value-section-record,
+.record-detail-modal .response-body-record {
+  position: static;
+  overflow: hidden;
+  margin: 12px 0 0;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.record-detail-modal .extracted-value-section-record {
+  margin-bottom: 12px;
+}
+
+.record-detail-modal .extracted-value-section-record::before,
+.record-detail-modal .response-body-record::before {
+  display: none;
+}
+
+.record-detail-modal .extracted-value-header-record,
+.record-detail-modal .response-body-header-record {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e8edf4;
+  background: #f8faff;
+}
+
+.record-detail-modal .extracted-value-header-record h4,
+.record-detail-modal .response-body-header-record h4 {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-modal .extracted-value-header-record h4::before,
+.record-detail-modal .response-body-header-record h4::before {
+  display: none;
+}
+
+.record-detail-modal .value-path-badge,
+.record-detail-modal .response-size-record {
+  padding: 2px 7px;
+  border: 1px solid #dce4ef;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #718198;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.record-detail-modal .extracted-value-content-record,
+.record-detail-modal .response-body-content-record {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+/* Monaco 自带的外框会与面板边缘叠加；由外层面板统一负责圆角与裁切。 */
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:hover),
+.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:focus-within),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container:hover),
+.record-detail-modal .response-body-content-record :deep(.code-editor-container:focus-within) {
+  border-color: transparent;
+  box-shadow: none;
+}
+</style>

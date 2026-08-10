@@ -417,6 +417,42 @@ const handleLogin = async () => {
   font-weight: 600;
 }
 
+.sign-in-form :deep(.ant-form-item-explain) {
+  min-height: 15px;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.sign-in-form :deep(.ant-form-item-explain-error) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d86464;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.sign-in-form :deep(.ant-form-item-explain-error::before) {
+  content: '!';
+  width: 13px;
+  height: 13px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #d86464;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sign-in-form :deep(.ant-form-item-has-error .ant-input-affix-wrapper),
+.sign-in-form :deep(.ant-form-item-has-error .ant-input) {
+  border-color: #e7a3a3 !important;
+  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
+}
+
 .sign-in-form :deep(.ant-input) {
   height: 36px;
   min-height: 36px;

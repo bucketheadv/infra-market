@@ -106,21 +106,15 @@
               >
                 {{ record.status === 1 ? '禁用' : '启用' }}
               </ThemeButton>
-              <a-popconfirm
-                title="确定要删除这个活动吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -145,6 +139,7 @@ import {
 import { activityApi, type Activity } from '@/api/activity'
 import { activityTemplateApi, type ActivityTemplate } from '@/api/activityTemplate'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 
 const router = useRouter()
 
@@ -323,6 +318,12 @@ const handleDelete = async (record: Activity) => {
     loadData()
   } catch (error) {
     message.error('删除失败')
+  }
+}
+
+const confirmDelete = async (record: Activity) => {
+  if (await showConfirm({ title: '确认删除活动', description: '删除后将无法恢复该活动及其配置。', subject: record.name, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
   }
 }
 

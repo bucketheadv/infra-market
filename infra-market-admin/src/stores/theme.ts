@@ -22,15 +22,15 @@ export const themes: ThemeConfig[] = [
   {
     name: 'default',
     label: '默认主题',
-    primaryColor: '#1890ff',
-    secondaryColor: '#40a9ff',
-    accentColor: '#69c0ff',
-    backgroundColor: '#f0f2f5',
-    textColor: '#333333',
-    borderColor: '#f0f0f0',
-    shadowColor: 'rgba(24, 144, 255, 0.08)',
+    primaryColor: '#397ed7',
+    secondaryColor: '#286bc5',
+    accentColor: '#8ab7f1',
+    backgroundColor: '#f5f7fb',
+    textColor: '#34445a',
+    borderColor: '#e1e8f2',
+    shadowColor: 'rgba(45, 78, 124, 0.08)',
     lightColor: '#ffffff',
-    lightAccentColor: '#e6f7ff',
+    lightAccentColor: '#eaf2ff',
     icon: '🌊'
   },
   {

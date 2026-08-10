@@ -91,36 +91,24 @@
               >
                 {{ record.status === 1 ? '禁用' : '启用' }}
               </ThemeButton>
-              <a-popconfirm
-                title="确定要复制这个模板吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleCopy(record)"
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn copy-btn"
+                :icon="CopyOutlined"
+                @click="confirmCopy(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn copy-btn"
-                  :icon="CopyOutlined"
-                >
-                  复制
-                </ThemeButton>
-              </a-popconfirm>
-              <a-popconfirm
-                title="确定要删除这个模板吗？"
-                ok-text="确定"
-                cancel-text="取消"
-                @confirm="handleDelete(record)"
+                复制
+              </ThemeButton>
+              <ThemeButton 
+                variant="ghost" 
+                size="small" 
+                class="action-btn delete-btn"
+                :icon="DeleteOutlined"
+                @click="confirmDelete(record)"
               >
-                <ThemeButton 
-                  variant="ghost" 
-                  size="small" 
-                  class="action-btn delete-btn"
-                  :icon="DeleteOutlined"
-                >
-                  删除
-                </ThemeButton>
-              </a-popconfirm>
+                删除
+              </ThemeButton>
             </div>
           </template>
         </template>
@@ -145,6 +133,7 @@ import {
 } from '@ant-design/icons-vue'
 import { activityTemplateApi, type ActivityTemplate } from '@/api/activityTemplate'
 import ThemeButton from '@/components/ThemeButton.vue'
+import { showConfirm } from '@/composables/useConfirm'
 
 const router = useRouter()
 
@@ -316,6 +305,18 @@ const handleDelete = async (record: ActivityTemplate) => {
     loadData()
   } catch (error) {
     message.error('删除失败')
+  }
+}
+
+const confirmCopy = async (record: ActivityTemplate) => {
+  if (await showConfirm({ title: '确认复制模板', description: '将创建一份相同配置的模板副本。', subject: record.name, confirmText: '确认复制', kind: 'copy' })) {
+    await handleCopy(record)
+  }
+}
+
+const confirmDelete = async (record: ActivityTemplate) => {
+  if (await showConfirm({ title: '确认删除模板', description: '删除后将无法恢复该模板及其字段配置。', subject: record.name, confirmText: '确认删除', kind: 'danger' })) {
+    await handleDelete(record)
   }
 }
 
