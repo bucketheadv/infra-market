@@ -980,18 +980,21 @@ const handleLogout = async () => {
   grid-template-columns: repeat(2, 1fr);
   gap: 3px;
   border-radius: 9px;
-  background: #397ed7;
+  background: #182b49;
 }
 
 .logo-mark span {
   display: block;
   border-radius: 2px;
-  background: #ffffff;
+  background: #f5fbff;
 }
 
-.logo-mark span:nth-child(2),
+.logo-mark span:nth-child(2) {
+  background: #5bd6c2;
+}
+
 .logo-mark span:nth-child(3) {
-  opacity: 0.38;
+  background: #65aaff;
 }
 
 .logo-title {
@@ -1261,7 +1264,7 @@ const handleLogout = async () => {
 }
 
 .logo-mark {
-  background: var(--primary-color);
+  background: #182b49;
 }
 
 .user-dropdown:hover {
