@@ -121,9 +121,6 @@ func registerRepositories() {
 		repository.NewRolePermissionRepository,
 		repository.NewApiInterfaceRepository,
 		repository.NewApiInterfaceExecutionRecordRepository,
-		repository.NewActivityRepository,
-		repository.NewActivityTemplateRepository,
-		repository.NewActivityComponentRepository,
 	)
 }
 
@@ -137,9 +134,6 @@ func registerServices() {
 		service.NewApiInterfaceService,
 		service.NewApiInterfaceExecutionRecordService,
 		service.NewDashboardService,
-		service.NewActivityService,
-		service.NewActivityTemplateService,
-		service.NewActivityComponentService,
 	)
 }
 
@@ -152,8 +146,5 @@ func registerControllers() {
 		controller.NewApiInterfaceController,
 		controller.NewApiInterfaceExecutionRecordController,
 		controller.NewDashboardController,
-		controller.NewActivityController,
-		controller.NewActivityTemplateController,
-		controller.NewActivityComponentController,
 	)
 }

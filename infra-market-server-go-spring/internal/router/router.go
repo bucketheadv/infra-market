@@ -17,9 +17,6 @@ func NewRouter(
 	apiInterfaceController *controller.ApiInterfaceController,
 	apiInterfaceExecutionRecordController *controller.ApiInterfaceExecutionRecordController,
 	dashboardController *controller.DashboardController,
-	activityController *controller.ActivityController,
-	activityTemplateController *controller.ActivityTemplateController,
-	activityComponentController *controller.ActivityComponentController,
 	tokenService *service.TokenService,
 	cfg *config.AppConfig,
 ) *gin.Engine {
@@ -108,39 +105,6 @@ func NewRouter(
 			dashboard.GET("/data", dashboardController.GetDashboardData)
 		}
 
-		activity := api.Group("/activity")
-		{
-			activity.GET("/list", activityController.List)
-			activity.GET("/:id", activityController.Detail)
-			activity.POST("", activityController.Create)
-			activity.PUT("/:id", activityController.Update)
-			activity.DELETE("/:id", activityController.Delete)
-			activity.PUT("/:id/status", activityController.UpdateStatus)
-		}
-
-		activityTemplate := api.Group("/activity/template")
-		{
-			activityTemplate.GET("/list", activityTemplateController.List)
-			activityTemplate.GET("/all", activityTemplateController.GetAll)
-			activityTemplate.GET("/:id", activityTemplateController.Detail)
-			activityTemplate.POST("", activityTemplateController.Create)
-			activityTemplate.PUT("/:id", activityTemplateController.Update)
-			activityTemplate.DELETE("/:id", activityTemplateController.Delete)
-			activityTemplate.PUT("/:id/status", activityTemplateController.UpdateStatus)
-			activityTemplate.POST("/:id/copy", activityTemplateController.Copy)
-		}
-
-		activityComponent := api.Group("/activity/component")
-		{
-			activityComponent.GET("/list", activityComponentController.List)
-			activityComponent.GET("/all", activityComponentController.GetAll)
-			activityComponent.GET("/:id", activityComponentController.Detail)
-			activityComponent.POST("", activityComponentController.Create)
-			activityComponent.PUT("/:id", activityComponentController.Update)
-			activityComponent.DELETE("/:id", activityComponentController.Delete)
-			activityComponent.PUT("/:id/status", activityComponentController.UpdateStatus)
-			activityComponent.POST("/:id/copy", activityComponentController.Copy)
-		}
 	}
 
 	return engine

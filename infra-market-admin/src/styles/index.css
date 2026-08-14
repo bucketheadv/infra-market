@@ -484,7 +484,7 @@ html, body {
   box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
 }
 
-/* Shared field editor modal used by activity components and templates. */
+/* Shared field editor modal. */
 .field-editor-modal .ant-modal-content {
   overflow: hidden;
   border: 1px solid #e1e8f2;
