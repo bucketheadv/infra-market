@@ -459,30 +459,25 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
   color: #ffadd2;
 }
 
-/* Page-level navigation, intentionally restrained rather than card-like. */
+/* Page-level navigation remains compact while separating it from the canvas. */
 .breadcrumb-container {
-  height: 48px;
-  padding: 0 0 0 12px;
+  height: 52px;
+  padding: 0 18px;
   display: flex;
   align-items: center;
   position: relative;
-  border-bottom: 1px solid var(--border-color);
-  background: transparent;
+  border-bottom: 1px solid #d7e4f5;
+  background: #ffffff;
   box-shadow: none;
 }
 
 .breadcrumb-container::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  margin-right: 10px;
-  border-radius: 2px;
-  background: var(--primary-color);
+  display: none;
 }
 
 .breadcrumb {
-  color: #8b98a8;
-  font-size: 12px;
+  color: #61738f;
+  font-size: 13px;
   height: 100%;
   display: flex;
   align-items: center;
@@ -490,9 +485,9 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb :deep(.ant-breadcrumb-separator) {
-  margin: 0 7px;
-  color: #b5c0ce;
-  font-size: 11px;
+  margin: 0 10px;
+  color: #a2b2c7;
+  font-size: 13px;
   height: 20px;
   display: inline-flex;
   align-items: center;
@@ -526,7 +521,8 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb-link {
-  color: #718198;
+  color: #4e6381;
+  font-weight: 500;
 }
 
 .breadcrumb-link:hover {
@@ -535,17 +531,17 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb-text {
-  color: #718198;
+  color: #4e6381;
 }
 
 .breadcrumb-current {
-  color: var(--text-color);
-  font-weight: 600;
+  color: #182b49;
+  font-weight: 700;
 }
 
 .breadcrumb-icon {
-  color: var(--primary-color);
-  font-size: 12px;
+  color: #2563eb;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
 }

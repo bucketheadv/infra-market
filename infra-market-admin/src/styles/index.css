@@ -8,12 +8,17 @@
 }
 
 :root {
-  --primary-color: #397ed7;
-  --secondary-color: #286bc5;
-  --background-color: #f5f7fb;
-  --text-color: #34445a;
-  --border-color: #e1e8f2;
-  --shadow-color: rgba(45, 78, 124, 0.08);
+  --primary-color: #2563eb;
+  --secondary-color: #1d4ed8;
+  --accent-color: #60a5fa;
+  --background-color: #eff5fc;
+  --text-color: #15233b;
+  --border-color: #d7e4f5;
+  --shadow-color: rgba(37, 99, 235, 0.1);
+  --success-color: #059669;
+  --warning-color: #d97706;
+  --danger-color: #dc2626;
+  --info-color: #0e8797;
 }
 
 * {
@@ -67,12 +72,13 @@ html, body {
 
 /* 主题样式 */
 .theme-default {
-  --primary-color: #397ed7;
-  --secondary-color: #286bc5;
-  --background-color: #f5f7fb;
-  --text-color: #34445a;
-  --border-color: #e1e8f2;
-  --shadow-color: rgba(45, 78, 124, 0.08);
+  --primary-color: #2563eb;
+  --secondary-color: #1d4ed8;
+  --accent-color: #60a5fa;
+  --background-color: #eff5fc;
+  --text-color: #15233b;
+  --border-color: #d7e4f5;
+  --shadow-color: rgba(37, 99, 235, 0.1);
 }
 
 .theme-purple {
@@ -644,4 +650,79 @@ html, body {
 .field-editor-modal__footer .ant-btn-primary:focus {
   border-color: var(--secondary-color);
   background: var(--secondary-color);
+}
+
+/* Clear semantic colors keep operational states legible across every page. */
+html,
+body {
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+#app .ant-btn-primary {
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+}
+
+#app .ant-btn-primary:hover,
+#app .ant-btn-primary:focus {
+  box-shadow: 0 7px 16px rgba(29, 78, 216, 0.22);
+}
+
+#app .ant-badge-status-success .ant-badge-status-dot,
+#app .ant-badge-status-success .ant-badge-status-processing {
+  background: var(--success-color);
+}
+
+#app .ant-badge-status-warning .ant-badge-status-dot {
+  background: var(--warning-color);
+}
+
+#app .ant-badge-status-error .ant-badge-status-dot {
+  background: var(--danger-color);
+}
+
+#app .ant-tag-green {
+  border-color: #a7e5ce;
+  background: #ecfbf4;
+  color: #047857;
+}
+
+#app .ant-tag-orange,
+#app .ant-tag-gold {
+  border-color: #f5cf8a;
+  background: #fff8e8;
+  color: #b45309;
+}
+
+#app .ant-tag-cyan {
+  border-color: #9ddce4;
+  background: #eaf9fb;
+  color: #0e7490;
+}
+
+/* Data-heavy screens need stronger text contrast than the surrounding shell. */
+#app .main-content .ant-table {
+  color: #263b5b;
+}
+
+#app .main-content .ant-table-thead > tr > th {
+  color: #405777 !important;
+  background: #f5f8fc !important;
+  border-bottom-color: #dbe6f3 !important;
+  font-weight: 700;
+}
+
+#app .main-content .ant-table-tbody > tr > td {
+  color: #263b5b !important;
+  border-bottom-color: #e4ecf6 !important;
+  font-weight: 500;
+}
+
+#app .main-content .ant-table-tbody > tr:hover > td {
+  background: #f0f6ff !important;
+}
+
+#app .main-content .ant-table .ant-typography-secondary,
+#app .main-content .ant-table .ant-table-cell .secondary-text {
+  color: #627794 !important;
 }

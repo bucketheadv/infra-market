@@ -1313,4 +1313,55 @@ const handleLogout = async () => {
   background: var(--theme-tint);
   color: var(--primary-color);
 }
+
+/* High-contrast shell for the operational workspace. */
+.main-layout {
+  background: #eff5fc;
+}
+
+.header {
+  border-bottom-color: #dbe7f5;
+}
+
+.logo-mark {
+  background: #182b49;
+}
+
+.logo-title {
+  color: #15233b;
+}
+
+.logo-subtitle {
+  color: #71819a;
+}
+
+.sider {
+  border-right-color: #dbe7f5;
+}
+
+.sider :deep(.ant-menu) {
+  color: #4b5f7a;
+}
+
+.sider :deep(.ant-menu-item-selected) {
+  background: #e7f0ff !important;
+  color: #2563eb !important;
+}
+
+.sider :deep(.ant-menu-item-selected .anticon),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
+.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
+  color: #2563eb !important;
+}
+
+.sider :deep(.ant-menu-item:hover),
+.sider :deep(.ant-menu-submenu-title:hover) {
+  background: #f0f6ff !important;
+  color: #1d4ed8;
+}
+
+.main-content {
+  padding: 0 0 30px;
+  background: #eff5fc;
+}
 </style>

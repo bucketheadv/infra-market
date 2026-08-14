@@ -710,7 +710,7 @@ onMounted(() => {
 
 /* Dashboard visual language aligned to the refreshed sign-in page. */
 .dashboard {
-  padding: 20px 0 0;
+  padding: 20px 24px 0;
   background: transparent;
 }
 
@@ -940,5 +940,46 @@ onMounted(() => {
 
 .action-button:hover {
   background: var(--secondary-color);
+}
+
+/* Each summary category carries a dedicated operational color. */
+.welcome-banner {
+  border-left: 4px solid #2563eb;
+}
+
+.stat-card-users {
+  border-left: 3px solid #2563eb;
+}
+
+.stat-card-users .stat-icon {
+  background: #e8f0ff !important;
+  color: #2563eb;
+}
+
+.stat-card-roles {
+  border-left: 3px solid #059669;
+}
+
+.stat-card-roles .stat-icon {
+  background: #e9faf2 !important;
+  color: #059669;
+}
+
+.stat-card-permissions {
+  border-left: 3px solid #d97706;
+}
+
+.stat-card-permissions .stat-icon {
+  background: #fff5e6 !important;
+  color: #c56b05;
+}
+
+.stat-card-online {
+  border-left: 3px solid #0e8797;
+}
+
+.stat-card-online .stat-icon {
+  background: #e8f8fa !important;
+  color: #0e8797;
 }
 </style>
