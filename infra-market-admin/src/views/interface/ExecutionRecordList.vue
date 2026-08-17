@@ -1,12 +1,22 @@
 <template>
   <div class="execution-record-list">
-    <a-card>
-      <template #title>接口执行日志</template>
-      
-      <!-- 搜索表单 -->
-      <a-form :model="searchForm" class="search-form">
-        <a-row :gutter="16">
-          <a-col :xs="24" :sm="12" :md="8" :lg="8">
+    <section class="workspace-heading">
+      <div>
+        <p class="workspace-eyebrow">接口中心 · 运行审计</p>
+        <h1>执行记录</h1>
+        <p class="workspace-description">集中查看接口调用结果、响应状态与执行耗时。</p>
+      </div>
+      <div class="workspace-status"><i></i>实时记录</div>
+    </section>
+
+    <section class="filter-panel">
+      <div class="compact-filter-heading">
+        <FilterOutlined />
+        <span>筛选记录</span>
+      </div>
+      <a-form :model="searchForm" layout="vertical" class="search-form">
+        <a-row :gutter="[16, 0]" align="bottom">
+          <a-col :xs="24" :sm="12" :lg="9">
             <a-form-item label="关键字">
               <a-input
                 v-model:value="searchForm.keyword"
@@ -16,7 +26,7 @@
               />
             </a-form-item>
           </a-col>
-          <a-col :xs="24" :sm="12" :md="6" :lg="6">
+          <a-col :xs="24" :sm="12" :lg="5">
             <a-form-item label="接口ID">
               <a-input-number
                 v-model:value="searchForm.interfaceId"
@@ -27,7 +37,7 @@
               />
             </a-form-item>
           </a-col>
-          <a-col :xs="24" :sm="12" :md="6" :lg="6">
+          <a-col :xs="24" :sm="12" :lg="5">
             <a-form-item label="执行结果">
               <a-select
                 v-model:value="searchForm.success"
@@ -40,22 +50,29 @@
               </a-select>
             </a-form-item>
           </a-col>
-          <a-col :xs="24" :sm="12" :md="4" :lg="4">
-            <a-form-item label=" " :colon="false">
-              <a-space>
+          <a-col :xs="24" :lg="5" class="search-actions-column">
+            <a-form-item>
+              <div class="search-actions">
                 <ThemeButton variant="primary" :icon="SearchOutlined" @click="handleSearch">
                   查询
                 </ThemeButton>
                 <ThemeButton variant="ghost" :icon="ReloadOutlined" @click="handleReset">
                   重置
                 </ThemeButton>
-              </a-space>
+              </div>
             </a-form-item>
           </a-col>
         </a-row>
       </a-form>
-      
-      <!-- 数据表格 -->
+    </section>
+
+    <a-card class="table-panel" :bordered="false">
+      <template #title>
+        <div class="panel-heading">
+          <DatabaseOutlined />
+          <span>记录列表</span>
+        </div>
+      </template>
       <a-table
         :columns="columns"
         :data-source="dataSource"
@@ -86,19 +103,23 @@
             <span v-else class="text-muted">-</span>
           </template>
           <template v-else-if="column.key === 'success'">
-            <a-tag :color="record.success ? 'success' : 'error'">
-              {{ record.success ? '成功' : '失败' }}
-            </a-tag>
+            <span class="table-status-cell">
+              <a-tag :color="record.success ? 'success' : 'error'">
+                {{ record.success ? '成功' : '失败' }}
+              </a-tag>
+            </span>
           </template>
           <template v-else-if="column.key === 'executionTime'">
             <span v-if="record.executionTime">{{ record.executionTime }}ms</span>
             <span v-else>-</span>
           </template>
           <template v-else-if="column.key === 'responseStatus'">
-            <a-tag v-if="record.responseStatus" :color="getStatusColor(record.responseStatus)">
-              {{ record.responseStatus }}
-            </a-tag>
-            <span v-else>-</span>
+            <span class="table-status-cell">
+              <a-tag v-if="record.responseStatus" :color="getStatusColor(record.responseStatus)">
+                {{ record.responseStatus }}
+              </a-tag>
+              <span v-else>-</span>
+            </span>
           </template>
           <template v-else-if="column.key === 'createTime'">
             {{ formatDateTime(record.createTime) }}
@@ -478,7 +499,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import { SearchOutlined, ReloadOutlined, EyeOutlined, QuestionCircleOutlined, PlayCircleOutlined } from '@ant-design/icons-vue'
+import { SearchOutlined, ReloadOutlined, EyeOutlined, QuestionCircleOutlined, PlayCircleOutlined, FilterOutlined, DatabaseOutlined } from '@ant-design/icons-vue'
 import { executionRecordApi, interfaceApi, type ApiInterfaceExecutionRecord, type ApiInterfaceExecutionRecordQuery, type ApiInterface, type ApiParam } from '@/api/interface'
 import ThemeButton from '@/components/ThemeButton.vue'
 import CodeEditor from '@/components/CodeEditor.vue'
@@ -587,7 +608,7 @@ const columns = [
   {
     title: '操作',
     key: 'action',
-    width: 120,
+    width: 184,
     align: 'center',
     fixed: 'right'
   }
@@ -1803,5 +1824,389 @@ onMounted(() => {
 .record-detail-modal .response-body-content-record :deep(.code-editor-container:focus-within) {
   border-color: transparent;
   box-shadow: none;
+}
+</style>
+
+<style scoped>
+/* New execution-record workspace: it deliberately replaces the previous
+ * card-inside-card list layout rather than attempting to recolour it. */
+.execution-record-list {
+  min-height: 100%;
+  padding: 18px 0 32px;
+  background: transparent;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 2px 26px;
+  padding: 4px 0 26px;
+  border-bottom: 1px solid #dce5ef;
+}
+
+.workspace-eyebrow {
+  margin: 0 0 10px;
+  color: #27737a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.workspace-heading h1 {
+  margin: 0;
+  color: #16273b;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  line-height: 1.2;
+}
+
+.workspace-description {
+  margin: 10px 0 0;
+  color: #708096;
+  font-size: 13px;
+}
+
+.workspace-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #cfe8dd;
+  border-radius: 999px;
+  color: #247653;
+  background: #f2fbf6;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.workspace-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #21a56c;
+  box-shadow: 0 0 0 4px rgba(33, 165, 108, .12);
+}
+
+.filter-panel,
+.table-panel {
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid #dce5ef !important;
+  border-radius: 12px !important;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(25, 43, 65, .04), 0 10px 25px rgba(25, 43, 65, .035);
+}
+
+.filter-panel {
+  padding: 0;
+}
+
+.compact-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 16px;
+  border-bottom: 1px solid #edf1f6;
+  color: #40546c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.compact-filter-heading :deep(.anticon) {
+  color: #27737a;
+  font-size: 14px;
+}
+
+.table-panel :deep(.ant-card-head) {
+  min-height: 54px;
+  padding: 0 20px;
+  border-bottom: 1px solid #edf1f6;
+  background: linear-gradient(180deg, #fff, #fbfcfe);
+}
+
+.table-panel :deep(.ant-card-head-title) {
+  padding: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #283c55;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panel-heading :deep(.anticon) {
+  color: #27737a;
+  font-size: 15px;
+}
+
+.table-panel :deep(.ant-card-body) {
+  padding: 0 0 14px;
+}
+
+.search-form {
+  margin: 0;
+  padding: 12px 16px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.search-form :deep(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.search-form :deep(.ant-form-item-label) {
+  padding: 0 0 5px;
+}
+
+.search-form :deep(.ant-form-item-label > label) {
+  height: auto;
+  color: #607087;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.search-form :deep(.ant-input),
+.search-form :deep(.ant-input-affix-wrapper),
+.search-form :deep(.ant-input-number),
+.search-form :deep(.ant-select-selector) {
+  height: 32px !important;
+  min-height: 32px !important;
+  border-color: #d8e1ec !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.search-form :deep(.ant-input),
+.search-form :deep(.ant-input-number-input) {
+  color: #263950;
+  font-size: 13px;
+}
+
+.search-form :deep(.ant-input-number-input) {
+  height: 30px !important;
+  padding: 0 11px !important;
+  line-height: 30px !important;
+}
+
+.search-form :deep(.ant-input-number-input-wrap) {
+  height: 30px;
+}
+
+.search-form :deep(.ant-input-number-handler-wrap) {
+  height: 30px;
+  border-radius: 0 7px 7px 0;
+}
+
+.search-form :deep(.ant-input),
+.search-form :deep(.ant-input-affix-wrapper) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 30px;
+}
+
+.search-form :deep(.ant-select-single .ant-select-selector) {
+  height: 32px !important;
+}
+
+.search-form :deep(.ant-select-single .ant-select-selection-item),
+.search-form :deep(.ant-select-single .ant-select-selection-placeholder) {
+  line-height: 30px !important;
+}
+
+.search-form :deep(.ant-input:hover),
+.search-form :deep(.ant-input-number:hover),
+.search-form :deep(.ant-select:hover .ant-select-selector) {
+  border-color: #9cbfe5 !important;
+}
+
+.search-form :deep(.ant-input:focus),
+.search-form :deep(.ant-input-number-focused),
+.search-form :deep(.ant-select-focused .ant-select-selector) {
+  border-color: #2871ca !important;
+  box-shadow: 0 0 0 3px rgba(40, 113, 202, .11) !important;
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.search-actions :deep(.theme-button) {
+  min-height: 32px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.search-actions :deep(.theme-button--primary) {
+  background: #1f66d3;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .18);
+}
+
+.search-actions :deep(.theme-button--ghost) {
+  border: 1px solid #d9e2ee;
+  color: #536780;
+  background: #fff;
+}
+
+.search-actions :deep(.theme-button--ghost:hover) {
+  border-color: #9ebbe1;
+  color: #1f66d3;
+  background: #f5f9ff;
+}
+
+.table-status-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 24px;
+  text-align: center;
+}
+
+.table-status-cell :deep(.ant-tag) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.interface-table :deep(.ant-table-thead > tr > th:nth-child(6)),
+.interface-table :deep(.ant-table-thead > tr > th:nth-child(7)),
+.interface-table :deep(.ant-table-tbody > tr > td:nth-child(6)),
+.interface-table :deep(.ant-table-tbody > tr > td:nth-child(7)) {
+  text-align: center !important;
+}
+
+.interface-table {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.interface-table :deep(.ant-table-container),
+.interface-table :deep(.ant-table) {
+  border-radius: 0;
+}
+
+.interface-table :deep(.ant-table-thead > tr > th) {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e5ebf2;
+  color: #62738a;
+  background: #f6f8fb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.interface-table :deep(.ant-table-tbody > tr > td) {
+  padding: 14px;
+  border-bottom-color: #edf1f6;
+  color: #24354d;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.interface-table :deep(.ant-table-tbody > tr:hover > td) {
+  background: #f6faff !important;
+}
+
+.interface-table :deep(.ant-table-tbody > tr .ant-tag) {
+  min-width: 52px;
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.interface-table :deep(.ant-table-tbody > tr .ant-tag[color='blue']) {
+  border-color: #bcd5f5;
+  color: #2565b8;
+  background: #eef6ff;
+}
+
+.interface-table :deep(.ant-table-tbody > tr .ant-tag[color='red']) {
+  border-color: #f1c7c3;
+  color: #c14437;
+  background: #fff4f2;
+  box-shadow: none;
+}
+
+.interface-table :deep(.ant-pagination) {
+  margin: 16px 20px 0;
+}
+
+.interface-table :deep(.ant-pagination-item),
+.interface-table :deep(.ant-pagination-prev),
+.interface-table :deep(.ant-pagination-next) {
+  border-color: #dbe4ee;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.interface-table :deep(.ant-pagination-item-active) {
+  border-color: #1f66d3;
+  background: #1f66d3;
+  box-shadow: none;
+}
+
+.interface-table :deep(.ant-pagination-item-active a) {
+  color: #fff;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: max-content;
+}
+
+.action-buttons :deep(.theme-button) {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.action-buttons :deep(.view-btn) {
+  border-color: #cfe0f6;
+  color: #2568bf;
+  background: #f4f8ff;
+}
+
+.action-buttons :deep(.execute-btn) {
+  border-color: #d6e8d8;
+  color: #287651;
+  background: #f3fbf5;
+}
+
+@media (max-width: 992px) {
+  .workspace-heading { align-items: flex-start; flex-direction: column; }
+  .workspace-status { display: none; }
+}
+
+@media (max-width: 576px) {
+  .execution-record-list { padding-bottom: 20px; }
+  .workspace-heading { margin-bottom: 16px; }
+  .workspace-heading h1 { font-size: 22px; }
+  .filter-panel :deep(.ant-card-body) { padding-inline: 14px; }
+  .filter-panel :deep(.ant-card-head), .table-panel :deep(.ant-card-head) { padding-inline: 14px; }
 }
 </style>

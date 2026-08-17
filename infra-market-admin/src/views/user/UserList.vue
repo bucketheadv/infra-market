@@ -9,7 +9,7 @@
       </template>
       
       <!-- 搜索表单 -->
-      <a-form :model="searchForm" class="search-form">
+      <a-form :model="searchForm" layout="vertical" class="search-form">
         <a-row :gutter="16">
           <a-col :xs="24" :sm="12" :md="8" :lg="6">
             <a-form-item label="用户名">
@@ -33,7 +33,7 @@
             </a-form-item>
           </a-col>
           <a-col :xs="24" :sm="24" :md="8" :lg="12">
-            <a-form-item>
+            <a-form-item label="操作" class="search-action-item">
               <a-space>
                 <ThemeButton variant="primary" size="medium" :icon="SearchOutlined" @click="handleSearch">
                   搜索

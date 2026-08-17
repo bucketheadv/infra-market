@@ -324,3 +324,154 @@ const handleClick = (event: MouseEvent) => {
   transform: none;
 }
 </style>
+
+<style scoped>
+/* Button foundation for the rebuilt admin workspace.  Keep labels horizontal
+ * even when a legacy page is constrained by a table or grid column. */
+.theme-button {
+  min-width: max-content;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  box-shadow: none;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.theme-button__content {
+  white-space: nowrap;
+}
+
+.theme-button--primary {
+  background: #1f66d3;
+  box-shadow: 0 5px 12px rgba(31, 102, 211, .16);
+}
+
+.theme-button--primary:hover:not(.theme-button--disabled) {
+  background: #164fa8;
+  box-shadow: 0 7px 15px rgba(31, 102, 211, .2);
+  transform: translateY(-1px);
+}
+
+.theme-button--ghost {
+  color: #2b67b7;
+  background: #f5f9ff;
+}
+
+.theme-button--ghost:hover:not(.theme-button--disabled) {
+  color: #164fa8;
+  background: #eaf3ff;
+  transform: none;
+}
+
+.theme-button--secondary {
+  border-color: #d7e1ec;
+  color: #52667e;
+  background: #fff;
+}
+
+.theme-button--secondary:hover:not(.theme-button--disabled) {
+  border-color: #afc7e5;
+  color: #1f66d3;
+  background: #f6f9fd;
+  transform: none;
+}
+
+/* Single button language used by list, form and execution screens. */
+.theme-button {
+  gap: 6px;
+  border-radius: 7px;
+  box-shadow: 0 1px 1px rgba(24, 45, 70, .04);
+  font-weight: 650;
+  letter-spacing: 0;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.theme-button--small {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.theme-button--medium {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.theme-button--large {
+  min-height: 36px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+.theme-button--primary {
+  border-color: #1f66d3;
+  background: #1f66d3;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .18);
+}
+
+.theme-button--primary:hover:not(.theme-button--disabled) {
+  border-color: #164fa8;
+  background: #164fa8;
+  box-shadow: 0 5px 12px rgba(31, 102, 211, .23);
+  transform: translateY(-1px);
+}
+
+.theme-button--secondary {
+  border-color: #cfdbea;
+  color: #3f546d;
+  background: #fff;
+}
+
+.theme-button--secondary:hover:not(.theme-button--disabled) {
+  border-color: #9ab8dd;
+  color: #1f66d3;
+  background: #f5f9ff;
+}
+
+.theme-button--ghost {
+  border-color: transparent;
+  color: #3d638d;
+  background: #f2f6fb;
+}
+
+.theme-button--ghost:hover:not(.theme-button--disabled) {
+  color: #1f66d3;
+  background: #e8f1ff;
+}
+
+.theme-button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(31, 102, 211, .16);
+}
+
+.theme-button--success:hover:not(.theme-button--disabled),
+.theme-button--warning:hover:not(.theme-button--disabled),
+.theme-button--danger:hover:not(.theme-button--disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 45, 70, .14);
+}
+
+.theme-button--success {
+  border-color: #178a58;
+  background: #178a58;
+  box-shadow: none;
+}
+
+.theme-button--warning {
+  border-color: #b7791f;
+  background: #b7791f;
+  box-shadow: none;
+}
+
+.theme-button--danger {
+  border-color: #c9372c;
+  background: #c9372c;
+  box-shadow: none;
+}
+
+.theme-button--disabled {
+  opacity: .5;
+}
+</style>

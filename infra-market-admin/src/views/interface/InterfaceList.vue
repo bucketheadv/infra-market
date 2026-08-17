@@ -43,7 +43,7 @@
       </template>
       
       <!-- 搜索表单 -->
-      <a-form :model="searchForm" class="search-form">
+      <a-form :model="searchForm" layout="vertical" class="search-form">
         <a-row :gutter="16">
           <a-col :xs="24" :sm="12" :md="10" :lg="10">
             <a-form-item label="接口名称">
@@ -131,7 +131,7 @@
             </a-form-item>
           </a-col>
           <a-col :xs="24" :sm="24" :md="24" :lg="24">
-            <a-form-item>
+            <a-form-item label="操作" class="search-action-item">
               <a-space>
                 <ThemeButton variant="primary" size="medium" :icon="SearchOutlined" @click="handleSearch">
                   搜索

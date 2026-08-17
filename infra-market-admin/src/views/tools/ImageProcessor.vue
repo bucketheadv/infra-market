@@ -1199,8 +1199,9 @@ onUnmounted(() => {
 <style scoped>
 .image-processor {
   min-height: 100%;
-  background: #f0f2f5;
-  padding: 24px;
+  width: 100%;
+  background: transparent;
+  padding: 30px 0 0;
 }
 
 .input-methods {

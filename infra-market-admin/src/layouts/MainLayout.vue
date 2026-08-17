@@ -6,8 +6,8 @@
           <span></span><span></span><span></span><span></span>
         </div>
         <div class="logo-text">
-          <span class="logo-title">基础设施市场</span>
-          <span class="logo-subtitle">Infra Market</span>
+          <span class="logo-title">运营控制台</span>
+          <span class="logo-subtitle">Infra Console</span>
         </div>
       </div>
       <div class="header-right">
@@ -1314,54 +1314,143 @@ const handleLogout = async () => {
   color: var(--primary-color);
 }
 
-/* High-contrast shell for the operational workspace. */
+/* The schedule console palette, adapted to the persistent left navigation. */
 .main-layout {
-  background: #eff5fc;
+  background: #eef2f6;
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 .header {
-  border-bottom-color: #dbe7f5;
+  height: 66px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    linear-gradient(90deg, #12363b 0%, #174247 48%, #1a4d53 100%);
+  box-shadow: 0 8px 24px rgba(16, 42, 46, 0.18);
+}
+
+.header::before {
+  display: none;
 }
 
 .logo-mark {
-  background: #182b49;
+  background: linear-gradient(145deg, #c9f0e5, #a8ddd0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.logo-mark span {
+  background: #174247;
+}
+
+.logo-mark span:nth-child(2),
+.logo-mark span:nth-child(3) {
+  background: #286269;
 }
 
 .logo-title {
-  color: #15233b;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .logo-subtitle {
-  color: #71819a;
+  color: #b8d0d0;
+}
+
+.header :deep(.theme-trigger),
+.user-dropdown {
+  border-color: rgba(168, 221, 208, 0.22);
+  background: rgba(40, 98, 105, 0.7);
+  color: #d7e8e7;
+}
+
+.header :deep(.theme-trigger):hover,
+.user-dropdown:hover {
+  border-color: rgba(168, 221, 208, 0.42);
+  background: rgba(40, 98, 105, 0.95);
+}
+
+.username,
+.user-dropdown:hover .username {
+  color: #ffffff;
+}
+
+.user-role,
+.user-dropdown:hover .user-role,
+.dropdown-icon,
+.user-dropdown:hover .dropdown-icon {
+  color: #b8d0d0;
+}
+
+.user-avatar,
+.user-dropdown:hover .user-avatar {
+  background: #a8ddd0;
+  color: #174247;
 }
 
 .sider {
-  border-right-color: #dbe7f5;
+  width: 224px !important;
+  min-width: 224px !important;
+  height: calc(100vh - 66px);
+  border-right: 0;
+  background: #174247;
+}
+
+.sider :deep(.ant-menu),
+.sider :deep(.ant-menu-sub) {
+  background: #174247;
+  color: #b8d0d0;
 }
 
 .sider :deep(.ant-menu) {
-  color: #4b5f7a;
+  padding: 16px 12px;
+}
+
+.sider :deep(.ant-menu-item),
+.sider :deep(.ant-menu-submenu-title) {
+  height: 40px;
+  margin: 4px 0;
+  line-height: 40px;
+  border-radius: 8px;
+}
+
+.sider :deep(.ant-menu-item .anticon),
+.sider :deep(.ant-menu-submenu-title .anticon) {
+  color: #b8d0d0;
+}
+
+.sider :deep(.ant-menu-item:hover),
+.sider :deep(.ant-menu-submenu-title:hover) {
+  background: rgba(181, 224, 216, 0.14) !important;
+  color: #ffffff;
 }
 
 .sider :deep(.ant-menu-item-selected) {
-  background: #e7f0ff !important;
-  color: #2563eb !important;
+  border-right: 0 !important;
+  background: rgba(40, 98, 105, 0.95) !important;
+  box-shadow: inset 0 0 0 1px rgba(168, 221, 208, 0.22);
+  color: #ffffff !important;
+  font-weight: 700;
 }
 
 .sider :deep(.ant-menu-item-selected .anticon),
 .sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
 .sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
-  color: #2563eb !important;
-}
-
-.sider :deep(.ant-menu-item:hover),
-.sider :deep(.ant-menu-submenu-title:hover) {
-  background: #f0f6ff !important;
-  color: #1d4ed8;
+  color: #a8ddd0 !important;
 }
 
 .main-content {
-  padding: 0 0 30px;
-  background: #eff5fc;
+  min-height: calc(100vh - 66px);
+  padding: 0 28px 52px;
+  overflow-y: auto;
+  background:
+    radial-gradient(950px 340px at 12% -10%, rgba(168, 221, 208, 0.18), transparent 60%),
+    radial-gradient(780px 320px at 96% 0%, rgba(31, 102, 211, 0.06), transparent 58%),
+    #eef2f6;
+}
+
+@media (max-width: 768px) {
+  .main-content { padding: 0 14px 32px; }
+  .sider { width: 200px !important; min-width: 200px !important; }
 }
 </style>

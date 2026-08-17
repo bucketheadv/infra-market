@@ -4,20 +4,20 @@
     <div class="page-orb page-orb-two" aria-hidden="true"></div>
 
     <section class="sign-in-shell">
-      <aside class="brand-panel" aria-label="基础设施市场">
+      <aside class="brand-panel" aria-label="运营控制台">
         <div class="brand-lockup">
           <div class="brand-logo" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>
           <div>
-            <p>基础设施市场</p>
-            <small>INFRA MARKET</small>
+            <p>运营控制台</p>
+            <small>INFRA CONSOLE</small>
           </div>
         </div>
 
         <div class="brand-panel-copy">
           <span class="copy-label">ADMIN PORTAL</span>
-          <h1>基础设施市场</h1>
+          <h1>运营控制台</h1>
           <p>账户登录</p>
         </div>
 
@@ -41,8 +41,8 @@
               <span></span><span></span><span></span><span></span>
             </div>
             <div>
-              <p>基础设施市场</p>
-              <small>INFRA MARKET</small>
+              <p>运营控制台</p>
+              <small>INFRA CONSOLE</small>
             </div>
           </div>
 
@@ -100,7 +100,7 @@
           </a-form>
         </div>
 
-        <p class="form-panel-footer">© {{ new Date().getFullYear() }} INFRA MARKET</p>
+        <p class="form-panel-footer">© {{ new Date().getFullYear() }} INFRA CONSOLE</p>
       </section>
     </section>
   </main>
@@ -592,5 +592,70 @@ const handleLogin = async () => {
   .form-heading h2 {
     font-size: 28px;
   }
+}
+
+/* Login shares the same schedule-console surface language as the workspace. */
+.sign-in-page {
+  background:
+    radial-gradient(1100px 420px at 8% -10%, rgba(168, 221, 208, 0.28), transparent 58%),
+    radial-gradient(900px 380px at 92% 0%, rgba(31, 102, 211, 0.08), transparent 55%),
+    linear-gradient(180deg, #f5f7fa 0%, #eef2f6 100%);
+}
+
+.page-orb { border-color: rgba(31, 102, 211, 0.1); }
+
+.sign-in-shell {
+  border: 1px solid #dce3ee;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(20, 32, 48, 0.12);
+}
+
+.brand-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    linear-gradient(135deg, #12363b, #174247 58%, #1a4d53);
+}
+
+.brand-logo {
+  background: linear-gradient(145deg, #c9f0e5, #a8ddd0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.brand-logo span,
+.brand-logo span:nth-child(2),
+.brand-logo span:nth-child(3) { background: #174247; }
+
+.brand-panel-copy .copy-label { color: #a8ddd0; }
+.brand-panel-copy h1 { color: #ffffff; }
+.brand-panel-copy p,
+.brand-panel-footer { color: #b8d0d0; }
+
+.form-panel { background: #ffffff; }
+.form-heading > span { color: #1f6f78; font-weight: 700; letter-spacing: 0.08em; }
+.form-heading h2 { color: #142033; font-weight: 700; }
+.form-heading p { color: #667789; }
+
+.sign-in-form :deep(.ant-form-item-label > label) { color: #4e6178; }
+.sign-in-form :deep(.ant-input),
+.sign-in-form :deep(.ant-input-affix-wrapper) {
+  border-color: #dbe1ea;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04);
+}
+
+.sign-in-form :deep(.ant-input-affix-wrapper-focused),
+.sign-in-form :deep(.ant-input:focus) {
+  border-color: #1f66d3;
+  box-shadow: 0 0 0 3px rgba(31, 102, 211, 0.12);
+}
+
+.sign-in-button {
+  background: linear-gradient(180deg, #2a74df, #1f66d3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(31, 102, 211, 0.22);
+}
+
+.sign-in-button:hover,
+.sign-in-button:focus {
+  background: linear-gradient(180deg, #2468cb, #164fa8) !important;
 }
 </style>

@@ -11,7 +11,7 @@
     <artifactId>infra-market-admin</artifactId>
     <packaging>pom</packaging>
     <name>infra-market-admin</name>
-    <description>Infra Market Admin Frontend</description>
+    <description>Infra Console Admin Frontend</description>
 
     <properties>
         <node.version>18.0.0</node.version>

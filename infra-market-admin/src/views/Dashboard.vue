@@ -3,8 +3,9 @@
     <!-- 欢迎横幅 -->
     <div class="welcome-banner">
       <div class="banner-content">
-        <h1 class="banner-title">欢迎回来！</h1>
-        <p class="banner-subtitle">基础设施市场管理系统</p>
+        <p class="banner-eyebrow">运营控制台</p>
+        <h1 class="banner-title">管理概览</h1>
+        <p class="banner-subtitle">查看系统资源、用户权限与接口服务的当前状态</p>
       </div>
       <div class="banner-decoration">
         <div class="decoration-circle"></div>
@@ -710,7 +711,7 @@ onMounted(() => {
 
 /* Dashboard visual language aligned to the refreshed sign-in page. */
 .dashboard {
-  padding: 20px 24px 0;
+  padding: 20px 0 0;
   background: transparent;
 }
 
@@ -942,44 +943,162 @@ onMounted(() => {
   background: var(--secondary-color);
 }
 
-/* Each summary category carries a dedicated operational color. */
+/* Dashboard hierarchy and metric cards follow the schedule console language. */
+.dashboard {
+  padding: 30px 0 0;
+  background: transparent;
+}
+
 .welcome-banner {
-  border-left: 4px solid #2563eb;
+  min-height: 96px;
+  margin-bottom: 22px;
+  padding: 4px 2px 20px;
+  border: 0;
+  border-bottom: 1px solid rgba(220, 227, 238, 0.9);
+  border-radius: 0;
+  color: #142033;
+  background: transparent;
+  box-shadow: none;
 }
 
-.stat-card-users {
-  border-left: 3px solid #2563eb;
+.banner-title {
+  margin-bottom: 6px;
+  color: #142033;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  text-shadow: none;
 }
 
-.stat-card-users .stat-icon {
-  background: #e8f0ff !important;
-  color: #2563eb;
+.banner-eyebrow {
+  margin: 0 0 6px;
+  color: #1f6f78;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
-.stat-card-roles {
-  border-left: 3px solid #059669;
+.banner-subtitle {
+  color: #667789;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 1;
 }
 
-.stat-card-roles .stat-icon {
-  background: #e9faf2 !important;
-  color: #059669;
+.banner-decoration {
+  display: none;
 }
 
-.stat-card-permissions {
-  border-left: 3px solid #d97706;
+.stats-grid {
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
-.stat-card-permissions .stat-icon {
-  background: #fff5e6 !important;
-  color: #c56b05;
+.stat-card {
+  position: relative;
+  min-height: 146px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(220, 227, 238, 0.95);
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--metric-color) 5%, #ffffff), #ffffff 47%, #fbfcfe 100%);
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
 }
 
-.stat-card-online {
-  border-left: 3px solid #0e8797;
+.stat-card::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  content: '';
+  background: var(--metric-color);
 }
 
+.stat-card::after {
+  position: absolute;
+  right: -24px;
+  bottom: -46px;
+  width: 138px;
+  height: 138px;
+  border: 22px solid color-mix(in srgb, var(--metric-color) 11%, transparent);
+  border-radius: 50%;
+  content: '';
+}
+
+.stat-card-users { --metric-color: #377ee9; }
+.stat-card-roles { --metric-color: #159b68; }
+.stat-card-permissions { --metric-color: #c88720; }
+.stat-card-online { --metric-color: #167f90; }
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--metric-color) 32%, #dce3ee);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--metric-color) 13%, rgba(20, 32, 48, 0.1));
+}
+
+.stat-icon,
+.stat-card-roles .stat-icon,
+.stat-card-permissions .stat-icon,
 .stat-card-online .stat-icon {
-  background: #e8f8fa !important;
-  color: #0e8797;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--metric-color) 20%, transparent);
+  border-radius: 9px;
+  color: var(--metric-color);
+  background: color-mix(in srgb, var(--metric-color) 11%, #ffffff) !important;
+  font-size: 18px;
 }
+
+.stat-value {
+  margin-top: 16px;
+  color: #14243b;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.stat-label {
+  position: absolute;
+  top: 28px;
+  left: 70px;
+  color: #4e6178;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.stat-trend {
+  margin-top: 10px;
+}
+
+.trend-text { color: #75859a; opacity: 1; }
+.trend-value.positive { color: #178a58; }
+.trend-value.negative { color: #c9372c; }
+
+.content-grid { gap: 14px; margin-bottom: 20px; }
+
+.content-card {
+  border: 1px solid rgba(220, 227, 238, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
+}
+
+.card-header {
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+}
+
+.card-title,
+.section-title { color: #142033; font-weight: 700; }
+.card-title-icon { color: #1f66d3; }
+.card-content { padding: 14px 20px 18px; }
+.user-avatar { background: #eaf2ff; color: #1f66d3; }
+.username,
+.info-value { color: #142033; }
+.login-time,
+.status-text,
+.info-label { color: #667789; opacity: 1; }
+.status-dot.online { background: #178a58; }
+.action-button { border-radius: 9px; }
 </style>

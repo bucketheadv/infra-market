@@ -459,25 +459,30 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
   color: #ffadd2;
 }
 
-/* Page-level navigation remains compact while separating it from the canvas. */
+/* Page-level navigation, intentionally restrained rather than card-like. */
 .breadcrumb-container {
-  height: 52px;
-  padding: 0 18px;
+  height: 48px;
+  padding: 0 0 0 12px;
   display: flex;
   align-items: center;
   position: relative;
-  border-bottom: 1px solid #d7e4f5;
-  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
   box-shadow: none;
 }
 
 .breadcrumb-container::before {
-  display: none;
+  content: '';
+  width: 3px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--primary-color);
 }
 
 .breadcrumb {
-  color: #61738f;
-  font-size: 13px;
+  color: #8b98a8;
+  font-size: 12px;
   height: 100%;
   display: flex;
   align-items: center;
@@ -485,9 +490,9 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb :deep(.ant-breadcrumb-separator) {
-  margin: 0 10px;
-  color: #a2b2c7;
-  font-size: 13px;
+  margin: 0 7px;
+  color: #b5c0ce;
+  font-size: 11px;
   height: 20px;
   display: inline-flex;
   align-items: center;
@@ -521,8 +526,7 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb-link {
-  color: #4e6381;
-  font-weight: 500;
+  color: #718198;
 }
 
 .breadcrumb-link:hover {
@@ -531,18 +535,55 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 .breadcrumb-text {
-  color: #4e6381;
+  color: #718198;
 }
 
 .breadcrumb-current {
-  color: #182b49;
-  font-weight: 700;
+  color: var(--text-color);
+  font-weight: 600;
 }
 
 .breadcrumb-icon {
-  color: #2563eb;
-  font-size: 14px;
+  color: var(--primary-color);
+  font-size: 12px;
   display: inline-flex;
   align-items: center;
+}
+
+/* A quiet context row, matching the schedule console page header. */
+.breadcrumb-container {
+  height: 46px;
+  padding: 0 2px;
+  border-bottom: 1px solid rgba(220, 227, 238, 0.9);
+  background: transparent;
+}
+
+.breadcrumb-container::before {
+  display: none;
+}
+
+.breadcrumb {
+  color: #667789;
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 12px;
+}
+
+.breadcrumb :deep(.ant-breadcrumb-separator) {
+  color: #a6b2c1;
+}
+
+.breadcrumb-link,
+.breadcrumb-text {
+  color: #667789;
+}
+
+.breadcrumb-link:hover,
+.breadcrumb-icon {
+  color: #1f66d3;
+}
+
+.breadcrumb-current {
+  color: #142033;
+  font-weight: 700;
 }
 </style>

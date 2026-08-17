@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
 /* 导入 Space Mono 字体 - 本地文件 */
 @font-face {
   font-family: 'Space Mono';
@@ -8,17 +10,13 @@
 }
 
 :root {
-  --primary-color: #2563eb;
-  --secondary-color: #1d4ed8;
-  --accent-color: #60a5fa;
-  --background-color: #eff5fc;
-  --text-color: #15233b;
-  --border-color: #d7e4f5;
-  --shadow-color: rgba(37, 99, 235, 0.1);
-  --success-color: #059669;
-  --warning-color: #d97706;
-  --danger-color: #dc2626;
-  --info-color: #0e8797;
+  --primary-color: #1f66d3;
+  --secondary-color: #164fa8;
+  --accent-color: #a8ddd0;
+  --background-color: #eef2f6;
+  --text-color: #142033;
+  --border-color: #dce3ee;
+  --shadow-color: rgba(20, 32, 48, 0.08);
 }
 
 * {
@@ -29,7 +27,7 @@
 
 html, body {
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 #app {
@@ -72,13 +70,13 @@ html, body {
 
 /* 主题样式 */
 .theme-default {
-  --primary-color: #2563eb;
-  --secondary-color: #1d4ed8;
-  --accent-color: #60a5fa;
-  --background-color: #eff5fc;
-  --text-color: #15233b;
-  --border-color: #d7e4f5;
-  --shadow-color: rgba(37, 99, 235, 0.1);
+  --primary-color: #1f66d3;
+  --secondary-color: #164fa8;
+  --accent-color: #a8ddd0;
+  --background-color: #eef2f6;
+  --text-color: #142033;
+  --border-color: #dce3ee;
+  --shadow-color: rgba(20, 32, 48, 0.08);
 }
 
 .theme-purple {
@@ -490,7 +488,7 @@ html, body {
   box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
 }
 
-/* Shared field editor modal. */
+/* Shared field editor modal used by activity components and templates. */
 .field-editor-modal .ant-modal-content {
   overflow: hidden;
   border: 1px solid #e1e8f2;
@@ -652,77 +650,807 @@ html, body {
   background: var(--secondary-color);
 }
 
-/* Clear semantic colors keep operational states legible across every page. */
+/* Schedule-admin inspired shared surfaces. */
 html,
 body {
-  background: var(--background-color);
-  color: var(--text-color);
+  color: #142033;
+  background:
+    radial-gradient(1100px 420px at 8% -10%, rgba(168, 221, 208, 0.24), transparent 58%),
+    radial-gradient(900px 380px at 92% 0%, rgba(31, 102, 211, 0.08), transparent 55%),
+    linear-gradient(180deg, #f5f7fa 0%, #eef2f6 48%, #e9eef4 100%);
 }
 
-#app .ant-btn-primary {
-  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+#app .main-content > :not(.breadcrumb-container) {
+  width: min(1320px, 100%);
+  margin-inline: auto;
 }
 
-#app .ant-btn-primary:hover,
-#app .ant-btn-primary:focus {
-  box-shadow: 0 7px 16px rgba(29, 78, 216, 0.22);
+#app .main-content > :is(.user-list, .role-list, .permission-list, .interface-list,
+  .user-form, .role-form, .permission-form,
+  .interface-edit-page, .interface-execute-page) {
+  background: transparent !important;
 }
 
-#app .ant-badge-status-success .ant-badge-status-dot,
-#app .ant-badge-status-success .ant-badge-status-processing {
-  background: var(--success-color);
+#app .main-content .ant-card,
+#app .main-content .content-card {
+  border: 1px solid #dce3ee !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
 }
 
-#app .ant-badge-status-warning .ant-badge-status-dot {
-  background: var(--warning-color);
+#app .main-content .ant-card-head,
+#app .main-content .card-header {
+  border-bottom-color: #eef2f7 !important;
+  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
 }
 
-#app .ant-badge-status-error .ant-badge-status-dot {
-  background: var(--danger-color);
-}
-
-#app .ant-tag-green {
-  border-color: #a7e5ce;
-  background: #ecfbf4;
-  color: #047857;
-}
-
-#app .ant-tag-orange,
-#app .ant-tag-gold {
-  border-color: #f5cf8a;
-  background: #fff8e8;
-  color: #b45309;
-}
-
-#app .ant-tag-cyan {
-  border-color: #9ddce4;
-  background: #eaf9fb;
-  color: #0e7490;
-}
-
-/* Data-heavy screens need stronger text contrast than the surrounding shell. */
-#app .main-content .ant-table {
-  color: #263b5b;
-}
-
-#app .main-content .ant-table-thead > tr > th {
-  color: #405777 !important;
-  background: #f5f8fc !important;
-  border-bottom-color: #dbe6f3 !important;
+#app .main-content .ant-card-head-title,
+#app .main-content .card-title,
+#app .main-content .section-title {
+  color: #142033 !important;
   font-weight: 700;
 }
 
+#app .main-content .ant-input,
+#app .main-content .ant-input-affix-wrapper,
+#app .main-content .ant-select-selector,
+#app .main-content .ant-picker,
+#app .main-content .ant-input-number {
+  border-color: #dbe1ea !important;
+  border-radius: 9px !important;
+  color: #142033 !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04) !important;
+}
+
+#app .main-content .ant-input:focus,
+#app .main-content .ant-input-affix-wrapper-focused,
+#app .main-content .ant-select-focused .ant-select-selector,
+#app .main-content .ant-picker-focused,
+#app .main-content .ant-input-number-focused {
+  border-color: #1f66d3 !important;
+  box-shadow: 0 0 0 3px rgba(31, 102, 211, 0.12) !important;
+}
+
+#app .main-content .ant-btn-primary {
+  border-color: #1f66d3;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #2a74df, #1f66d3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(31, 102, 211, 0.22);
+  font-weight: 650;
+}
+
+#app .main-content .ant-btn-primary:hover,
+#app .main-content .ant-btn-primary:focus {
+  border-color: #164fa8;
+  background: linear-gradient(180deg, #2468cb, #164fa8);
+}
+
+#app .main-content .ant-table {
+  color: #142033 !important;
+  font-size: 13px;
+}
+
+#app .main-content .ant-table-thead > tr > th {
+  color: #6f7d91 !important;
+  border-bottom-color: #edf0f4 !important;
+  background: #f6f8fb !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 #app .main-content .ant-table-tbody > tr > td {
-  color: #263b5b !important;
-  border-bottom-color: #e4ecf6 !important;
+  color: #142033 !important;
+  border-bottom-color: #edf0f4 !important;
   font-weight: 500;
 }
 
 #app .main-content .ant-table-tbody > tr:hover > td {
-  background: #f0f6ff !important;
+  background: #f7faff !important;
 }
 
-#app .main-content .ant-table .ant-typography-secondary,
-#app .main-content .ant-table .ant-table-cell .secondary-text {
-  color: #627794 !important;
+#app .main-content .ant-tag {
+  border-radius: 999px;
+  padding-inline: 8px;
+  font-weight: 650;
+}
+
+#app .main-content .ant-tag-green { color: #0f6b45; background: #e8f8f0; border-color: #b7e4cb; }
+#app .main-content .ant-tag-orange,
+#app .main-content .ant-tag-gold { color: #8a5a12; background: #fff6e8; border-color: #f0d3a0; }
+#app .main-content .ant-tag-red { color: #b42318; background: #fff1f0; border-color: #f3c1bc; }
+#app .main-content .ant-tag-blue { color: #1f4f9c; background: #ebf2ff; border-color: #bfd2f7; }
+
+/* Every business view uses the same page, panel and form rhythm. */
+#app .main-content > :is(.user-list, .role-list, .permission-list, .interface-list,
+  .user-form, .role-form, .permission-form,
+  .interface-edit-page, .interface-execute-page, .activity-list, .template-list,
+  .component-list, .activity-edit, .template-edit, .component-edit) {
+  min-height: auto !important;
+  padding: 30px 0 0 !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) :is(.search-form, .filter-form) {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-bottom: 16px !important;
+  padding: 16px 18px !important;
+  border: 1px solid #dce3ee !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) :is(.search-form, .filter-form) .ant-form-item {
+  margin-bottom: 0;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) :is(.user-table, .role-table,
+  .permission-table, .interface-table, .activity-table, .template-table, .component-table) {
+  overflow: hidden;
+  border: 1px solid #dce3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
+}
+
+#app .main-content :is(.form-header, .page-header) {
+  min-height: 78px;
+  margin: 0 !important;
+  padding: 4px 2px 20px !important;
+  border-bottom: 1px solid rgba(220, 227, 238, 0.9) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#app .main-content :is(.form-header, .page-header) :is(h1, h2, h3, .page-title, .form-title) {
+  color: #142033 !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.4px;
+}
+
+#app .main-content :is(.form-header, .page-header) :is(p, .page-subtitle, .form-subtitle) {
+  color: #667789 !important;
+  font-size: 13px !important;
+}
+
+#app .main-content :is(.form-content, .page-content) {
+  padding: 22px 0 0 !important;
+  background: transparent !important;
+}
+
+#app .main-content .form-card {
+  overflow: hidden;
+  border: 1px solid #dce3ee !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
+}
+
+#app .main-content .form-section {
+  margin: 0 0 16px !important;
+  padding: 18px !important;
+  border: 1px solid #e5eaf1 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
+}
+
+#app .main-content .form-section :is(h2, h3, h4, .section-title) {
+  color: #142033 !important;
+  font-weight: 700;
+}
+
+#app .main-content .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px !important;
+  padding: 14px 18px !important;
+  border: 1px solid #dce3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04);
+}
+
+#app .ant-modal-content,
+#app .ant-drawer-content {
+  border: 1px solid #dce3ee;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(14, 24, 39, 0.22);
+}
+
+#app .ant-modal-header {
+  padding: 18px 20px;
+  border-bottom-color: #eef2f7;
+  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+}
+
+#app .ant-modal-title {
+  color: #142033;
+  font-weight: 700;
+}
+
+/* List pages used to stack every row action vertically.  The new workbench
+ * keeps related actions in a compact horizontal group and only wraps when a
+ * narrow table column genuinely requires a second line. */
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .action-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .action-buttons .action-btn {
+  height: 28px;
+  min-width: auto;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .action-buttons .action-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Ant Design renders clearable inputs with a wrapper and an inner input.
+ * Styling both produced the visible double frame in list filters. */
+#app .main-content .ant-input-affix-wrapper > .ant-input,
+#app .main-content .ant-input-affix-wrapper > .ant-input:focus,
+#app .main-content .ant-input-affix-wrapper > .ant-input:hover {
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form {
+  display: block;
+  margin-bottom: 12px !important;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-form-item {
+  margin-bottom: 8px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-form-item-label {
+  padding: 0 0 3px;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-form-item-label > label {
+  height: auto;
+  color: #5e7088;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form :is(.ant-input, .ant-input-affix-wrapper,
+  .ant-input-number, .ant-select-selector) {
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-input-number-input {
+  height: 26px;
+  line-height: 26px;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form :is(.ant-input, .ant-input-affix-wrapper) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 26px;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selector {
+  height: 28px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selection-item,
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selection-placeholder {
+  line-height: 26px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .search-action-item {
+  display: block;
+  min-height: 0;
+  margin-bottom: 8px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .search-action-item .ant-form-item-control {
+  width: 100%;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .search-action-item .ant-space {
+  display: flex;
+  align-items: center;
+  gap: 8px !important;
+}
+
+#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
+  .activity-list, .template-list, .component-list) .search-form .search-action-item .theme-button {
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Save/cancel bars are an end-of-flow decision area, so center them across
+ * every editor rather than inheriting an incidental right alignment. */
+#app .main-content .form-actions {
+  justify-content: center !important;
+}
+
+/* The execution view is used while reading request/response payloads, so it
+ * needs a denser rhythm than the editor pages. */
+#app .main-content .interface-execute-page > .form-content {
+  padding: 0 0 18px !important;
+}
+
+#app .main-content .interface-execute-page .form-card {
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+#app .main-content .interface-execute-page .form-header {
+  min-height: 0;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border: 1px solid #dce5ef !important;
+  border-bottom: 1px solid #e5ebf2 !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #ffffff !important;
+}
+
+#app .main-content .interface-execute-page .header-content {
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#app .main-content .interface-execute-page .header-icon {
+  width: 28px;
+  height: 28px;
+  margin-right: 9px;
+  border-radius: 7px;
+  background: #e3f1ef;
+  box-shadow: none;
+}
+
+#app .main-content .interface-execute-page .header-icon .anticon {
+  color: #1f6f78;
+  font-size: 15px;
+}
+
+#app .main-content .interface-execute-page .header-title {
+  margin-bottom: 1px;
+  color: #1c2e45;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#app .main-content .interface-execute-page .header-subtitle {
+  color: #78889b;
+  font-size: 12px;
+}
+
+#app .main-content .interface-execute-page .header-actions .theme-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 3px 6px;
+  border-color: #d6e1eb;
+  color: #4b647b;
+  background: #fff;
+}
+
+#app .main-content .interface-execute-page .form-section {
+  margin-bottom: 10px !important;
+  padding: 12px !important;
+}
+
+#app .main-content .interface-execute-page .section-header {
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+}
+
+#app .main-content .interface-execute-page .main-tabs {
+  margin-top: 12px;
+}
+
+#app .main-content .interface-execute-page .main-tabs .ant-tabs-nav {
+  margin-bottom: 8px;
+}
+
+/* Every editor now uses one compact header instead of a header card followed
+ * by a second empty page-header strip. */
+#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .form-header {
+  min-height: 0;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-content {
+  min-height: 58px;
+  padding: 9px 14px;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(25, 43, 65, .05);
+}
+
+#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-icon .anticon {
+  font-size: 16px;
+}
+
+#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .form-content {
+  padding: 0 0 20px !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) {
+  padding-top: 16px !important;
+}
+
+/* Native Ant buttons follow the same compact, flat treatment as ThemeButton. */
+#app .main-content .ant-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-color: #cfdbea;
+  border-radius: 7px;
+  color: #3f546d;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(24, 45, 70, .04);
+  font-size: 12px;
+  font-weight: 650;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#app .main-content .ant-btn:hover,
+#app .main-content .ant-btn:focus {
+  border-color: #9ab8dd;
+  color: #1f66d3;
+  background: #f5f9ff;
+  box-shadow: 0 2px 5px rgba(31, 102, 211, .08);
+}
+
+#app .main-content .ant-btn.ant-btn-primary {
+  border-color: #1f66d3;
+  color: #fff;
+  background: #1f66d3;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .18);
+}
+
+#app .main-content .ant-btn.ant-btn-primary:hover,
+#app .main-content .ant-btn.ant-btn-primary:focus {
+  border-color: #164fa8;
+  color: #fff;
+  background: #164fa8;
+  box-shadow: 0 5px 12px rgba(31, 102, 211, .23);
+  transform: translateY(-1px);
+}
+
+#app .main-content .ant-btn.ant-btn-icon-only {
+  width: 30px;
+  padding-inline: 0;
+}
+
+/* The execution workspace is intentionally a single, calm working surface:
+ * controls on the left, outcome on the right, without empty card layers. */
+#app .main-content .interface-execute-page .form-section.workspace-section {
+  height: 100%;
+  margin-bottom: 0 !important;
+  padding: 14px 16px 16px !important;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 32, 48, .04);
+}
+
+#app .main-content .interface-execute-page .workspace-section .section-header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom-color: #e7edf4;
+}
+
+#app .main-content .interface-execute-page .workspace-section .section-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+  border-radius: 8px;
+  background: #eaf2ff;
+}
+
+#app .main-content .interface-execute-page .workspace-section .section-icon .anticon {
+  color: #1f66d3;
+}
+
+#app .main-content .interface-execute-page .workspace-section .section-title {
+  color: #1c2e45;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#app .main-content .interface-execute-page .workspace-section--parameters .param-group {
+  margin-bottom: 14px;
+}
+
+#app .main-content .interface-execute-page .workspace-section--parameters .param-group > h4 {
+  margin-bottom: 8px;
+  color: #32465f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Every editor follows the execution screen's connected-header pattern. */
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .form-header {
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border: 1px solid #dce5ef !important;
+  border-bottom: 1px solid #e5ebf2 !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-content {
+  min-height: 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-icon {
+  width: 28px !important;
+  height: 28px !important;
+  margin-right: 9px !important;
+  border-radius: 7px !important;
+  background: #e3f1ef !important;
+  box-shadow: none !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-icon .anticon {
+  color: #1f6f78 !important;
+  font-size: 15px !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-title {
+  margin-bottom: 1px !important;
+  color: #1c2e45 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .header-subtitle {
+  color: #78889b !important;
+  font-size: 12px !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .form-content {
+  padding: 0 0 20px !important;
+}
+
+#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
+  .activity-edit, .template-edit, .component-edit) .form-card {
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+/* One button system for every page, modal and table.  The #app anchor makes
+ * these rules win over legacy component-level variations. */
+#app .theme-button,
+#app .ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid #cbd9e8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(24, 45, 70, .05);
+  color: #405873;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#app .theme-button--small,
+#app .ant-btn-sm {
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+#app .theme-button--large,
+#app .ant-btn-lg {
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+#app .theme-button--primary,
+#app .ant-btn-primary {
+  border-color: #1f66d3 !important;
+  background: #1f66d3 !important;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .18) !important;
+  color: #ffffff !important;
+}
+
+#app .theme-button--primary:hover:not(.theme-button--disabled),
+#app .ant-btn-primary:hover:not(:disabled),
+#app .ant-btn-primary:focus:not(:disabled) {
+  border-color: #164fa8 !important;
+  background: #164fa8 !important;
+  box-shadow: 0 5px 12px rgba(31, 102, 211, .23) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+#app .theme-button--secondary:hover:not(.theme-button--disabled),
+#app .ant-btn-default:hover:not(:disabled),
+#app .ant-btn-default:focus:not(:disabled) {
+  border-color: #9ab8dd !important;
+  background: #f5f9ff !important;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .09) !important;
+  color: #1f66d3 !important;
+}
+
+#app .theme-button--ghost {
+  border-color: transparent;
+  background: #eef5ff;
+  box-shadow: none;
+  color: #2d64ad;
+}
+
+#app .theme-button--ghost:hover:not(.theme-button--disabled) {
+  border-color: #c6d9f4;
+  background: #e2efff;
+  color: #164fa8;
+}
+
+#app .theme-button--success { border-color: #198754; background: #198754; color: #fff; }
+#app .theme-button--warning { border-color: #b87516; background: #b87516; color: #fff; }
+#app .theme-button--danger,
+#app .ant-btn-dangerous { border-color: #c9372c; background: #c9372c; color: #fff; }
+
+/* Table actions retain one compact shape while their colour explains intent. */
+#app .action-btn.edit-btn,
+#app .action-btn.view-btn,
+#app .action-btn.detail-btn {
+  border-color: #bfd4f4;
+  background: #edf5ff;
+  color: #2563b8;
+}
+
+#app .action-btn.copy-btn,
+#app .action-btn.reset-btn {
+  border-color: #c9d8ed;
+  background: #f4f7fc;
+  color: #526b8b;
+}
+
+#app .action-btn.execute-btn {
+  border-color: #aee0d2;
+  background: #eaf8f3;
+  color: #13795b;
+}
+
+#app .action-btn.status-btn {
+  border-color: #bde3cf;
+  background: #effaf4;
+  color: #168457;
+}
+
+#app .action-btn.status-btn.disable-btn {
+  border-color: #f2d3a1;
+  background: #fff7e9;
+  color: #a96612;
+}
+
+#app .action-btn.delete-btn {
+  border-color: #f0c7c3;
+  background: #fff2f1;
+  color: #c13d34;
+}
+
+#app .action-btn.edit-btn:hover,
+#app .action-btn.view-btn:hover,
+#app .action-btn.detail-btn:hover { border-color: #7da9e5; background: #e0eeff; color: #174f9d; }
+#app .action-btn.copy-btn:hover,
+#app .action-btn.reset-btn:hover { border-color: #aebfd8; background: #edf2f8; color: #38546f; }
+#app .action-btn.execute-btn:hover { border-color: #79c9b2; background: #dcf4eb; color: #0e684e; }
+#app .action-btn.status-btn:hover { border-color: #82cda6; background: #e0f6e9; color: #106b45; }
+#app .action-btn.status-btn.disable-btn:hover { border-color: #e7b968; background: #fff0d3; color: #87520f; }
+#app .action-btn.delete-btn:hover { border-color: #e5a29b; background: #ffe8e6; color: #a92c24; }
+
+/* 角色操作较多，保留纵向菜单式排列，避免一行按钮过挤。 */
+#app .main-content .role-list .action-buttons {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 88px;
+}
+
+#app .main-content .role-list .action-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+#app .theme-button--disabled,
+#app .ant-btn:disabled {
+  opacity: .48;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+#app .theme-button:focus-visible,
+#app .ant-btn:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(31, 102, 211, .16);
 }

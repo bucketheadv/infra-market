@@ -1,4 +1,4 @@
-# Infra Market Admin
+# 运营控制台（Infra Console）
 
 基于 Vue 3 + TypeScript + Ant Design Vue 的管理后台前端项目。
 
@@ -107,7 +107,7 @@ server: {
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
-VITE_APP_TITLE=Infra Market Admin
+VITE_APP_TITLE=运营控制台
 ```
 
 ## 使用说明

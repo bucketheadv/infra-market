@@ -1,7 +1,7 @@
 {
   "name": "infra-market-admin",
   "version": "1.0.0",
-  "description": "Infra Market Admin Frontend",
+  "description": "Infra Console Admin Frontend",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",

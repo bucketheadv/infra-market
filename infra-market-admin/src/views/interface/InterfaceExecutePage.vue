@@ -39,60 +39,58 @@
             <a-spin size="large" />
           </div>
           <div v-else-if="interfaceData" class="interface-info">
-            <table class="interface-info-table">
-              <tbody>
-                <tr>
-                  <th scope="row">接口名称</th>
-                  <td><span class="info-value">{{ interfaceData.name }}</span></td>
-                  <th scope="row">请求方法</th>
-                  <td>
-                    <a-tag :color="getMethodColor(interfaceData.method)" class="method-tag">
-                      {{ interfaceData.method }}
-                    </a-tag>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">请求 URL</th>
-                  <td colspan="3"><code class="url-text">{{ interfaceData.url }}</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">接口描述</th>
-                  <td colspan="3"><span class="description-text">{{ interfaceData.description || '暂无描述' }}</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">POST 类型</th>
-                  <td>
-                    <a-tag v-if="interfaceData.postType" color="blue" class="post-type-tag">{{ getPostTypeLabel(interfaceData.postType) }}</a-tag>
-                    <span v-else class="text-muted">-</span>
-                  </td>
-                  <th scope="row">接口环境</th>
-                  <td>
-                    <a-tag v-if="interfaceData.environment" :color="getTagColor(interfaceData.environment)" class="tag-tag">{{ getTagLabel(interfaceData.environment) }}</a-tag>
-                    <span v-else class="text-muted">-</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">状态</th>
-                  <td>
-                    <a-tag :color="interfaceData.status === 1 ? 'green' : 'red'" class="status-tag">
-                      {{ interfaceData.status === 1 ? '启用' : '禁用' }}
-                    </a-tag>
-                  </td>
-                  <th scope="row">超时时间</th>
-                  <td><span class="timeout-text">{{ interfaceData.timeout ? formatTimeout(interfaceData.timeout) : '-' }}</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">取值路径</th>
-                  <td><code v-if="interfaceData.valuePath" class="value-path-text">{{ interfaceData.valuePath }}</code><span v-else class="text-muted">-</span></td>
-                  <th scope="row">创建时间</th>
-                  <td><span class="time-text">{{ formatDateTime(interfaceData.createTime) }}</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">更新时间</th>
-                  <td colspan="3"><span class="time-text">{{ formatDateTime(interfaceData.updateTime) }}</span></td>
-                </tr>
-              </tbody>
-            </table>
+            <dl class="interface-info-grid">
+              <div class="interface-info-item">
+                <dt>接口名称</dt>
+                <dd class="info-value">{{ interfaceData.name }}</dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>请求方法</dt>
+                <dd><a-tag :color="getMethodColor(interfaceData.method)" class="method-tag">{{ interfaceData.method }}</a-tag></dd>
+              </div>
+              <div class="interface-info-item interface-info-item--wide">
+                <dt>请求 URL</dt>
+                <dd><code class="url-text">{{ interfaceData.url }}</code></dd>
+              </div>
+              <div class="interface-info-item interface-info-item--wide">
+                <dt>接口描述</dt>
+                <dd class="description-text">{{ interfaceData.description || '暂无描述' }}</dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>POST 类型</dt>
+                <dd>
+                  <a-tag v-if="interfaceData.postType" color="blue" class="post-type-tag">{{ getPostTypeLabel(interfaceData.postType) }}</a-tag>
+                  <span v-else class="text-muted">-</span>
+                </dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>接口环境</dt>
+                <dd>
+                  <a-tag v-if="interfaceData.environment" :color="getTagColor(interfaceData.environment)" class="tag-tag">{{ getTagLabel(interfaceData.environment) }}</a-tag>
+                  <span v-else class="text-muted">-</span>
+                </dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>状态</dt>
+                <dd><a-tag :color="interfaceData.status === 1 ? 'green' : 'red'" class="status-tag">{{ interfaceData.status === 1 ? '启用' : '禁用' }}</a-tag></dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>超时时间</dt>
+                <dd class="timeout-text">{{ interfaceData.timeout ? formatTimeout(interfaceData.timeout) : '-' }}</dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>取值路径</dt>
+                <dd><code v-if="interfaceData.valuePath" class="value-path-text">{{ interfaceData.valuePath }}</code><span v-else class="text-muted">-</span></dd>
+              </div>
+              <div class="interface-info-item">
+                <dt>创建时间</dt>
+                <dd class="time-text">{{ formatDateTime(interfaceData.createTime) }}</dd>
+              </div>
+              <div class="interface-info-item interface-info-item--wide">
+                <dt>更新时间</dt>
+                <dd class="time-text">{{ formatDateTime(interfaceData.updateTime) }}</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
@@ -106,10 +104,10 @@
                 <span>接口执行</span>
               </span>
             </template>
-            <a-row :gutter="24" class="content-row">
+            <a-row :gutter="16" class="content-row">
               <!-- 左侧：参数配置 -->
               <a-col :span="14">
-                <div class="form-section">
+                <div class="form-section workspace-section workspace-section--parameters">
                   <div class="section-header">
                     <div class="section-icon">
                       <SlidersOutlined />
@@ -299,14 +297,17 @@
                       <div class="param-group">
                         <h4>备注</h4>
                         <a-form-item name="remark">
-                          <a-textarea
-                            v-model:value="executeForm.remark"
-                            :placeholder="'请输入备注信息（选填）'"
-                            :rows="3"
-                            :maxlength="500"
-                            show-count
-                            allow-clear
-                          />
+                          <div class="remark-control">
+                            <a-textarea
+                              v-model:value="executeForm.remark"
+                              class="remark-textarea"
+                              :placeholder="'请输入备注信息（选填）'"
+                              :rows="3"
+                              :maxlength="500"
+                              show-count
+                              allow-clear
+                            />
+                          </div>
                         </a-form-item>
                       </div>
 
@@ -321,7 +322,7 @@
 
               <!-- 右侧：执行结果 -->
               <a-col :span="10">
-                <div class="form-section">
+                <div class="form-section workspace-section workspace-section--result">
                   <div class="section-header">
                     <div class="section-icon">
                       <BarChartOutlined />
@@ -2396,27 +2397,43 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .submit-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 100px;
-  font-size: 13px;
+  min-width: 112px;
+  min-height: 34px !important;
+  padding: 5px 14px !important;
+  border: 1px solid #1f66d3 !important;
+  border-radius: 8px !important;
+  background: #1f66d3 !important;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .18) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
 }
 
 .submit-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px var(--shadow-color, rgba(24, 144, 255, 0.2));
+  border-color: #164fa8 !important;
+  background: #164fa8 !important;
+  box-shadow: 0 5px 12px rgba(31, 102, 211, .24) !important;
 }
 
 .cancel-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 80px;
-  font-size: 13px;
+  min-width: 84px;
+  min-height: 34px !important;
+  padding: 5px 14px !important;
+  border: 1px solid #cbd9e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 1px rgba(24, 45, 70, .04) !important;
+  color: #435b76 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
 }
 
 .cancel-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-color: #9ab8dd !important;
+  background: #f5f9ff !important;
+  box-shadow: 0 3px 8px rgba(31, 102, 211, .1) !important;
+  color: #1f66d3 !important;
 }
 
 .loading-container {
@@ -2431,7 +2448,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   justify-content: center;
   align-items: center;
   min-height: 220px;
-  padding: 20px;
+  padding: 20px 0;
 }
 
 .result-empty-state {
@@ -2439,20 +2456,20 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 280px;
-  padding: 22px 20px 18px;
-  border: 1px dashed #cfdaea;
+  max-width: none;
+  padding: 24px 22px 20px;
+  border: 1px solid #dce7f3;
   border-radius: 10px;
-  background: #fbfcfe;
+  background: #f8fbff;
 }
 
 .result-empty-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--primary-color, #397ed7) 10%, #ffffff);
+  border-radius: 10px;
+  background: #eaf2ff;
   color: var(--primary-color, #397ed7);
 }
 
@@ -2461,23 +2478,23 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .result-empty-title {
-  margin-top: 10px;
-  color: #34445a;
-  font-size: 13px;
-  font-weight: 600;
+  margin-top: 12px;
+  color: #263950;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .result-empty-description {
-  margin-top: 4px;
-  color: #8b98a8;
+  margin-top: 5px;
+  color: #75869b;
   font-size: 12px;
 }
 
 .result-empty-action {
-  margin-top: 14px;
-  min-height: 28px;
-  padding: 4px 10px;
-  border-radius: 5px;
+  margin-top: 16px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 7px;
   font-size: 12px;
 }
 
@@ -3228,11 +3245,14 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   background: #fafafa;
   font-weight: 600;
   font-size: 12px;
+  padding: 7px 10px;
+  line-height: 18px;
 }
 
 .execution-records-table :deep(.ant-table-tbody > tr > td) {
   font-size: 12px;
-  padding: 8px 12px;
+  padding: 6px 10px;
+  line-height: 18px;
 }
 
 .text-muted {
@@ -4028,5 +4048,234 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border-color: #b8d5f5 !important;
   background: #f5f9ff !important;
   color: var(--primary-color, #397ed7) !important;
+}
+</style>
+
+<style scoped>
+/* Interface metadata is a set of facts, not a spreadsheet.  Render it as a
+ * responsive definition-card grid so long URLs and descriptions have room. */
+.interface-info {
+  padding: 4px 0 0;
+}
+
+.interface-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.interface-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border-right: 1px solid #e5ebf2;
+  border-bottom: 1px solid #e5ebf2;
+  background: #fff;
+  box-shadow: none;
+}
+
+.interface-info-item--wide {
+  grid-column: 1 / -1;
+  min-height: 44px;
+}
+
+.interface-info-item dt {
+  flex: 0 0 84px;
+  margin: 0;
+  color: #718299;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.interface-info-item dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #263950;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.interface-info-item .info-value {
+  color: #1c2e45;
+  font-size: 14px;
+}
+
+.interface-info-grid :deep(.ant-tag) {
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.interface-info-grid .url-text {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: #f5f8fc;
+  color: #246ac6;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.interface-info-grid .description-text,
+.interface-info-grid .time-text {
+  color: #53677f;
+  font-weight: 500;
+}
+
+.interface-info-grid .value-path-text {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid #f0d6a9;
+  border-radius: 6px;
+  background: #fff9ed;
+  color: #a05d0f;
+  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-size: 12px;
+}
+
+/* Keep the free-text field visibly editable; it is intentionally separate
+ * from code panels and therefore needs its own surface treatment. */
+.remark-control :deep(textarea.ant-input),
+:deep(textarea.remark-textarea),
+.remark-textarea :deep(textarea.ant-input) {
+  display: block;
+  min-height: 58px !important;
+  padding: 8px 0 28px !important;
+  border: 1px solid #b8c9dc !important;
+  border-radius: 7px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  color: #263950;
+  line-height: 1.5;
+}
+
+.remark-control :deep(.ant-input-textarea),
+.remark-control :deep(.ant-input-textarea-show-count),
+.remark-control :deep(.ant-input-textarea-affix-wrapper) {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #b8c9dc !important;
+  border-radius: 7px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.remark-control :deep(.ant-input-textarea textarea.ant-input) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  min-height: 66px !important;
+  padding: 10px 12px 28px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* `show-count` may place the supplied class on either the wrapper or the
+ * textarea depending on the component runtime. Target the actual editable
+ * node from the stable wrapper and move both placeholder and typed text. */
+.remark-control :deep(textarea) {
+  padding-top: 6px !important;
+  padding-left: 0 !important;
+  text-indent: 6px !important;
+}
+
+.remark-control :deep(textarea::placeholder) {
+  opacity: 1;
+}
+
+.remark-control :deep(.ant-input-textarea-show-count::after) {
+  right: 12px;
+  bottom: 7px;
+  color: #8190a3;
+  font-size: 12px;
+}
+
+.remark-control :deep(.ant-input-textarea:hover),
+.remark-control :deep(.ant-input-textarea-show-count:hover),
+.remark-control :deep(.ant-input-textarea-affix-wrapper:hover) {
+  border-color: #8fb5df !important;
+}
+
+.remark-control :deep(.ant-input-textarea:focus-within),
+.remark-control :deep(.ant-input-textarea-show-count:focus-within),
+.remark-control :deep(.ant-input-textarea-affix-wrapper:focus-within) {
+  border-color: #2c70c9 !important;
+  box-shadow: 0 0 0 2px rgba(44, 112, 201, .1) !important;
+}
+
+.remark-control :deep(textarea.ant-input:hover),
+:deep(textarea.remark-textarea:hover),
+.remark-textarea :deep(textarea.ant-input:hover) {
+  border-color: #8fb5df !important;
+}
+
+.remark-control :deep(textarea.ant-input:focus),
+:deep(textarea.remark-textarea:focus),
+.remark-textarea :deep(textarea.ant-input:focus) {
+  border-color: #2c70c9 !important;
+  box-shadow: 0 0 0 2px rgba(44, 112, 201, .1) !important;
+}
+
+.execution-records-table :deep(.ant-table-container) {
+  border: 1px solid #e1e8f1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.execution-records-table :deep(.ant-table-thead > tr > th) {
+  padding: 5px 8px;
+  color: #6a7b91;
+  background: #f7f9fc;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.execution-records-table :deep(.ant-table-tbody > tr > td) {
+  padding: 4px 8px;
+  color: #30435b;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.execution-records-table :deep(.ant-table-tbody > tr .ant-tag) {
+  min-height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.execution-records-table :deep(.ant-pagination) {
+  margin: 10px 0 0;
+}
+
+.response-headers-table th,
+.response-headers-table td,
+.record-summary-table th,
+.record-summary-table td {
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (max-width: 720px) {
+  .interface-info-grid { grid-template-columns: 1fr; }
+  .interface-info-item--wide { grid-column: auto; }
 }
 </style>
