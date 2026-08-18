@@ -1394,9 +1394,9 @@ body {
 }
 
 #app .action-btn.execute-btn {
-  border-color: #aee0d2;
-  background: #eaf8f3;
-  color: #13795b;
+  border-color: #c3c9f2;
+  background: #f0f1ff;
+  color: #596bc4;
 }
 
 #app .action-btn.status-btn {
@@ -1422,7 +1422,7 @@ body {
 #app .action-btn.detail-btn:hover { border-color: #7da9e5; background: #e0eeff; color: #174f9d; }
 #app .action-btn.copy-btn:hover,
 #app .action-btn.reset-btn:hover { border-color: #aebfd8; background: #edf2f8; color: #38546f; }
-#app .action-btn.execute-btn:hover { border-color: #79c9b2; background: #dcf4eb; color: #0e684e; }
+#app .action-btn.execute-btn:hover { border-color: #9ca8e7; background: #e5e8ff; color: #4354ab; }
 #app .action-btn.status-btn:hover { border-color: #82cda6; background: #e0f6e9; color: #106b45; }
 #app .action-btn.status-btn.disable-btn:hover { border-color: #e7b968; background: #fff0d3; color: #87520f; }
 #app .action-btn.delete-btn:hover { border-color: #e5a29b; background: #ffe8e6; color: #a92c24; }
@@ -1439,6 +1439,63 @@ body {
 #app .main-content .role-list .action-btn {
   width: 100%;
   justify-content: center;
+}
+
+/* The execute footer is a compact action toolbar, not a third card. */
+#app .main-content .interface-execute-page .form-actions {
+  margin-top: 16px !important;
+  padding: 14px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #e3eaf2 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#app .main-content .interface-execute-page .execution-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#app .main-content .interface-execute-page .execution-action-divider {
+  width: 1px;
+  height: 22px;
+  background: #dce5ef;
+}
+
+#app .main-content .interface-execute-page .interface-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#app .main-content .interface-execute-page .submit-btn,
+#app .main-content .interface-execute-page .cancel-btn {
+  box-sizing: border-box;
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+
+#app .main-content .interface-execute-page .submit-btn {
+  min-width: 118px;
+  padding-inline: 16px !important;
+}
+
+#app .main-content .interface-execute-page .cancel-btn {
+  min-width: 88px;
+  padding-inline: 14px !important;
 }
 
 #app .theme-button--disabled,

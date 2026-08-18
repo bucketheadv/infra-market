@@ -658,10 +658,11 @@
 
         <!-- 操作按钮区域 -->
         <div class="form-actions">
-          <a-space size="small">
+          <div class="execution-actions">
             <a-tag v-if="interfaceData?.environment" :color="getTagColor(interfaceData.environment)" class="interface-tag">
               {{ getTagLabel(interfaceData.environment) }}
             </a-tag>
+            <span v-if="interfaceData?.environment" class="execution-action-divider"></span>
             <ThemeButton 
               variant="primary" 
               size="small"
@@ -682,7 +683,7 @@
             >
               返回
             </ThemeButton>
-          </a-space>
+          </div>
         </div>
       </a-card>
     </div>
@@ -4272,6 +4273,74 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   padding: 6px 8px;
   font-size: 12px;
   line-height: 18px;
+}
+
+/* Use the same concise record summary language as the records workspace. */
+.record-detail-modal .record-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1c2e45;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.record-detail-modal .record-modal-title :deep(.anticon) {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  background: #eaf2ff;
+  color: #1f66d3;
+  font-size: 15px;
+}
+
+.record-detail-modal .record-summary-table {
+  overflow: hidden;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #263950;
+}
+
+.record-detail-modal .record-summary-table th,
+.record-detail-modal .record-summary-table td {
+  height: 44px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #e8edf4;
+  font-size: 13px;
+}
+
+.record-detail-modal .record-summary-table th {
+  width: 14%;
+  background: #f7f9fc;
+  color: #718299;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.record-detail-modal .record-summary-table td {
+  color: #263950;
+  font-weight: 600;
+}
+
+.record-detail-modal .record-summary-table th:not(:first-child) {
+  border-left: 1px solid #e8edf4;
+}
+
+.record-detail-modal .record-summary-table :deep(.ant-tag) {
+  min-width: 48px;
+  margin: 0;
+  padding-inline: 8px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.record-detail-modal .modal-footer-content {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 @media (max-width: 720px) {

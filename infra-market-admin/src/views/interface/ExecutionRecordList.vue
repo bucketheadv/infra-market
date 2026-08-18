@@ -1825,6 +1825,83 @@ onMounted(() => {
   border-color: transparent;
   box-shadow: none;
 }
+
+/* Execution detail summary: a compact definition grid rather than loose text. */
+.record-detail-modal .record-modal-title {
+  gap: 10px;
+  color: #1c2e45;
+  font-weight: 700;
+}
+
+.record-detail-modal .record-modal-title :deep(.anticon) {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  background: #eaf2ff;
+  color: #1f66d3;
+  font-size: 15px;
+}
+
+.record-detail-modal .record-summary {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-view) {
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-row > th),
+.record-detail-modal .record-summary :deep(.ant-descriptions-row > td) {
+  padding: 10px 13px;
+  border-bottom: 1px solid #e8edf4;
+  vertical-align: middle;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-row:last-child > th),
+.record-detail-modal .record-summary :deep(.ant-descriptions-row:last-child > td) {
+  border-bottom: 0;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-item-label) {
+  width: 108px;
+  background: #f7f9fc;
+  color: #718299;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-item-content) {
+  color: #263950;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-modal .record-summary :deep(.ant-descriptions-row > th:nth-child(3)),
+.record-detail-modal .record-summary :deep(.ant-descriptions-row > td:nth-child(4)) {
+  border-left: 1px solid #e8edf4;
+}
+
+.record-detail-modal .record-summary :deep(.ant-tag) {
+  min-width: 48px;
+  margin: 0;
+  padding-inline: 8px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.record-detail-modal .modal-footer-content {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
 </style>
 
 <style scoped>

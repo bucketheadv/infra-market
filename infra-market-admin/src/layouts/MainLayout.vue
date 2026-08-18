@@ -69,6 +69,7 @@
     <a-layout>
       <a-layout-sider width="200" class="sider">
         <a-menu
+          class="navigation-menu"
           mode="inline"
           :selectedKeys="selectedKeys"
           :openKeys="openKeys"
@@ -1452,5 +1453,102 @@ const handleLogout = async () => {
 @media (max-width: 768px) {
   .main-content { padding: 0 14px 32px; }
   .sider { width: 200px !important; min-width: 200px !important; }
+}
+
+/* Persistent navigation: stronger hierarchy without making the left rail busy. */
+.sider :deep(.navigation-menu) {
+  height: 100%;
+  padding: 18px 12px 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 208, 208, .3) transparent;
+}
+
+.sider :deep(.navigation-menu::-webkit-scrollbar) {
+  width: 5px;
+}
+
+.sider :deep(.navigation-menu::-webkit-scrollbar-thumb) {
+  border-radius: 99px;
+  background: rgba(184, 208, 208, .28);
+}
+
+.sider :deep(.navigation-menu > .ant-menu-item),
+.sider :deep(.navigation-menu > .ant-menu-submenu > .ant-menu-submenu-title) {
+  display: flex;
+  align-items: center;
+  padding-inline: 12px !important;
+  letter-spacing: .01em;
+}
+
+.sider :deep(.navigation-menu .ant-menu-item .anticon),
+.sider :deep(.navigation-menu .ant-menu-submenu-title .anticon) {
+  width: 18px;
+  margin-right: 10px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.sider :deep(.navigation-menu .ant-menu-submenu-arrow) {
+  color: #8fb2b3;
+}
+
+.sider :deep(.navigation-menu .ant-menu-submenu-open > .ant-menu-submenu-title) {
+  color: #ffffff;
+}
+
+.sider :deep(.navigation-menu .ant-menu-sub) {
+  position: relative;
+  margin: 2px 0 6px;
+  padding: 0 0 0 8px;
+}
+
+.sider :deep(.navigation-menu .ant-menu-sub::before) {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 27px;
+  width: 1px;
+  background: rgba(184, 208, 208, .18);
+  content: '';
+}
+
+.sider :deep(.navigation-menu .ant-menu-sub .ant-menu-item) {
+  position: relative;
+  height: 36px;
+  margin: 2px 0;
+  padding-left: 38px !important;
+  line-height: 36px;
+  font-size: 12px;
+}
+
+.sider :deep(.navigation-menu .ant-menu-sub .ant-menu-item::before) {
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  width: 7px;
+  height: 1px;
+  background: rgba(184, 208, 208, .32);
+  content: '';
+}
+
+.sider :deep(.navigation-menu .ant-menu-item-selected) {
+  position: relative;
+  background: rgba(57, 119, 123, .92) !important;
+  box-shadow: inset 0 0 0 1px rgba(168, 221, 208, .18);
+}
+
+.sider :deep(.navigation-menu .ant-menu-item-selected::after) {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  width: 3px;
+  height: 20px;
+  border: 0;
+  border-radius: 3px 0 0 3px;
+  background: #a8ddd0;
+  content: '';
+  opacity: 1;
+  transform: none;
 }
 </style>
