@@ -112,7 +112,13 @@
       
       <a-layout-content class="main-content">
         <Breadcrumb />
-        <router-view />
+        <router-view v-slot="{ Component, route }">
+          <!-- 列表页保留在内存中，返回时不重复挂载和请求数据。编辑页不缓存，避免保留过期表单。 -->
+          <keep-alive>
+            <component :is="Component" v-if="route.meta.keepAlive" :key="route.fullPath" />
+          </keep-alive>
+          <component :is="Component" v-if="!route.meta.keepAlive" />
+        </router-view>
       </a-layout-content>
     </a-layout>
   </a-layout>

@@ -23,13 +23,13 @@ const routes: RouteRecordRaw[] = [
         path: '',
         name: 'Dashboard',
         component: () => import('@/views/Dashboard.vue'),
-        meta: { title: '仪表盘' }
+        meta: { title: '仪表盘', keepAlive: true }
       },
       {
         path: '/system/users',
         name: 'Users',
         component: () => import('@/views/user/UserList.vue'),
-        meta: { title: '用户管理', permission: 'user:list' }
+        meta: { title: '用户管理', permission: 'user:list', keepAlive: true }
       },
       {
         path: '/system/users/create',
@@ -47,7 +47,7 @@ const routes: RouteRecordRaw[] = [
         path: '/system/roles',
         name: 'Roles',
         component: () => import('@/views/permission/RoleList.vue'),
-        meta: { title: '角色管理', permission: 'role:list' }
+        meta: { title: '角色管理', permission: 'role:list', keepAlive: true }
       },
       {
         path: '/system/roles/create',
@@ -65,7 +65,7 @@ const routes: RouteRecordRaw[] = [
         path: '/system/permissions',
         name: 'Permissions',
         component: () => import('@/views/permission/PermissionList.vue'),
-        meta: { title: '权限管理', permission: 'permission:list' }
+        meta: { title: '权限管理', permission: 'permission:list', keepAlive: true }
       },
       {
         path: '/system/permissions/create',
@@ -89,7 +89,7 @@ const routes: RouteRecordRaw[] = [
         path: '/tools/interface',
         name: 'InterfaceList',
         component: () => import('@/views/interface/InterfaceList.vue'),
-        meta: { title: '接口管理', permission: 'interface:list' }
+        meta: { title: '接口管理', permission: 'interface:list', keepAlive: true }
       },
       {
         path: '/tools/interface/create',
@@ -107,19 +107,19 @@ const routes: RouteRecordRaw[] = [
         path: '/tools/interface/:id/execute',
         name: 'InterfaceExecute',
         component: () => import('@/views/interface/InterfaceExecutePage.vue'),
-        meta: { title: '接口执行', permission: 'interface:execute' }
+        meta: { title: '接口执行', permission: 'interface:execute', keepAlive: true }
       },
       {
         path: '/tools/interface/execution/record',
         name: 'ExecutionRecordList',
         component: () => import('@/views/interface/ExecutionRecordList.vue'),
-        meta: { title: '接口执行日志', permission: 'interface:view' }
+        meta: { title: '接口执行日志', permission: 'interface:view', keepAlive: true }
       },
       {
         path: '/tools/image',
         name: 'ImageProcessor',
         component: () => import('@/views/tools/ImageProcessor.vue'),
-        meta: { title: '图片处理', permission: 'image:manage' }
+        meta: { title: '图片处理', permission: 'image:manage', keepAlive: true }
       },
     ]
   }
