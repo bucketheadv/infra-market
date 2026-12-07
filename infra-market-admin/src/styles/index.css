@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-/* 导入 Space Mono 字体 - 本地文件 */
+/* 导入本地 Space Mono 字体 */
 @font-face {
   font-family: 'Space Mono';
   src: url('/fonts/space-mono/SpaceMono-Regular.ttf') format('truetype');
@@ -9,14 +9,114 @@
   font-display: swap;
 }
 
-:root {
-  --primary-color: #1f66d3;
-  --secondary-color: #164fa8;
-  --accent-color: #a8ddd0;
-  --background-color: #eef2f6;
-  --text-color: #142033;
-  --border-color: #dce3ee;
-  --shadow-color: rgba(20, 32, 48, 0.08);
+/* ==========================================================================
+   Infra Market 全新双主题 Design Tokens（零保留旧版样式）
+   - 方案一：swiss（瑞士精密网格风）
+   - 方案四：google（谷歌 Material Design 3 风格）
+   ========================================================================== */
+
+:root,
+:root[data-theme='swiss'] {
+  --im-bg-canvas: #F5F5F2;
+  --im-bg-outer: #F5F5F2;
+  --im-bg-surface: #FFFFFF;
+  --im-bg-subtle: #EFEFEB;
+  --im-bg-hover: #FAFAF7;
+  --im-border: #E2E2DC;
+  --im-border-strong: #C9C9C0;
+  --im-text-primary: #141413;
+  --im-text-secondary: #5C5C57;
+  --im-text-muted: #8C8C85;
+  --im-accent: #D9381E;
+  --im-accent-hover: #BF2E17;
+  --im-accent-soft: #FDECE8;
+  --im-accent-ink: #FFFFFF;
+  --im-ink-solid: #141413;
+  --im-ok: #0D8A5E;
+  --im-ok-soft: #E6F5EF;
+  --im-warn: #B4690E;
+  --im-warn-soft: #FDF3E3;
+  --im-info: #1D4ED8;
+  --im-info-soft: #EAF0FF;
+  --im-danger: #D9381E;
+  --im-danger-soft: #FDECE8;
+  --im-radius-xs: 2px;
+  --im-radius-sm: 2px;
+  --im-radius-md: 2px;
+  --im-radius-lg: 2px;
+  --im-radius-pill: 2px;
+  --im-shadow-sm: none;
+  --im-shadow-md: 0 6px 20px rgba(20, 20, 19, 0.08);
+  --im-font-sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --im-font-display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --im-font-mono: 'JetBrains Mono', 'SF Mono', 'Space Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* 兼容变量别名 */
+  --primary-color: var(--im-accent);
+  --secondary-color: var(--im-accent-hover);
+  --accent-color: var(--im-accent);
+  --background-color: var(--im-bg-canvas);
+  --surface-color: var(--im-bg-surface);
+  --subtle-color: var(--im-bg-subtle);
+  --text-color: var(--im-text-primary);
+  --text-secondary: var(--im-text-secondary);
+  --text-muted: var(--im-text-muted);
+  --border-color: var(--im-border);
+  --border-strong: var(--im-border-strong);
+  --shadow-color: rgba(20, 20, 19, 0.08);
+  --light-color: #FFFFFF;
+  --light-accent-color: var(--im-accent-soft);
+}
+
+:root[data-theme='google'] {
+  --im-bg-canvas: #FFFFFF;
+  --im-bg-outer: #F0F4F9;
+  --im-bg-surface: #FFFFFF;
+  --im-bg-subtle: #F8FAFD;
+  --im-bg-hover: #EEF4FC;
+  --im-border: #E1E3E1;
+  --im-border-strong: #C4C7C5;
+  --im-text-primary: #1F1F1F;
+  --im-text-secondary: #444746;
+  --im-text-muted: #747775;
+  --im-accent: #0B57D0;
+  --im-accent-hover: #0842A0;
+  --im-accent-soft: #D3E3FD;
+  --im-accent-ink: #041E49;
+  --im-ink-solid: #0B57D0;
+  --im-ok: #188038;
+  --im-ok-soft: #E6F4EA;
+  --im-warn: #B06000;
+  --im-warn-soft: #FEF7E0;
+  --im-info: #1A73E8;
+  --im-info-soft: #E8F0FE;
+  --im-danger: #D93025;
+  --im-danger-soft: #FCE8E6;
+  --im-radius-xs: 8px;
+  --im-radius-sm: 10px;
+  --im-radius-md: 16px;
+  --im-radius-lg: 20px;
+  --im-radius-pill: 999px;
+  --im-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --im-shadow-md: 0 4px 16px rgba(11, 87, 208, 0.1);
+  --im-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --im-font-display: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --im-font-mono: 'JetBrains Mono', 'Roboto Mono', 'SF Mono', 'Space Mono', Menlo, monospace;
+
+  --primary-color: var(--im-accent);
+  --secondary-color: var(--im-accent-hover);
+  --accent-color: var(--im-info);
+  --background-color: var(--im-bg-outer);
+  --surface-color: var(--im-bg-surface);
+  --subtle-color: var(--im-bg-subtle);
+  --text-color: var(--im-text-primary);
+  --text-secondary: var(--im-text-secondary);
+  --text-muted: var(--im-text-muted);
+  --border-color: var(--im-border);
+  --border-strong: var(--im-border-strong);
+  --shadow-color: rgba(11, 87, 208, 0.12);
+  --light-color: #FFFFFF;
+  --light-accent-color: var(--im-accent-soft);
 }
 
 * {
@@ -25,1489 +125,394 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
-  font-family: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--im-bg-outer);
+  color: var(--im-text-primary);
+  font-family: var(--im-font-sans);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app {
-  height: 100%;
+  min-height: 100%;
 }
 
-/* Monaco Editor Hover 提示框字体 */
+/* Monaco Editor Hover 提示框等宽字体 */
 .monaco-hover,
 .monaco-hover-content,
 .monaco-editor-hover {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: var(--im-font-mono) !important;
 }
 
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.login-form {
-  width: 100%;
-  max-width: 400px;
-  padding: 40px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.main-layout {
-  height: 100vh;
-}
-
-.main-content {
-  padding: 24px;
-  background: var(--background-color);
-  min-height: calc(100vh - 64px);
-}
-
-/* 主题样式 */
-.theme-default {
-  --primary-color: #1f66d3;
-  --secondary-color: #164fa8;
-  --accent-color: #a8ddd0;
-  --background-color: #eef2f6;
-  --text-color: #142033;
-  --border-color: #dce3ee;
-  --shadow-color: rgba(20, 32, 48, 0.08);
-}
-
-.theme-purple {
-  --primary-color: #722ed1;
-  --secondary-color: #9254de;
-  --background-color: #f9f0ff;
-  --text-color: #333333;
-  --border-color: #d9d9d9;
-  --shadow-color: rgba(114, 46, 209, 0.08);
-}
-
-.theme-green {
-  --primary-color: #52c41a;
-  --secondary-color: #73d13d;
-  --background-color: #f6ffed;
-  --text-color: #333333;
-  --border-color: #d9f7be;
-  --shadow-color: rgba(82, 196, 26, 0.08);
-}
-
-.theme-orange {
-  --primary-color: #fa8c16;
-  --secondary-color: #ffa940;
-  --background-color: #fff7e6;
-  --text-color: #333333;
-  --border-color: #ffe7ba;
-  --shadow-color: rgba(250, 140, 22, 0.08);
-}
-
-.theme-red {
-  --primary-color: #f5222d;
-  --secondary-color: #ff4d4f;
-  --background-color: #fff2f0;
-  --text-color: #333333;
-  --border-color: #ffccc7;
-  --shadow-color: rgba(245, 34, 45, 0.08);
-}
-
-/* Shared admin surface styles. Keep data screens dense and visually quiet. */
-.main-content .breadcrumb-container {
-  margin: 0;
-  padding: 16px 0 4px;
-}
-
-.main-content .ant-card {
-  border-color: #e1e8f2;
-  border-radius: 10px;
-  box-shadow: none;
-}
-
-.main-content .ant-card-head {
-  min-height: 54px;
-  padding: 0 18px;
-  border-bottom-color: #edf1f6;
-}
-
-.main-content .ant-card-head-title {
-  color: #34445a;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.main-content .ant-card-body {
-  padding: 18px;
-}
-
-.main-content .ant-form-item-label > label {
-  color: #53657d;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.main-content .ant-input,
-.main-content .ant-input-affix-wrapper,
-.main-content .ant-select-selector,
-.main-content .ant-picker {
-  border-color: #dce4ef !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-}
-
-.main-content .ant-input:hover,
-.main-content .ant-input-affix-wrapper:hover,
-.main-content .ant-select:hover .ant-select-selector,
-.main-content .ant-picker:hover {
-  border-color: #a9c5ea !important;
-}
-
-.main-content .ant-input:focus,
-.main-content .ant-input-affix-wrapper-focused,
-.main-content .ant-select-focused .ant-select-selector,
-.main-content .ant-picker-focused {
-  border-color: #397ed7 !important;
-  box-shadow: 0 0 0 2px rgba(57, 126, 215, 0.1) !important;
-}
-
-.main-content .ant-table {
-  color: #53657d;
-  font-size: 13px;
-}
-
-.main-content .ant-table-thead > tr > th {
-  padding: 11px 14px;
-  color: #53657d;
-  background: #f7f9fc;
-  border-bottom-color: #e5ebf3;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.main-content .ant-table-tbody > tr > td {
-  padding: 11px 14px;
-  border-bottom-color: #edf1f6;
-}
-
-.main-content .ant-table-tbody > tr:hover > td {
-  background: #f7faff !important;
-}
-
-.main-content .ant-pagination-item {
-  min-width: 28px;
-  height: 28px;
-  line-height: 26px;
-  border-color: #dde5ef;
-  border-radius: 5px;
-}
-
-.main-content .ant-pagination-item-active {
-  border-color: #397ed7;
-  background: #397ed7;
-}
-
-.main-content .ant-pagination-item-active a {
-  color: #ffffff;
-}
-
-.main-content .ant-tag {
-  border-radius: 4px;
-  font-size: 11px;
-}
-
-/* Theme-dependent states for every business page. */
-.main-content .ant-btn-primary {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-}
-
-.main-content .ant-btn-primary:hover,
-.main-content .ant-btn-primary:focus {
-  border-color: var(--secondary-color);
-  background: var(--secondary-color);
-}
-
-.main-content .ant-pagination-item-active {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-}
-
-.main-content .ant-table-tbody > tr:hover > td {
-  background: color-mix(in srgb, var(--primary-color) 4%, white) !important;
-}
-
-.main-content .ant-input:focus,
-.main-content .ant-input-affix-wrapper-focused,
-.main-content .ant-select-focused .ant-select-selector,
-.main-content .ant-picker-focused {
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 13%, transparent) !important;
-}
-
-/* Consistent, low-noise validation feedback across every form. */
-.ant-form-item-explain {
-  min-height: 15px;
-  margin-top: 3px;
-  text-align: left;
-}
-
-.ant-form-item-explain-error {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #d86464 !important;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 15px;
-}
-
-.ant-form-item-explain-error::before {
-  content: '!';
-  width: 13px;
-  height: 13px;
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #fff0f0;
-  color: #d86464;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.ant-form-item-has-error .ant-input,
-.ant-form-item-has-error .ant-input-affix-wrapper,
-.ant-form-item-has-error .ant-select-selector,
-.ant-form-item-has-error .ant-picker {
-  border-color: #e7a3a3 !important;
-  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
-}
-
-/* Selects keep a compact field surface while their teleported option panels
- * use the same quiet blue-gray language as the rest of the admin UI. */
-.main-content .ant-select-selector,
-.login-form .ant-select-selector {
-  min-height: 32px !important;
-  padding-inline: 10px !important;
-  border: 1px solid #dce4ef !important;
-  border-radius: 6px !important;
-  background: #ffffff !important;
-}
-
-.main-content .ant-select-single .ant-select-selector,
-.login-form .ant-select-single .ant-select-selector {
-  height: 32px !important;
-}
-
-.main-content .ant-select-single .ant-select-selection-item,
-.main-content .ant-select-single .ant-select-selection-placeholder,
-.login-form .ant-select-single .ant-select-selection-item,
-.login-form .ant-select-single .ant-select-selection-placeholder {
-  line-height: 30px !important;
-  font-size: 13px;
-}
-
-.main-content .ant-select-selection-placeholder,
-.login-form .ant-select-selection-placeholder {
-  color: #9aa7b7;
-}
-
-.main-content .ant-select-arrow,
-.login-form .ant-select-arrow {
-  color: #8b98a8;
-}
-
-.main-content .ant-select-focused .ant-select-selector,
-.login-form .ant-select-focused .ant-select-selector {
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 12%, transparent) !important;
-}
-
-.main-content .ant-select-multiple .ant-select-selector,
-.login-form .ant-select-multiple .ant-select-selector {
-  height: auto !important;
-  padding-block: 2px !important;
-}
-
-.main-content .ant-select-multiple .ant-select-selection-item,
-.login-form .ant-select-multiple .ant-select-selection-item {
-  height: 22px;
-  margin: 2px 3px 2px 0;
-  padding-inline: 6px 4px;
-  border: 1px solid #dce4ef;
-  border-radius: 4px;
-  background: #f5f9ff;
-  color: #53657d;
-  font-size: 12px;
-  line-height: 20px !important;
-}
-
-.ant-select-dropdown {
-  padding: 4px !important;
-  border: 1px solid #e1e8f2;
-  border-radius: 8px;
-  box-shadow: 0 10px 26px rgba(32, 58, 95, 0.12);
-}
-
-.ant-select-item {
-  min-height: 32px;
-  margin: 1px 0;
-  padding: 6px 9px !important;
-  border-radius: 5px;
-  color: #53657d;
-  font-size: 12px;
-  line-height: 20px;
-}
-
-.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
-  background: color-mix(in srgb, var(--primary-color) 6%, white) !important;
-}
-
-.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
-  background: color-mix(in srgb, var(--primary-color) 10%, white) !important;
-  color: var(--primary-color) !important;
-  font-weight: 600;
-}
-
-.ant-select-item-option-selected .ant-select-item-option-state {
-  color: var(--primary-color);
-}
-
-/* Checkbox styling is intentionally small and squared-off to match dense forms. */
-#app .ant-checkbox-wrapper {
-  color: #53657d;
-  font-size: 12px;
-  line-height: 20px;
-}
-
-#app .ant-checkbox {
-  top: 0;
-}
-
-#app .ant-checkbox-inner {
-  width: 16px;
-  height: 16px;
-  border-color: #bac7d7;
-  border-radius: 4px;
-  background: #ffffff;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-#app .ant-checkbox:hover .ant-checkbox-inner,
-#app .ant-checkbox-wrapper:hover .ant-checkbox-inner {
-  border-color: var(--primary-color);
-}
-
-#app .ant-checkbox-checked .ant-checkbox-inner {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-}
-
-#app .ant-checkbox-checked .ant-checkbox-inner::after {
-  border-color: #ffffff;
-}
-
-#app .ant-checkbox-input:focus-visible + .ant-checkbox-inner {
-  outline: 2px solid color-mix(in srgb, var(--primary-color) 28%, transparent);
-  outline-offset: 2px;
-}
-
-#app .ant-checkbox-indeterminate .ant-checkbox-inner::after {
-  width: 8px;
-  height: 2px;
-  transform: translate(-50%, -50%) scale(1);
-  background: var(--primary-color);
-}
-
-#app .ant-checkbox-disabled .ant-checkbox-inner {
-  border-color: #e1e8f2;
-  background: #f4f6f9;
-}
-
-#app .ant-checkbox-disabled.ant-checkbox-checked .ant-checkbox-inner {
-  border-color: #c6d5e8;
-  background: #c6d5e8;
-}
-
-#app .ant-checkbox-wrapper-disabled {
-  color: #9aa7b7;
-}
-
-/* Tree checkboxes use a separate Ant class set, including the permission tree. */
-#app .ant-tree-checkbox {
-  top: 0;
-  margin-inline-end: 7px;
-}
-
-#app .ant-tree-checkbox-inner {
-  width: 16px !important;
-  height: 16px !important;
-  border-color: #bac7d7 !important;
-  border-radius: 4px !important;
-  background: #ffffff !important;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-#app .ant-tree-checkbox:hover .ant-tree-checkbox-inner,
-#app .ant-tree-treenode:hover .ant-tree-checkbox-inner {
-  border-color: var(--primary-color) !important;
-}
-
-#app .ant-tree-checkbox-checked .ant-tree-checkbox-inner {
-  border-color: var(--primary-color) !important;
-  background: var(--primary-color) !important;
-}
-
-#app .ant-tree-checkbox-checked .ant-tree-checkbox-inner::after {
-  border-color: #ffffff !important;
-}
-
-#app .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner::after {
-  width: 8px !important;
-  height: 2px !important;
-  transform: translate(-50%, -50%) scale(1) !important;
-  background: var(--primary-color) !important;
-}
-
-#app .ant-tree-checkbox-disabled .ant-tree-checkbox-inner {
-  border-color: #e1e8f2 !important;
-  background: #f4f6f9 !important;
-}
-
-#app .ant-tree-checkbox-disabled.ant-tree-checkbox-checked .ant-tree-checkbox-inner {
-  border-color: #c6d5e8 !important;
-  background: #c6d5e8 !important;
-}
+/* ==========================================================================
+   全站 Ant Design Vue 组件统一样式规范（双主题自适应）
+   ========================================================================== */
 
-/* Keep validation state above the shared Select surface rules. */
-.ant-form-item-has-error .ant-select-selector {
-  border-color: #e7a3a3 !important;
-  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
+.im-main-content .ant-card {
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-lg);
+  box-shadow: var(--im-shadow-sm);
 }
 
-/* Shared field editor modal used by activity components and templates. */
-.field-editor-modal .ant-modal-content {
-  overflow: hidden;
-  border: 1px solid #e1e8f2;
-  border-radius: 8px;
-  box-shadow: 0 18px 42px rgba(32, 58, 95, 0.16);
+:root[data-theme='google'] .im-main-content .ant-card {
+  background: var(--im-bg-subtle);
+  border-color: #E6ECF2;
 }
 
-.field-editor-modal .ant-modal-header {
-  min-height: 56px;
-  margin: 0;
+.im-main-content .ant-card-head {
+  min-height: 50px;
   padding: 0 20px;
-  border-bottom: 1px solid #edf1f6;
-  background: #ffffff;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
 }
 
-.field-editor-modal .ant-modal-title {
-  height: 56px;
-  display: flex;
+.im-main-content .ant-card-head-title {
+  color: var(--im-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.im-main-content .ant-card-body {
+  padding: 20px;
+}
+
+.im-main-content .ant-form-item-label > label {
+  color: var(--im-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.im-main-content .ant-input,
+.im-main-content .ant-input-affix-wrapper,
+.im-main-content .ant-input-number,
+.im-main-content .ant-select-selector,
+.im-main-content .ant-picker {
+  background: var(--im-bg-surface) !important;
+  border-color: var(--im-border-strong) !important;
+  border-radius: var(--im-radius-sm) !important;
+  color: var(--im-text-primary);
+  box-shadow: none !important;
+}
+
+.im-main-content .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-textarea-with-clear-btn) {
+  display: inline-flex;
   align-items: center;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 11px !important;
 }
 
-.field-editor-modal__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #34445a;
-  font-size: 15px;
-  font-weight: 650;
+.im-main-content .ant-input-affix-wrapper.ant-input-affix-wrapper-sm:not(.ant-input-affix-wrapper-textarea-with-clear-btn) {
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px !important;
 }
 
-.field-editor-modal__title-icon {
-  width: 24px;
-  height: 24px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--primary-color) 12%, white);
-  color: var(--primary-color);
+.im-main-content .ant-input-affix-wrapper.ant-input-affix-wrapper-lg:not(.ant-input-affix-wrapper-textarea-with-clear-btn) {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 12px !important;
+}
+
+.im-main-content .ant-input-affix-wrapper > input.ant-input,
+.im-main-content .ant-input-affix-wrapper > input.ant-input:hover,
+.im-main-content .ant-input-affix-wrapper > input.ant-input:focus {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  line-height: inherit !important;
+}
+
+.im-main-content .ant-input:hover,
+.im-main-content .ant-input-affix-wrapper:hover,
+.im-main-content .ant-input-number:hover,
+.im-main-content .ant-select:hover .ant-select-selector,
+.im-main-content .ant-picker:hover {
+  border-color: var(--im-text-secondary) !important;
+}
+
+.im-main-content .ant-input:focus,
+.im-main-content .ant-input-affix-wrapper-focused,
+.im-main-content .ant-input-number-focused,
+.im-main-content .ant-select-focused .ant-select-selector,
+.im-main-content .ant-picker-focused {
+  border-color: var(--im-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 16%, transparent) !important;
+}
+
+.im-main-content .ant-table-wrapper .ant-table {
+  background: var(--im-bg-surface);
+  color: var(--im-text-primary);
   font-size: 13px;
 }
 
-.field-editor-modal .ant-modal-close {
-  top: 12px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  color: #8b98a8;
+.im-main-content .ant-table-wrapper .ant-table-container {
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  overflow: hidden;
 }
 
-.field-editor-modal .ant-modal-close:hover {
-  background: #f2f6fb;
-  color: #53657d;
-}
-
-.field-editor-modal .ant-modal-body {
-  max-height: calc(100vh - 190px);
-  overflow-y: auto;
-  padding: 18px 20px 12px;
-}
-
-.field-editor-modal .field-editor-form .ant-form-item {
-  margin-bottom: 14px;
-}
-
-.field-editor-modal .field-editor-form .ant-form-item-label {
-  padding: 0 12px 0 0;
-}
-
-.field-editor-modal .field-editor-form .ant-form-item-label > label {
-  height: 32px;
-  color: #53657d;
+.im-main-content .ant-table-thead > tr > th {
+  padding: 11px 14px;
+  background: var(--im-bg-subtle) !important;
+  color: var(--im-text-muted);
+  border-bottom: 1px solid var(--im-border);
   font-size: 12px;
   font-weight: 600;
-  line-height: 32px;
 }
 
-.field-editor-modal .field-editor-form .ant-input,
-.field-editor-modal .field-editor-form .ant-input-number,
-.field-editor-modal .field-editor-form .ant-input-number-input-wrap,
-.field-editor-modal .field-editor-form .ant-select-selector,
-.field-editor-modal .field-editor-form .ant-picker {
-  border-color: #dce4ef !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-}
-
-.field-editor-modal .field-editor-form .ant-input,
-.field-editor-modal .field-editor-form .ant-input-number,
-.field-editor-modal .field-editor-form .ant-select-single .ant-select-selector,
-.field-editor-modal .field-editor-form .ant-picker {
-  min-height: 32px;
-}
-
-.field-editor-modal .field-editor-form .ant-textarea {
-  padding: 7px 10px;
-  line-height: 18px;
-}
-
-.field-editor-modal .field-editor-form .ant-input:hover,
-.field-editor-modal .field-editor-form .ant-input-number:hover,
-.field-editor-modal .field-editor-form .ant-select:hover .ant-select-selector,
-.field-editor-modal .field-editor-form .ant-picker:hover {
-  border-color: #a9c5ea !important;
-}
-
-.field-editor-modal .field-editor-form .ant-input:focus,
-.field-editor-modal .field-editor-form .ant-input-number-focused,
-.field-editor-modal .field-editor-form .ant-select-focused .ant-select-selector,
-.field-editor-modal .field-editor-form .ant-picker-focused {
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 12%, transparent) !important;
-}
-
-.field-editor-modal .field-editor-form .ant-switch {
-  min-width: 34px;
-  height: 20px;
-  background: #c8d2df;
-}
-
-.field-editor-modal .field-editor-form .ant-switch .ant-switch-handle {
-  top: 2px;
-  width: 16px;
-  height: 16px;
-}
-
-.field-editor-modal .field-editor-form .ant-switch.ant-switch-checked {
-  background: var(--primary-color);
-}
-
-.field-editor-modal .ant-modal-footer {
-  margin: 0;
-  padding: 12px 20px;
-  border-top: 1px solid #edf1f6;
-  background: #fbfcfe;
-}
-
-.field-editor-modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.field-editor-modal__footer .ant-btn {
-  min-width: 76px;
-  height: 32px;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.field-editor-modal__footer .ant-btn-primary {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-}
-
-.field-editor-modal__footer .ant-btn-primary:hover,
-.field-editor-modal__footer .ant-btn-primary:focus {
-  border-color: var(--secondary-color);
-  background: var(--secondary-color);
-}
-
-/* Schedule-admin inspired shared surfaces. */
-html,
-body {
-  color: #142033;
-  background:
-    radial-gradient(1100px 420px at 8% -10%, rgba(168, 221, 208, 0.24), transparent 58%),
-    radial-gradient(900px 380px at 92% 0%, rgba(31, 102, 211, 0.08), transparent 55%),
-    linear-gradient(180deg, #f5f7fa 0%, #eef2f6 48%, #e9eef4 100%);
-}
-
-#app .main-content > :not(.breadcrumb-container) {
-  width: min(1320px, 100%);
-  margin-inline: auto;
-}
-
-#app .main-content > :is(.user-list, .role-list, .permission-list, .interface-list,
-  .user-form, .role-form, .permission-form,
-  .interface-edit-page, .interface-execute-page) {
-  background: transparent !important;
-}
-
-#app .main-content .ant-card,
-#app .main-content .content-card {
-  border: 1px solid #dce3ee !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
-}
-
-#app .main-content .ant-card-head,
-#app .main-content .card-header {
-  border-bottom-color: #eef2f7 !important;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
-}
-
-#app .main-content .ant-card-head-title,
-#app .main-content .card-title,
-#app .main-content .section-title {
-  color: #142033 !important;
-  font-weight: 700;
-}
-
-#app .main-content .ant-input,
-#app .main-content .ant-input-affix-wrapper,
-#app .main-content .ant-select-selector,
-#app .main-content .ant-picker,
-#app .main-content .ant-input-number {
-  border-color: #dbe1ea !important;
-  border-radius: 9px !important;
-  color: #142033 !important;
-  background: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04) !important;
-}
-
-#app .main-content .ant-input:focus,
-#app .main-content .ant-input-affix-wrapper-focused,
-#app .main-content .ant-select-focused .ant-select-selector,
-#app .main-content .ant-picker-focused,
-#app .main-content .ant-input-number-focused {
-  border-color: #1f66d3 !important;
-  box-shadow: 0 0 0 3px rgba(31, 102, 211, 0.12) !important;
-}
-
-#app .main-content .ant-btn-primary {
-  border-color: #1f66d3;
-  border-radius: 9px;
-  background: linear-gradient(180deg, #2a74df, #1f66d3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(31, 102, 211, 0.22);
-  font-weight: 650;
-}
-
-#app .main-content .ant-btn-primary:hover,
-#app .main-content .ant-btn-primary:focus {
-  border-color: #164fa8;
-  background: linear-gradient(180deg, #2468cb, #164fa8);
-}
-
-#app .main-content .ant-table {
-  color: #142033 !important;
-  font-size: 13px;
-}
-
-#app .main-content .ant-table-thead > tr > th {
-  color: #6f7d91 !important;
-  border-bottom-color: #edf0f4 !important;
-  background: #f6f8fb !important;
+:root[data-theme='swiss'] .im-main-content .ant-table-thead > tr > th {
+  font-family: var(--im-font-mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-#app .main-content .ant-table-tbody > tr > td {
-  color: #142033 !important;
-  border-bottom-color: #edf0f4 !important;
-  font-weight: 500;
+.im-main-content .ant-table-tbody > tr > td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--im-border);
 }
 
-#app .main-content .ant-table-tbody > tr:hover > td {
-  background: #f7faff !important;
+.im-main-content .ant-table-tbody > tr:hover > td {
+  background: var(--im-bg-hover) !important;
 }
 
-#app .main-content .ant-tag {
-  border-radius: 999px;
-  padding-inline: 8px;
-  font-weight: 650;
-}
-
-#app .main-content .ant-tag-green { color: #0f6b45; background: #e8f8f0; border-color: #b7e4cb; }
-#app .main-content .ant-tag-orange,
-#app .main-content .ant-tag-gold { color: #8a5a12; background: #fff6e8; border-color: #f0d3a0; }
-#app .main-content .ant-tag-red { color: #b42318; background: #fff1f0; border-color: #f3c1bc; }
-#app .main-content .ant-tag-blue { color: #1f4f9c; background: #ebf2ff; border-color: #bfd2f7; }
-
-/* Every business view uses the same page, panel and form rhythm. */
-#app .main-content > :is(.user-list, .role-list, .permission-list, .interface-list,
-  .user-form, .role-form, .permission-form,
-  .interface-edit-page, .interface-execute-page, .activity-list, .template-list,
-  .component-list, .activity-edit, .template-edit, .component-edit) {
-  min-height: auto !important;
-  padding: 30px 0 0 !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) :is(.search-form, .filter-form) {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px 14px;
-  margin-bottom: 16px !important;
-  padding: 16px 18px !important;
-  border: 1px solid #dce3ee !important;
-  border-radius: 12px !important;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) :is(.search-form, .filter-form) .ant-form-item {
-  margin-bottom: 0;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) :is(.user-table, .role-table,
-  .permission-table, .interface-table, .activity-table, .template-table, .component-table) {
-  overflow: hidden;
-  border: 1px solid #dce3ee;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
-}
-
-#app .main-content :is(.form-header, .page-header) {
-  min-height: 78px;
-  margin: 0 !important;
-  padding: 4px 2px 20px !important;
-  border-bottom: 1px solid rgba(220, 227, 238, 0.9) !important;
-  background: transparent !important;
+/* 按钮规范：瑞士风锐角克制，谷歌风圆润药丸 */
+.im-main-content .ant-btn {
+  border-radius: var(--im-radius-pill);
+  font-weight: 600;
   box-shadow: none !important;
 }
 
-#app .main-content :is(.form-header, .page-header) :is(h1, h2, h3, .page-title, .form-title) {
-  color: #142033 !important;
-  font-size: 28px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.4px;
+.im-main-content .ant-btn-default {
+  border-color: var(--im-border-strong);
+  color: var(--im-text-primary);
+  background: var(--im-bg-surface);
 }
 
-#app .main-content :is(.form-header, .page-header) :is(p, .page-subtitle, .form-subtitle) {
-  color: #667789 !important;
-  font-size: 13px !important;
+.im-main-content .ant-btn-default:hover {
+  border-color: var(--im-accent);
+  color: var(--im-accent);
 }
 
-#app .main-content :is(.form-content, .page-content) {
-  padding: 22px 0 0 !important;
-  background: transparent !important;
+.im-main-content .ant-btn-primary {
+  background: var(--im-accent);
+  border-color: var(--im-accent);
+  color: #FFFFFF;
 }
 
-#app .main-content .form-card {
-  overflow: hidden;
-  border: 1px solid #dce3ee !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03) !important;
+.im-main-content .ant-btn-primary:hover,
+.im-main-content .ant-btn-primary:focus {
+  background: var(--im-accent-hover);
+  border-color: var(--im-accent-hover);
 }
 
-#app .main-content .form-section {
-  margin: 0 0 16px !important;
-  padding: 18px !important;
-  border: 1px solid #e5eaf1 !important;
-  border-radius: 10px !important;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe) !important;
+/* 分页器统一 */
+.im-main-content .ant-pagination-item {
+  border-radius: var(--im-radius-pill);
+  border-color: var(--im-border-strong);
 }
 
-#app .main-content .form-section :is(h2, h3, h4, .section-title) {
-  color: #142033 !important;
-  font-weight: 700;
+.im-main-content .ant-pagination-item-active {
+  background: var(--im-accent);
+  border-color: var(--im-accent);
 }
 
-#app .main-content .form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 20px !important;
-  padding: 14px 18px !important;
-  border: 1px solid #dce3ee;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04);
+.im-main-content .ant-pagination-item-active a {
+  color: #FFFFFF;
 }
 
-#app .ant-modal-content,
-#app .ant-drawer-content {
-  border: 1px solid #dce3ee;
-  border-radius: 14px;
-  box-shadow: 0 24px 80px rgba(14, 24, 39, 0.22);
-}
-
-#app .ant-modal-header {
-  padding: 18px 20px;
-  border-bottom-color: #eef2f7;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe);
-}
-
-#app .ant-modal-title {
-  color: #142033;
-  font-weight: 700;
-}
-
-/* List pages used to stack every row action vertically.  The new workbench
- * keeps related actions in a compact horizontal group and only wraps when a
- * narrow table column genuinely requires a second line. */
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .action-buttons {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+/* 标签与徽章（全站及弹窗统一清透语义色，彻底消除发灰底色） */
+.im-main-content .ant-tag,
+.ant-modal .ant-tag {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 0;
+  text-align: center;
+  border-radius: var(--im-radius-xs);
+  font-family: var(--im-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .action-buttons .action-btn {
-  height: 28px;
-  min-width: auto;
-  padding: 3px 8px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  box-shadow: none;
-  font-size: 12px;
-  line-height: 20px;
-  white-space: nowrap;
+:root[data-theme='google'] .im-main-content .ant-tag,
+:root[data-theme='google'] .ant-modal .ant-tag {
+  border-radius: var(--im-radius-pill);
+  padding: 1px 10px;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .action-buttons .action-btn:hover {
-  transform: none;
-  box-shadow: none;
+.ant-tag.ant-tag-success,
+.ant-tag.ant-tag-green {
+  background: var(--im-ok-soft) !important;
+  border-color: color-mix(in srgb, var(--im-ok) 26%, transparent) !important;
+  color: var(--im-ok) !important;
 }
 
-/* Ant Design renders clearable inputs with a wrapper and an inner input.
- * Styling both produced the visible double frame in list filters. */
-#app .main-content .ant-input-affix-wrapper > .ant-input,
-#app .main-content .ant-input-affix-wrapper > .ant-input:focus,
-#app .main-content .ant-input-affix-wrapper > .ant-input:hover {
-  min-height: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+.ant-tag.ant-tag-error,
+.ant-tag.ant-tag-red {
+  background: var(--im-danger-soft) !important;
+  border-color: color-mix(in srgb, var(--im-danger) 24%, transparent) !important;
+  color: var(--im-danger) !important;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form {
-  display: block;
-  margin-bottom: 12px !important;
-  padding: 10px 12px !important;
-  border-radius: 10px !important;
+.ant-tag.ant-tag-warning,
+.ant-tag.ant-tag-orange {
+  background: var(--im-warn-soft) !important;
+  border-color: color-mix(in srgb, var(--im-warn) 26%, transparent) !important;
+  color: var(--im-warn) !important;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-form-item {
-  margin-bottom: 8px !important;
+.ant-tag.ant-tag-processing,
+.ant-tag.ant-tag-blue {
+  background: var(--im-info-soft) !important;
+  border-color: color-mix(in srgb, var(--im-info) 24%, transparent) !important;
+  color: var(--im-info) !important;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-form-item-label {
-  padding: 0 0 3px;
+:root[data-theme='google'] .ant-tag.ant-tag-success,
+:root[data-theme='google'] .ant-tag.ant-tag-green {
+  background: #E6F4EA !important;
+  border-color: #C4E7CE !important;
+  color: #137333 !important;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-form-item-label > label {
-  height: auto;
-  color: #5e7088;
-  font-size: 12px;
-  font-weight: 650;
+/* 弹窗与抽屉统一 */
+.ant-modal-content {
+  border-radius: var(--im-radius-lg) !important;
+  border: 1px solid var(--im-border);
+  box-shadow: var(--im-shadow-md) !important;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form :is(.ant-input, .ant-input-affix-wrapper,
-  .ant-input-number, .ant-select-selector) {
-  height: 28px !important;
-  min-height: 28px !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
+.ant-modal-header {
+  border-bottom: 1px solid var(--im-border);
+  padding-bottom: 12px;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-input-number-input {
-  height: 26px;
-  line-height: 26px;
+/* 自定义轻量滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
 
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form :is(.ant-input, .ant-input-affix-wrapper) {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  line-height: 26px;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selector {
-  height: 28px !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selection-item,
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .ant-select-single .ant-select-selection-placeholder {
-  line-height: 26px !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .search-action-item {
-  display: block;
-  min-height: 0;
-  margin-bottom: 8px !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .search-action-item .ant-form-item-control {
-  width: 100%;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .search-action-item .ant-space {
-  display: flex;
-  align-items: center;
-  gap: 8px !important;
-}
-
-#app .main-content :is(.user-list, .role-list, .permission-list, .interface-list,
-  .activity-list, .template-list, .component-list) .search-form .search-action-item .theme-button {
-  min-height: 28px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-/* Save/cancel bars are an end-of-flow decision area, so center them across
- * every editor rather than inheriting an incidental right alignment. */
-#app .main-content .form-actions {
-  justify-content: center !important;
-}
-
-/* The execution view is used while reading request/response payloads, so it
- * needs a denser rhythm than the editor pages. */
-#app .main-content .interface-execute-page > .form-content {
-  padding: 0 0 18px !important;
-}
-
-#app .main-content .interface-execute-page .form-card {
-  border-top: 0 !important;
-  border-radius: 0 0 12px 12px !important;
-}
-
-#app .main-content .interface-execute-page .form-header {
-  min-height: 0;
-  margin: 0 !important;
-  padding: 10px 14px !important;
-  border: 1px solid #dce5ef !important;
-  border-bottom: 1px solid #e5ebf2 !important;
-  border-radius: 12px 12px 0 0 !important;
-  background: #ffffff !important;
-}
-
-#app .main-content .interface-execute-page .header-content {
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
+::-webkit-scrollbar-track {
   background: transparent;
-  box-shadow: none;
 }
 
-#app .main-content .interface-execute-page .header-icon {
-  width: 28px;
-  height: 28px;
-  margin-right: 9px;
-  border-radius: 7px;
-  background: #e3f1ef;
-  box-shadow: none;
+::-webkit-scrollbar-thumb {
+  background: var(--im-border-strong);
+  border-radius: var(--im-radius-pill);
 }
 
-#app .main-content .interface-execute-page .header-icon .anticon {
-  color: #1f6f78;
-  font-size: 15px;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--im-text-muted);
 }
 
-#app .main-content .interface-execute-page .header-title {
-  margin-bottom: 1px;
-  color: #1c2e45;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-#app .main-content .interface-execute-page .header-subtitle {
-  color: #78889b;
-  font-size: 12px;
-}
-
-#app .main-content .interface-execute-page .header-actions .theme-button {
-  min-width: 28px;
-  min-height: 28px;
-  padding: 3px 6px;
-  border-color: #d6e1eb;
-  color: #4b647b;
-  background: #fff;
-}
-
-#app .main-content .interface-execute-page .form-section {
-  margin-bottom: 10px !important;
-  padding: 12px !important;
-}
-
-#app .main-content .interface-execute-page .section-header {
-  margin-bottom: 7px;
-  padding-bottom: 5px;
-}
-
-#app .main-content .interface-execute-page .main-tabs {
-  margin-top: 12px;
-}
-
-#app .main-content .interface-execute-page .main-tabs .ant-tabs-nav {
-  margin-bottom: 8px;
-}
-
-/* Every editor now uses one compact header instead of a header card followed
- * by a second empty page-header strip. */
-#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .form-header {
-  min-height: 0;
-  margin: 0 0 12px !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-
-#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-content {
-  min-height: 58px;
-  padding: 9px 14px;
-  border: 1px solid #dce5ef;
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(25, 43, 65, .05);
-}
-
-#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-icon {
-  width: 32px;
-  height: 32px;
-  margin-right: 10px;
-  border-radius: 8px;
-  box-shadow: none;
-}
-
-#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-icon .anticon {
-  font-size: 16px;
-}
-
-#app .main-content :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .form-content {
-  padding: 0 0 20px !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) {
-  padding-top: 16px !important;
-}
-
-/* Native Ant buttons follow the same compact, flat treatment as ThemeButton. */
-#app .main-content .ant-btn {
-  min-height: 30px;
-  padding: 4px 10px;
-  border-color: #cfdbea;
-  border-radius: 7px;
-  color: #3f546d;
-  background: #fff;
-  box-shadow: 0 1px 1px rgba(24, 45, 70, .04);
-  font-size: 12px;
-  font-weight: 650;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
-}
-
-#app .main-content .ant-btn:hover,
-#app .main-content .ant-btn:focus {
-  border-color: #9ab8dd;
-  color: #1f66d3;
-  background: #f5f9ff;
-  box-shadow: 0 2px 5px rgba(31, 102, 211, .08);
-}
-
-#app .main-content .ant-btn.ant-btn-primary {
-  border-color: #1f66d3;
-  color: #fff;
-  background: #1f66d3;
-  box-shadow: 0 3px 8px rgba(31, 102, 211, .18);
-}
-
-#app .main-content .ant-btn.ant-btn-primary:hover,
-#app .main-content .ant-btn.ant-btn-primary:focus {
-  border-color: #164fa8;
-  color: #fff;
-  background: #164fa8;
-  box-shadow: 0 5px 12px rgba(31, 102, 211, .23);
-  transform: translateY(-1px);
-}
-
-#app .main-content .ant-btn.ant-btn-icon-only {
-  width: 30px;
-  padding-inline: 0;
-}
-
-/* The execution workspace is intentionally a single, calm working surface:
- * controls on the left, outcome on the right, without empty card layers. */
-#app .main-content .interface-execute-page .form-section.workspace-section {
-  height: 100%;
-  margin-bottom: 0 !important;
-  padding: 14px 16px 16px !important;
-  border: 1px solid #dce5ef;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, .04);
-}
-
-#app .main-content .interface-execute-page .workspace-section .section-header {
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom-color: #e7edf4;
-}
-
-#app .main-content .interface-execute-page .workspace-section .section-icon {
-  width: 30px;
-  height: 30px;
-  margin-right: 9px;
-  border-radius: 8px;
-  background: #eaf2ff;
-}
-
-#app .main-content .interface-execute-page .workspace-section .section-icon .anticon {
-  color: #1f66d3;
-}
-
-#app .main-content .interface-execute-page .workspace-section .section-title {
-  color: #1c2e45;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-#app .main-content .interface-execute-page .workspace-section--parameters .param-group {
-  margin-bottom: 14px;
-}
-
-#app .main-content .interface-execute-page .workspace-section--parameters .param-group > h4 {
-  margin-bottom: 8px;
-  color: #32465f;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-/* Every editor follows the execution screen's connected-header pattern. */
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .form-header {
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 10px 14px !important;
-  border: 1px solid #dce5ef !important;
-  border-bottom: 1px solid #e5ebf2 !important;
-  border-radius: 12px 12px 0 0 !important;
-  background: #ffffff !important;
-  box-shadow: none !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-content {
-  min-height: 42px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+/* ==========================================================================
+   业务子页面全站视觉接管层（彻底消除旧版 #f0f2f5 灰底与渐变头残留）
+   ========================================================================== */
+.im-main-content .user-list,
+.im-main-content .user-form,
+.im-main-content .role-list,
+.im-main-content .role-form,
+.im-main-content .permission-list,
+.im-main-content .permission-form,
+.im-main-content .interface-list,
+.im-main-content .interface-edit-page,
+.im-main-content .interface-execute-page,
+.im-main-content .execution-record-list,
+.im-main-content .change-password-form,
+.im-main-content .image-processor {
   background: transparent !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+
+.im-main-content .form-header {
+  margin: 0 0 16px 0 !important;
+  padding: 0 !important;
+}
+
+.im-main-content .form-content {
+  padding: 0 !important;
+}
+
+.im-main-content .header-content {
+  background: var(--im-bg-surface) !important;
+  border: 1px solid var(--im-border) !important;
+  border-radius: var(--im-radius-lg) !important;
+  box-shadow: var(--im-shadow-sm) !important;
+  padding: 16px 20px !important;
+}
+
+:root[data-theme='google'] .im-main-content .header-content {
+  background: var(--im-bg-subtle) !important;
+  border-color: #E6ECF2 !important;
+}
+
+.im-main-content .header-icon,
+.im-main-content .section-icon {
+  background: var(--im-accent-soft) !important;
+  color: var(--im-accent) !important;
+  border-radius: var(--im-radius-sm) !important;
   box-shadow: none !important;
 }
 
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-icon {
-  width: 28px !important;
-  height: 28px !important;
-  margin-right: 9px !important;
-  border-radius: 7px !important;
-  background: #e3f1ef !important;
+:root[data-theme='swiss'] .im-main-content .header-icon {
+  background: #141413 !important;
+  color: #FFFFFF !important;
+}
+
+.im-main-content .header-title,
+.im-main-content .section-title {
+  color: var(--im-text-primary) !important;
+}
+
+.im-main-content .header-subtitle,
+.im-main-content .section-subtitle {
+  color: var(--im-text-secondary) !important;
+}
+
+.im-main-content .search-card,
+.im-main-content .table-card,
+.im-main-content .form-card {
+  background: var(--im-bg-surface) !important;
+  border: 1px solid var(--im-border) !important;
+  border-radius: var(--im-radius-lg) !important;
+  box-shadow: var(--im-shadow-sm) !important;
+}
+
+:root[data-theme='google'] .im-main-content .search-card,
+:root[data-theme='google'] .im-main-content .table-card,
+:root[data-theme='google'] .im-main-content .form-card {
+  background: var(--im-bg-subtle) !important;
+  border-color: #E6ECF2 !important;
+}
+
+.im-main-content .table-header {
+  background: var(--im-bg-surface) !important;
+  border-bottom: 1px solid var(--im-border) !important;
+}
+
+.im-main-content .compact-delete-btn {
+  background: var(--im-danger-soft) !important;
+  color: var(--im-danger) !important;
+  border: 1px solid var(--im-danger) !important;
+  border-radius: var(--im-radius-pill) !important;
   box-shadow: none !important;
 }
 
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-icon .anticon {
-  color: #1f6f78 !important;
-  font-size: 15px !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-title {
-  margin-bottom: 1px !important;
-  color: #1c2e45 !important;
-  font-size: 17px !important;
-  font-weight: 700 !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .header-subtitle {
-  color: #78889b !important;
-  font-size: 12px !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .form-content {
-  padding: 0 0 20px !important;
-}
-
-#app .main-content > :is(.user-form, .role-form, .permission-form, .interface-edit-page,
-  .activity-edit, .template-edit, .component-edit) .form-card {
-  border-top: 0 !important;
-  border-radius: 0 0 12px 12px !important;
-}
-
-/* One button system for every page, modal and table.  The #app anchor makes
- * these rules win over legacy component-level variations. */
-#app .theme-button,
-#app .ant-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 4px 12px;
-  border: 1px solid #cbd9e8;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(24, 45, 70, .05);
-  color: #405873;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.3;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
-}
-
-#app .theme-button--small,
-#app .ant-btn-sm {
-  min-height: 28px;
-  padding: 3px 10px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-#app .theme-button--large,
-#app .ant-btn-lg {
-  min-height: 38px;
-  padding: 6px 16px;
-  font-size: 13px;
-}
-
-#app .theme-button--primary,
-#app .ant-btn-primary {
-  border-color: #1f66d3 !important;
-  background: #1f66d3 !important;
-  box-shadow: 0 3px 8px rgba(31, 102, 211, .18) !important;
-  color: #ffffff !important;
-}
-
-#app .theme-button--primary:hover:not(.theme-button--disabled),
-#app .ant-btn-primary:hover:not(:disabled),
-#app .ant-btn-primary:focus:not(:disabled) {
-  border-color: #164fa8 !important;
-  background: #164fa8 !important;
-  box-shadow: 0 5px 12px rgba(31, 102, 211, .23) !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-}
-
-#app .theme-button--secondary:hover:not(.theme-button--disabled),
-#app .ant-btn-default:hover:not(:disabled),
-#app .ant-btn-default:focus:not(:disabled) {
-  border-color: #9ab8dd !important;
-  background: #f5f9ff !important;
-  box-shadow: 0 3px 8px rgba(31, 102, 211, .09) !important;
-  color: #1f66d3 !important;
-}
-
-#app .theme-button--ghost {
-  border-color: transparent;
-  background: #eef5ff;
-  box-shadow: none;
-  color: #2d64ad;
-}
-
-#app .theme-button--ghost:hover:not(.theme-button--disabled) {
-  border-color: #c6d9f4;
-  background: #e2efff;
-  color: #164fa8;
-}
-
-#app .theme-button--success { border-color: #198754; background: #198754; color: #fff; }
-#app .theme-button--warning { border-color: #b87516; background: #b87516; color: #fff; }
-#app .theme-button--danger,
-#app .ant-btn-dangerous { border-color: #c9372c; background: #c9372c; color: #fff; }
-
-/* Table actions retain one compact shape while their colour explains intent. */
-#app .action-btn.edit-btn,
-#app .action-btn.view-btn,
-#app .action-btn.detail-btn {
-  border-color: #bfd4f4;
-  background: #edf5ff;
-  color: #2563b8;
-}
-
-#app .action-btn.copy-btn,
-#app .action-btn.reset-btn {
-  border-color: #c9d8ed;
-  background: #f4f7fc;
-  color: #526b8b;
-}
-
-#app .action-btn.execute-btn {
-  border-color: #c3c9f2;
-  background: #f0f1ff;
-  color: #596bc4;
-}
-
-#app .action-btn.status-btn {
-  border-color: #bde3cf;
-  background: #effaf4;
-  color: #168457;
-}
-
-#app .action-btn.status-btn.disable-btn {
-  border-color: #f2d3a1;
-  background: #fff7e9;
-  color: #a96612;
-}
-
-#app .action-btn.delete-btn {
-  border-color: #f0c7c3;
-  background: #fff2f1;
-  color: #c13d34;
-}
-
-#app .action-btn.edit-btn:hover,
-#app .action-btn.view-btn:hover,
-#app .action-btn.detail-btn:hover { border-color: #7da9e5; background: #e0eeff; color: #174f9d; }
-#app .action-btn.copy-btn:hover,
-#app .action-btn.reset-btn:hover { border-color: #aebfd8; background: #edf2f8; color: #38546f; }
-#app .action-btn.execute-btn:hover { border-color: #9ca8e7; background: #e5e8ff; color: #4354ab; }
-#app .action-btn.status-btn:hover { border-color: #82cda6; background: #e0f6e9; color: #106b45; }
-#app .action-btn.status-btn.disable-btn:hover { border-color: #e7b968; background: #fff0d3; color: #87520f; }
-#app .action-btn.delete-btn:hover { border-color: #e5a29b; background: #ffe8e6; color: #a92c24; }
-
-/* 角色操作较多，保留纵向菜单式排列，避免一行按钮过挤。 */
-#app .main-content .role-list .action-buttons {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 5px;
-  min-width: 88px;
-}
-
-#app .main-content .role-list .action-btn {
-  width: 100%;
-  justify-content: center;
-}
-
-/* The execute footer is a compact action toolbar, not a third card. */
-#app .main-content .interface-execute-page .form-actions {
-  margin-top: 16px !important;
-  padding: 14px 0 0 !important;
-  border: 0 !important;
-  border-top: 1px solid #e3eaf2 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-#app .main-content .interface-execute-page .execution-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#app .main-content .interface-execute-page .execution-action-divider {
-  width: 1px;
-  height: 22px;
-  background: #dce5ef;
-}
-
-#app .main-content .interface-execute-page .interface-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  height: 34px;
-  min-height: 34px;
-  margin: 0 !important;
-  padding: 3px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-#app .main-content .interface-execute-page .submit-btn,
-#app .main-content .interface-execute-page .cancel-btn {
-  box-sizing: border-box;
-  height: 34px !important;
-  min-height: 34px !important;
-  border-radius: 8px !important;
-  font-size: 13px !important;
-}
-
-#app .main-content .interface-execute-page .submit-btn {
-  min-width: 118px;
-  padding-inline: 16px !important;
-}
-
-#app .main-content .interface-execute-page .cancel-btn {
-  min-width: 88px;
-  padding-inline: 14px !important;
-}
-
-#app .theme-button--disabled,
-#app .ant-btn:disabled {
-  opacity: .48;
-  box-shadow: none !important;
-  cursor: not-allowed;
+.im-main-content .compact-delete-btn:hover {
+  background: var(--im-danger) !important;
+  color: #FFFFFF !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 
-#app .theme-button:focus-visible,
-#app .ant-btn:focus-visible {
-  outline: 0;
-  box-shadow: 0 0 0 3px rgba(31, 102, 211, .16);
-}

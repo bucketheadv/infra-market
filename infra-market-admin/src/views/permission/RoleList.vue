@@ -322,47 +322,48 @@ onMounted(() => {
 <style scoped>
 .role-list {
   min-height: 100%;
-  background: #f0f2f5;
-  padding: 24px;
+  background: transparent;
+  padding: 0;
 }
 
 .search-form {
   margin-bottom: 16px;
-  padding: 16px;
-  background: #fafafa;
-  border-radius: 6px;
+  padding: 16px 18px 2px;
+  background: var(--im-bg-subtle);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+}
+
+:global(:root[data-theme='google']) .search-form {
+  border-color: transparent;
 }
 
 .search-form .ant-form-item {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-/* 表格样式优化 */
 .role-table {
-  border-radius: 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
 }
 
-.role-table :deep(.ant-table-container) {
-  border-radius: 8px;
-  overflow: hidden;
-}
-
+.role-table :deep(.ant-table-container),
 .role-table :deep(.ant-table) {
-  border-radius: 8px;
+  border-radius: var(--im-radius-md);
+  overflow: hidden;
   table-layout: fixed;
+  background: var(--im-bg-surface);
 }
-
-
 
 .role-table :deep(.ant-table-thead > tr > th) {
-  background: #ffffff;
-  border-bottom: 1px solid #e8e8e8;
-  font-weight: 500;
-  color: #333333;
-  padding: 12px 8px;
-  font-size: 13px;
+  background: var(--im-bg-subtle);
+  border-bottom: 1px solid var(--im-border);
+  font-weight: 600;
+  color: var(--im-text-secondary);
+  padding: 11px 8px;
+  font-size: 12px;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -370,60 +371,39 @@ onMounted(() => {
   min-width: 0;
 }
 
-.role-table :deep(.ant-table-thead > tr > th:first-child) {
-  border-top-left-radius: 8px;
-}
-
-.role-table :deep(.ant-table-thead > tr > th:last-child) {
-  border-top-right-radius: 8px;
-}
-
 .role-table :deep(.ant-table-tbody > tr > td) {
-  padding: 12px 8px;
-  border-bottom: 1px solid #f0f0f0;
-  transition: all 0.3s ease;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--im-border);
+  transition: background-color 0.15s ease;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
   min-width: 0;
-}
-
-/* 表格内容居中显示 */
-.role-table :deep(.ant-table-tbody > tr > td) {
-  text-align: center;
-}
-
-.role-table :deep(.ant-table-tbody > tr > td .action-buttons) {
-  text-align: center;
+  color: var(--im-text-primary);
 }
 
 .role-table :deep(.ant-table-tbody > tr:hover > td) {
-  background-color: #fafafa !important;
+  background-color: var(--im-bg-hover) !important;
 }
 
-.table-row-even {
-  background-color: #ffffff;
-}
-
+.table-row-even,
 .table-row-odd {
-  background-color: #fafbfc;
+  background-color: var(--im-bg-surface);
 }
 
-/* 标签样式优化 */
 .status-tag {
-  border-radius: 6px;
-  font-weight: 500;
-  padding: 4px 8px;
-  font-size: 12px;
+  border-radius: var(--im-radius-pill);
+  font-weight: 600;
+  padding: 1px 8px;
+  font-size: 11.5px;
 }
 
-/* 操作按钮美化 */
 .action-buttons {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   align-items: center;
   min-width: 120px;
 }
@@ -432,10 +412,10 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 6px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--im-radius-xs);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 11.5px;
   height: 24px;
   font-weight: 500;
   white-space: nowrap;
@@ -443,184 +423,89 @@ onMounted(() => {
   justify-content: center;
 }
 
-.action-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
 .edit-btn {
-  color: #1890ff;
+  color: var(--im-info);
 }
 
 .edit-btn:hover {
-  background-color: #1890ff;
-  color: white;
+  background-color: var(--im-info-soft);
+  color: var(--im-info);
 }
 
 .status-btn {
-  color: #52c41a;
+  color: var(--im-ok);
 }
 
 .status-btn:hover {
-  background-color: #52c41a;
-  color: white;
+  background-color: var(--im-ok-soft);
+  color: var(--im-ok);
 }
 
 .disable-btn {
-  color: #faad14;
+  color: var(--im-warn);
 }
 
 .disable-btn:hover {
-  background-color: #faad14;
-  color: white;
+  background-color: var(--im-warn-soft);
+  color: var(--im-warn);
 }
 
 .delete-btn {
-  color: #ff4d4f;
+  color: var(--im-danger);
 }
 
 .delete-btn:hover {
-  background-color: #ff4d4f;
-  color: white;
+  background-color: var(--im-danger-soft);
+  color: var(--im-danger);
 }
 
-/* 分页样式优化 */
 .role-table :deep(.ant-pagination) {
-  margin-top: 16px;
+  margin: 14px 16px;
   text-align: right;
 }
 
-.role-table :deep(.ant-pagination-item) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
+.role-table :deep(.ant-pagination-item),
+.role-table :deep(.ant-pagination-prev),
+.role-table :deep(.ant-pagination-next) {
+  border-radius: var(--im-radius-xs);
+  border: 1px solid var(--im-border);
   margin: 0 2px;
 }
 
-.role-table :deep(.ant-pagination-item:hover) {
-  border-color: var(--primary-color, #1890ff);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.2));
+.role-table :deep(.ant-pagination-item:hover),
+.role-table :deep(.ant-pagination-prev:hover),
+.role-table :deep(.ant-pagination-next:hover) {
+  border-color: var(--im-accent);
 }
 
 .role-table :deep(.ant-pagination-item-active) {
-  background: var(--primary-color, #1890ff);
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.3));
+  background: var(--im-ink-solid);
+  border-color: var(--im-ink-solid);
 }
 
 .role-table :deep(.ant-pagination-item-active a) {
-  color: white;
+  color: #ffffff;
 }
 
-.role-table :deep(.ant-pagination-prev),
-.role-table :deep(.ant-pagination-next) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
-  margin: 0 2px;
-}
-
-.role-table :deep(.ant-pagination-prev:hover),
-.role-table :deep(.ant-pagination-next:hover) {
-  border-color: var(--primary-color, #1890ff);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.2));
-}
-
-/* 分页跳转和每页条数选择器 */
 .role-table :deep(.ant-pagination-options) {
-  margin-left: 16px;
+  margin-left: 14px;
 }
 
-.role-table :deep(.ant-pagination-options-quick-jumper) {
-  margin-left: 8px;
-}
-
-.role-table :deep(.ant-pagination-options-quick-jumper input) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
-}
-
-.role-table :deep(.ant-pagination-options-quick-jumper input:hover) {
-  border-color: var(--primary-color, #1890ff);
-}
-
-.role-table :deep(.ant-pagination-options-quick-jumper input:focus) {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 2px var(--shadow-color, rgba(24, 144, 255, 0.2));
-}
-
+.role-table :deep(.ant-pagination-options-quick-jumper input),
 .role-table :deep(.ant-select-selector) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
-}
-
-.role-table :deep(.ant-select:hover .ant-select-selector) {
-  border-color: var(--primary-color, #1890ff);
-}
-
-.role-table :deep(.ant-select-focused .ant-select-selector) {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 2px var(--shadow-color, rgba(24, 144, 255, 0.2));
-}
-
-.role-table :deep(.ant-pagination-options .ant-select) {
-  border-radius: 4px;
-}
-
-.role-table :deep(.ant-pagination-options .ant-select:hover) {
-  border-color: #1890ff;
-}
-
-.role-table :deep(.ant-pagination-options .ant-input) {
-  border-radius: 4px;
-}
-
-.role-table :deep(.ant-pagination-options .ant-input:hover) {
-  border-color: #1890ff;
+  border-radius: var(--im-radius-xs);
+  border-color: var(--im-border);
 }
 
 @media (max-width: 768px) {
-  .role-list {
-    padding: 16px;
-  }
-  
   .search-form {
     padding: 12px;
   }
-  
-  .search-form .ant-form-item {
-    margin-bottom: 12px;
-  }
-  
-  /* 移动端表格优化 */
-  .role-table :deep(.ant-table) {
-    font-size: 12px;
-  }
-  
-  .role-table :deep(.ant-table-thead > tr > th) {
-    font-size: 12px;
-    padding: 8px 4px;
-  }
-  
+
+  .role-table :deep(.ant-table-thead > tr > th),
   .role-table :deep(.ant-table-tbody > tr > td) {
     font-size: 12px;
     padding: 8px 4px;
-  }
-  
-  .action-btn {
-    font-size: 9px;
-    padding: 2px 4px;
-    height: 20px;
-    min-width: 40px;
-  }
-  
-  .action-buttons {
-    gap: 1px;
-    min-width: 100px;
   }
 }
 </style>

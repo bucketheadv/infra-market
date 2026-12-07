@@ -1,180 +1,255 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import type { ThemeConfig as AntdThemeConfig } from 'ant-design-vue/es/config-provider/context'
 
-// 主题类型定义
-export interface ThemeConfig {
-  name: string
+export type ThemeName = 'swiss' | 'google'
+
+export interface DesignTheme {
+  name: ThemeName
   label: string
+  shortLabel: string
+  description: string
+  swatchColor: string
   primaryColor: string
   secondaryColor: string
   accentColor: string
   backgroundColor: string
+  surfaceColor: string
+  subtleColor: string
   textColor: string
+  textSecondaryColor: string
+  textMutedColor: string
   borderColor: string
+  borderStrongColor: string
   shadowColor: string
   lightColor: string
   lightAccentColor: string
-  icon: string
+  radiusBase: number
+  radiusCard: number
+  radiusControl: number
 }
 
-// 预定义主题
-export const themes: ThemeConfig[] = [
+export const DEFAULT_THEME_NAME: ThemeName = 'swiss'
+
+export const themes: DesignTheme[] = [
   {
-    name: 'default',
-    label: '默认主题',
-    primaryColor: '#1f66d3',
-    secondaryColor: '#164fa8',
-    accentColor: '#a8ddd0',
-    backgroundColor: '#eef2f6',
-    textColor: '#142033',
-    borderColor: '#dce3ee',
-    shadowColor: 'rgba(20, 32, 48, 0.08)',
-    lightColor: '#ffffff',
-    lightAccentColor: '#eaf2ff',
-    icon: '🌊'
+    name: 'swiss',
+    label: '瑞士精密网格',
+    shortLabel: '瑞士网格',
+    description: '顶栏导航 · 1px 发丝线网格 · 炭墨与国际朱红',
+    swatchColor: '#D9381E',
+    primaryColor: '#141413',
+    secondaryColor: '#2E2E2B',
+    accentColor: '#D9381E',
+    backgroundColor: '#F5F5F2',
+    surfaceColor: '#FFFFFF',
+    subtleColor: '#EFEFEB',
+    textColor: '#141413',
+    textSecondaryColor: '#5C5C57',
+    textMutedColor: '#8C8C85',
+    borderColor: '#E2E2DC',
+    borderStrongColor: '#C9C9C0',
+    shadowColor: 'rgba(20, 20, 19, 0.06)',
+    lightColor: '#FFFFFF',
+    lightAccentColor: '#FDECE8',
+    radiusBase: 2,
+    radiusCard: 2,
+    radiusControl: 2,
   },
   {
-    name: 'purple',
-    label: '紫色主题',
-    primaryColor: '#722ed1',
-    secondaryColor: '#9254de',
-    accentColor: '#b37feb',
-    backgroundColor: '#f9f0ff',
-    textColor: '#333333',
-    borderColor: '#d9d9d9',
-    shadowColor: 'rgba(114, 46, 209, 0.08)',
-    lightColor: '#ffffff',
-    lightAccentColor: '#f0f0f0',
-    icon: '💜'
+    name: 'google',
+    label: '谷歌 Material 3',
+    shortLabel: '谷歌 M3',
+    description: '雾蓝外框 · Extended FAB · 药丸导航与 Tonal 层级',
+    swatchColor: '#0B57D0',
+    primaryColor: '#0B57D0',
+    secondaryColor: '#0842A0',
+    accentColor: '#1A73E8',
+    backgroundColor: '#F0F4F9',
+    surfaceColor: '#FFFFFF',
+    subtleColor: '#F8FAFD',
+    textColor: '#1F1F1F',
+    textSecondaryColor: '#444746',
+    textMutedColor: '#747775',
+    borderColor: '#E1E3E1',
+    borderStrongColor: '#C4C7C5',
+    shadowColor: 'rgba(11, 87, 208, 0.12)',
+    lightColor: '#FFFFFF',
+    lightAccentColor: '#D3E3FD',
+    radiusBase: 12,
+    radiusCard: 20,
+    radiusControl: 10,
   },
-  {
-    name: 'green',
-    label: '绿色主题',
-    primaryColor: '#52c41a',
-    secondaryColor: '#73d13d',
-    accentColor: '#95de64',
-    backgroundColor: '#f6ffed',
-    textColor: '#333333',
-    borderColor: '#d9f7be',
-    shadowColor: 'rgba(82, 196, 26, 0.08)',
-    lightColor: '#ffffff',
-    lightAccentColor: '#f6ffed',
-    icon: '🌿'
-  },
-  {
-    name: 'orange',
-    label: '橙色主题',
-    primaryColor: '#fa8c16',
-    secondaryColor: '#ffa940',
-    accentColor: '#ffc53d',
-    backgroundColor: '#fff7e6',
-    textColor: '#333333',
-    borderColor: '#ffe7ba',
-    shadowColor: 'rgba(250, 140, 22, 0.08)',
-    lightColor: '#ffffff',
-    lightAccentColor: '#fff7e6',
-    icon: '🍊'
-  },
-  {
-    name: 'red',
-    label: '红色主题',
-    primaryColor: '#f5222d',
-    secondaryColor: '#ff4d4f',
-    accentColor: '#ff7875',
-    backgroundColor: '#fff2f0',
-    textColor: '#333333',
-    borderColor: '#ffccc7',
-    shadowColor: 'rgba(245, 34, 45, 0.08)',
-    lightColor: '#ffffff',
-    lightAccentColor: '#fff2f0',
-    icon: '🌹'
-  }
 ]
 
-export const useThemeStore = defineStore('theme', () => {
-  // 当前主题
-  const currentTheme = ref<string>(localStorage.getItem('theme') || 'default')
-  
-  // 获取当前主题配置
-  const getCurrentThemeConfig = (): ThemeConfig => {
-    return themes.find(theme => theme.name === currentTheme.value) || themes[0]
-  }
-  
-  // 切换主题
-  const setTheme = (themeName: string) => {
-    if (themes.find(theme => theme.name === themeName)) {
-      currentTheme.value = themeName
-      localStorage.setItem('theme', themeName)
-      // 同时保存到cookie
-      document.cookie = `theme=${themeName};path=/;max-age=31536000` // 1年有效期
-      applyTheme(themeName)
+const THEME_STORAGE_KEY = 'infra_market_theme'
+const LEGACY_THEME_KEY = 'theme'
+const COOKIE_MAX_AGE_SECONDS = 31536000
+
+const isValidThemeName = (value: string | null | undefined): value is ThemeName => {
+  return value === 'swiss' || value === 'google'
+}
+
+const readCookieTheme = (): string | null => {
+  const cookies = document.cookie.split(';')
+  for (const cookie of cookies) {
+    const [rawName, rawValue] = cookie.trim().split('=')
+    if (rawName === THEME_STORAGE_KEY || rawName === LEGACY_THEME_KEY) {
+      return rawValue || null
     }
   }
-  
-  // 应用主题到CSS变量
-  const applyTheme = (themeName: string) => {
-    const theme = themes.find(t => t.name === themeName)
-    if (!theme) return
-    
+  return null
+}
+
+const persistTheme = (themeName: ThemeName) => {
+  localStorage.setItem(THEME_STORAGE_KEY, themeName)
+  localStorage.removeItem(LEGACY_THEME_KEY)
+  document.cookie = `${THEME_STORAGE_KEY}=${themeName};path=/;max-age=${COOKIE_MAX_AGE_SECONDS}`
+}
+
+export const useThemeStore = defineStore('theme', () => {
+  const currentTheme = ref<ThemeName>(DEFAULT_THEME_NAME)
+
+  const currentThemeConfig = computed<DesignTheme>(() => {
+    return themes.find(theme => theme.name === currentTheme.value) || themes[0]
+  })
+
+  const isSwiss = computed(() => currentTheme.value === 'swiss')
+  const isGoogle = computed(() => currentTheme.value === 'google')
+
+  const antdTheme = computed<AntdThemeConfig>(() => {
+    const cfg = currentThemeConfig.value
+    const swissMode = cfg.name === 'swiss'
+    return {
+      token: {
+        colorPrimary: swissMode ? cfg.accentColor : cfg.primaryColor,
+        colorInfo: swissMode ? '#1D4ED8' : '#1A73E8',
+        colorInfoBg: swissMode ? '#EAF0FF' : '#E8F0FE',
+        colorInfoBorder: swissMode ? '#C7D7FE' : '#C2D9FB',
+        colorSuccess: swissMode ? '#0D8A5E' : '#137333',
+        colorSuccessBg: swissMode ? '#E6F5EF' : '#E6F4EA',
+        colorSuccessBorder: swissMode ? '#B7E4D3' : '#C4E7CE',
+        colorSuccessText: swissMode ? '#0D8A5E' : '#137333',
+        colorWarning: swissMode ? '#B4690E' : '#B06000',
+        colorWarningBg: swissMode ? '#FDF3E3' : '#FEF7E0',
+        colorWarningBorder: swissMode ? '#F2D6A2' : '#FCE29F',
+        colorError: swissMode ? '#D9381E' : '#C5221F',
+        colorErrorBg: swissMode ? '#FDECE8' : '#FCE8E6',
+        colorErrorBorder: swissMode ? '#F6C6BC' : '#F6C7C3',
+        colorText: cfg.textColor,
+        colorTextSecondary: cfg.textSecondaryColor,
+        colorTextTertiary: cfg.textMutedColor,
+        colorBorder: cfg.borderStrongColor,
+        colorBorderSecondary: cfg.borderColor,
+        colorBgContainer: cfg.surfaceColor,
+        colorBgLayout: cfg.backgroundColor,
+        borderRadius: cfg.radiusControl,
+        borderRadiusLG: cfg.radiusCard,
+        borderRadiusSM: swissMode ? 2 : 8,
+        fontFamily: swissMode
+          ? "'Inter', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif"
+          : "'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif",
+      },
+      components: {
+        Button: {
+          borderRadius: swissMode ? 2 : 999,
+          controlHeight: 34,
+          primaryShadow: 'none',
+        },
+        Card: {
+          borderRadiusLG: cfg.radiusCard,
+          colorBorderSecondary: cfg.borderColor,
+        },
+        Input: {
+          borderRadius: swissMode ? 2 : 10,
+          controlHeight: 36,
+        },
+        Select: {
+          borderRadius: swissMode ? 2 : 10,
+          controlHeight: 36,
+        },
+        Table: {
+          borderRadius: swissMode ? 0 : 14,
+          headerBg: swissMode ? '#F5F5F2' : '#F8FAFD',
+          headerColor: cfg.textSecondaryColor,
+          rowHoverBg: swissMode ? '#FAFAF7' : '#F3F7FE',
+          borderColor: cfg.borderColor,
+        },
+        Modal: {
+          borderRadiusLG: swissMode ? 2 : 24,
+        },
+        Tag: {
+          borderRadiusSM: swissMode ? 2 : 8,
+        },
+      },
+    }
+  })
+
+  const getCurrentThemeConfig = (): DesignTheme => currentThemeConfig.value
+
+  const applyTheme = (themeName: ThemeName) => {
+    const theme = themes.find(t => t.name === themeName) || themes[0]
     const root = document.documentElement
-    root.style.setProperty('--primary-color', theme.primaryColor)
+
+    // 同步新令牌与兼容变量，确保业务组件零割裂
+    root.dataset.theme = theme.name
+    document.body.dataset.theme = theme.name
+
+    root.style.setProperty('--primary-color', theme.name === 'swiss' ? theme.accentColor : theme.primaryColor)
     root.style.setProperty('--secondary-color', theme.secondaryColor)
     root.style.setProperty('--accent-color', theme.accentColor)
     root.style.setProperty('--background-color', theme.backgroundColor)
+    root.style.setProperty('--surface-color', theme.surfaceColor)
+    root.style.setProperty('--subtle-color', theme.subtleColor)
     root.style.setProperty('--text-color', theme.textColor)
+    root.style.setProperty('--text-secondary', theme.textSecondaryColor)
+    root.style.setProperty('--text-muted', theme.textMutedColor)
     root.style.setProperty('--border-color', theme.borderColor)
+    root.style.setProperty('--border-strong', theme.borderStrongColor)
     root.style.setProperty('--shadow-color', theme.shadowColor)
     root.style.setProperty('--light-color', theme.lightColor)
     root.style.setProperty('--light-accent-color', theme.lightAccentColor)
-    
-    // 更新html和body类名用于全局样式控制
-    document.documentElement.className = document.documentElement.className.replace(/theme-\w+/g, '')
-    document.documentElement.classList.add(`theme-${themeName}`)
-    document.body.className = document.body.className.replace(/theme-\w+/g, '')
-    document.body.classList.add(`theme-${themeName}`)
-    
 
+    root.classList.remove('theme-swiss', 'theme-google', 'theme-default', 'theme-purple', 'theme-green', 'theme-orange', 'theme-red')
+    document.body.classList.remove('theme-swiss', 'theme-google', 'theme-default', 'theme-purple', 'theme-green', 'theme-orange', 'theme-red')
+    root.classList.add(`theme-${theme.name}`)
+    document.body.classList.add(`theme-${theme.name}`)
   }
-  
-  // 初始化主题
+
+  const setTheme = (themeName: ThemeName) => {
+    if (!isValidThemeName(themeName)) return
+    currentTheme.value = themeName
+    persistTheme(themeName)
+    applyTheme(themeName)
+  }
+
+  const toggleTheme = () => {
+    setTheme(currentTheme.value === 'swiss' ? 'google' : 'swiss')
+  }
+
   const initializeTheme = () => {
-    // 优先从cookie获取，然后从localStorage获取
-    const getCookieTheme = () => {
-      const cookies = document.cookie.split(';')
-      for (const cookie of cookies) {
-        const [name, value] = cookie.trim().split('=')
-        if (name === 'theme') {
-          return value
-        }
-      }
-      return null
-    }
-    
-    const cookieTheme = getCookieTheme()
-    const localTheme = localStorage.getItem('theme')
-    const savedTheme = cookieTheme || localTheme
-    
-    if (savedTheme && themes.find(theme => theme.name === savedTheme)) {
-      currentTheme.value = savedTheme
-      localStorage.setItem('theme', savedTheme)
-      // 同步到cookie
-      document.cookie = `theme=${savedTheme};path=/;max-age=31536000`
-    }
-    
-    applyTheme(currentTheme.value)
+    const stored = localStorage.getItem(THEME_STORAGE_KEY) || readCookieTheme()
+    const resolved: ThemeName = isValidThemeName(stored) ? stored : DEFAULT_THEME_NAME
+    currentTheme.value = resolved
+    persistTheme(resolved)
+    applyTheme(resolved)
   }
-  
-  // 监听主题变化，自动应用
+
   watch(currentTheme, (newTheme) => {
     applyTheme(newTheme)
   })
-  
+
   return {
     currentTheme,
     themes,
+    currentThemeConfig,
+    isSwiss,
+    isGoogle,
+    antdTheme,
     getCurrentThemeConfig,
     setTheme,
+    toggleTheme,
     applyTheme,
-    initializeTheme
+    initializeTheme,
   }
 })

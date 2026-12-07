@@ -1,174 +1,96 @@
 <template>
-  <div class="theme-selector">
-    <a-dropdown placement="bottomRight" trigger="click">
-      <button class="theme-trigger" type="button" aria-label="切换主题">
-        <span class="theme-trigger-icon">{{ currentThemeIcon }}</span>
-      </button>
-
-      <template #overlay>
-        <div class="theme-dropdown">
-          <p class="theme-dropdown-title">界面主题</p>
-          <div class="theme-options">
-            <button
-              v-for="theme in themes"
-              :key="theme.name"
-              class="theme-option"
-              :class="{ active: currentTheme === theme.name }"
-              type="button"
-              @click="handleThemeChange(theme.name)"
-            >
-              <span class="theme-option-icon">{{ theme.icon }}</span>
-              <span class="theme-option-name">{{ theme.label }}</span>
-              <CheckOutlined v-if="currentTheme === theme.name" class="theme-option-check" />
-            </button>
-          </div>
-          <div class="theme-dropdown-footer">
-            <button type="button" class="reset-button" @click="resetToDefault">恢复默认</button>
-          </div>
-        </div>
-      </template>
-    </a-dropdown>
+  <div class="theme-switcher" role="group" aria-label="界面设计风格切换">
+    <button
+      v-for="theme in themeStore.themes"
+      :key="theme.name"
+      type="button"
+      class="theme-switch-btn"
+      :class="{ active: themeStore.currentTheme === theme.name }"
+      :title="theme.description"
+      @click="handleThemeChange(theme.name)"
+    >
+      <span class="theme-dot" :style="{ backgroundColor: theme.swatchColor }"></span>
+      <span class="theme-label">{{ theme.shortLabel }}</span>
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import { message } from 'ant-design-vue'
-import { CheckOutlined } from '@ant-design/icons-vue'
-import { useThemeStore } from '@/stores/theme'
+import { useThemeStore, type ThemeName } from '@/stores/theme'
 
 const themeStore = useThemeStore()
-const currentTheme = computed(() => themeStore.currentTheme)
-const themes = computed(() => themeStore.themes)
-const currentThemeIcon = computed(() => themeStore.getCurrentThemeConfig().icon)
 
-const handleThemeChange = (themeName: string) => {
+const handleThemeChange = (themeName: ThemeName) => {
+  if (themeStore.currentTheme === themeName) return
   themeStore.setTheme(themeName)
-  message.success(`已切换到${themes.value.find(theme => theme.name === themeName)?.label}`)
-}
-
-const resetToDefault = () => {
-  themeStore.setTheme('default')
-  message.success('已恢复默认主题')
+  const target = themeStore.themes.find(item => item.name === themeName)
+  if (target) {
+    message.success(`已切换为「${target.label}」设计风格`)
+  }
 }
 </script>
 
 <style scoped>
-.theme-selector {
-  display: flex;
+.theme-switcher {
+  display: inline-flex;
   align-items: center;
+  padding: 2px;
+  background: var(--im-bg-subtle);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-pill);
+  gap: 2px;
 }
 
-.theme-trigger {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid #e2e8f0;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #60738e;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.theme-trigger:hover {
-  border-color: var(--accent-color);
-  background: color-mix(in srgb, var(--primary-color) 5%, white);
-}
-
-.theme-trigger-icon {
-  font-size: 14px;
-  line-height: 1;
-}
-
-.theme-dropdown {
-  width: 192px;
-  overflow: hidden;
-  border: 1px solid #e1e8f2;
-  border-radius: 9px;
-  background: #ffffff;
-  box-shadow: 0 12px 28px rgba(37, 62, 100, 0.13);
-}
-
-.theme-dropdown-title {
-  margin: 0;
-  padding: 12px 12px 8px;
-  color: #8b98a8;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.theme-options {
-  padding: 0 6px 6px;
-}
-
-.theme-option {
-  width: 100%;
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px;
-  border: 0;
-  border-radius: 6px;
+.theme-switch-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: var(--im-radius-pill);
   background: transparent;
-  color: #53657d;
-  cursor: pointer;
-  text-align: left;
-}
-
-.theme-option:hover {
-  background: #f4f8ff;
-}
-
-.theme-option.active {
-  background: color-mix(in srgb, var(--primary-color) 10%, white);
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-.theme-option-icon {
-  width: 24px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 5px;
-  background: #f4f6f9;
-  font-size: 13px;
-}
-
-.theme-option.active .theme-option-icon {
-  background: color-mix(in srgb, var(--primary-color) 16%, white);
-}
-
-.theme-option-name {
-  flex: 1;
+  color: var(--im-text-secondary);
   font-size: 12px;
-}
-
-.theme-option-check {
-  color: var(--primary-color);
-  font-size: 13px;
-}
-
-.theme-dropdown-footer {
-  padding: 7px 12px;
-  border-top: 1px solid #edf1f6;
-}
-
-.reset-button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #718198;
-  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.reset-button:hover {
-  color: var(--primary-color);
+.theme-switch-btn:hover {
+  color: var(--im-text-primary);
+}
+
+.theme-switch-btn.active {
+  background: var(--im-bg-surface);
+  color: var(--im-text-primary);
+  font-weight: 600;
+  border-color: var(--im-border-strong);
+}
+
+:root[data-theme='google'] .theme-switcher {
+  background: #E9EEF6;
+  border-color: transparent;
+  padding: 3px;
+}
+
+:root[data-theme='google'] .theme-switch-btn.active {
+  background: #FFFFFF;
+  color: #0B57D0;
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.theme-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-label {
+  line-height: 1;
 }
 </style>

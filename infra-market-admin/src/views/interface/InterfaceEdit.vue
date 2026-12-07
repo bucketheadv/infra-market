@@ -116,9 +116,6 @@
                   :key="tag.value"
                   :value="tag.value"
                 >
-                  <span style="margin-right: 6px;">
-                    {{ tag.value === 'PRODUCTION' ? '🚨' : '🧪' }}
-                  </span>
                   {{ tag.label }}
                 </a-select-option>
               </a-select>
@@ -821,37 +818,50 @@ const validateParamNames = (): boolean => {
 <style scoped>
 .interface-edit-page {
   min-height: 100%;
-  background: #f0f2f5;
+  background: transparent;
   padding: 0;
 }
 
 .form-header {
-  margin-bottom: 8px;
-  padding: 0 16px;
-  margin-top: 16px;
+  margin-bottom: 14px;
+  padding: 0;
+  margin-top: 0;
 }
 
 .header-content {
   display: flex;
   align-items: center;
-  background: #fff;
-  border-radius: 6px;
+  background: var(--im-bg-surface);
+  border-radius: var(--im-radius-lg);
   padding: 16px 20px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  box-shadow: var(--im-shadow-sm);
+  border: 1px solid var(--im-border);
+}
+
+:global(:root[data-theme='google']) .header-content {
+  background: var(--im-bg-subtle);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .header-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: var(--primary-color, #1890ff);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--im-radius-sm);
+  background: var(--im-ink-solid);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 16px;
-  color: white;
-  font-size: 18px;
+  margin-right: 14px;
+  color: #ffffff;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+:global(:root[data-theme='google']) .header-icon {
+  background: var(--im-accent-soft);
+  color: var(--im-accent);
+  border-radius: var(--im-radius-md);
 }
 
 .header-text {
@@ -859,34 +869,37 @@ const validateParamNames = (): boolean => {
 }
 
 .header-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 2px;
-  line-height: 1.2;
+  font-family: var(--im-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  margin-bottom: 3px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .header-subtitle {
-  font-size: 11px;
-  color: #666;
-  line-height: 1.2;
+  font-size: 12px;
+  color: var(--im-text-secondary);
+  line-height: 1.3;
 }
 
 .form-content {
-  padding: 0 16px 16px;
+  padding: 0;
 }
 
 .form-card {
-  border-radius: 6px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  border-radius: var(--im-radius-lg);
+  box-shadow: var(--im-shadow-sm);
+  border: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
 }
 
 .interface-form-content {
-  padding: 12px 0;
+  padding: 8px 0;
 }
 
-/* 确保接口描述标签与其他标签对齐 */
+/* 表单标签与控件对齐 */
 .description-item :deep(.ant-form-item-label) {
   text-align: left;
   padding-left: 0;
@@ -894,16 +907,19 @@ const validateParamNames = (): boolean => {
   padding-top: 0;
 }
 
-/* 统一标签对齐方式 */
-.interface-form-content :deep(.ant-form-item-label) {
-  text-align: right;
-  padding-right: 6px;
-  line-height: 32px;
+.interface-form-content :deep(.ant-form-item) {
+  margin-bottom: 18px;
 }
 
-/* 确保所有标签垂直对齐 */
-.interface-form-content :deep(.ant-form-item) {
-  margin-bottom: 20px;
+.interface-form-content :deep(.ant-form-item-label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  padding-left: 0;
+  padding-right: 10px;
+  margin-left: 0;
+  text-align: right;
 }
 
 .interface-form-content :deep(.ant-form-item-label > label) {
@@ -912,89 +928,66 @@ const validateParamNames = (): boolean => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--im-text-secondary);
   white-space: nowrap;
 }
 
-/* 统一所有表单项的标签对齐 */
-.interface-form-content :deep(.ant-form-item-label) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  height: 32px;
-}
-
-/* 确保输入框区域对齐 */
 .interface-form-content :deep(.ant-form-item-control) {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   min-height: 32px;
 }
 
-/* 统一标签对齐方式 */
-.interface-form-content :deep(.ant-form-item-label) {
-  text-align: left;
-  padding-left: 0;
-  padding-right: 0;
-  margin-left: 0;
-}
-
-/* 输入框样式 */
-.form-input {
-  height: 32px;
-  line-height: 32px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  font-size: 13px;
+.interface-form-content :deep(.ant-form-item-control-input),
+.interface-form-content :deep(.ant-form-item-control-input-content) {
   width: 100%;
 }
 
-/* URL 输入框样式 - 使用 Space Mono 字体 */
-.url-input :deep(input) {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+.interface-form-content :deep(.ant-col-2) {
+  flex: 0 0 100px;
+  max-width: 100px;
 }
 
-/* POST 类型和 JSONPath 均为技术字段，使用统一等宽字体。 */
+.interface-form-content :deep(.ant-col-22) {
+  flex: 1 1 0;
+  max-width: none;
+}
+
+/* 输入框与技术字段等宽字体 */
+.form-input {
+  height: 34px;
+  line-height: 34px;
+  border-radius: var(--im-radius-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  font-size: 13px;
+  width: 100%;
+  min-width: 200px;
+}
+
+.url-input :deep(input),
 .post-type-select :deep(.ant-select-selection-item),
 .post-type-select :deep(.ant-select-selection-placeholder),
 .value-path-input :deep(.ant-input) {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
+  font-family: var(--im-font-mono) !important;
+  font-size: 12.5px;
 }
 
-/* 文本域样式 */
 .form-textarea {
   height: auto;
-  min-height: 32px;
-  line-height: 1.5;
-  padding: 6px 11px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
+  min-height: 34px;
+  line-height: 1.55;
+  padding: 7px 11px;
+  border-radius: var(--im-radius-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
   resize: vertical;
   font-size: 13px;
   width: 100%;
 }
 
-.form-input:hover {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.1));
-}
-
-.form-input:focus {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.15));
-}
-
-.form-textarea:hover {
-  border-color: var(--primary-color, #1890ff);
-}
-
-.form-textarea:focus {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.15));
-}
-
 .input-icon {
-  color: #bfbfbf;
+  color: var(--im-text-muted);
   font-size: 12px;
 }
 
@@ -1007,12 +1000,12 @@ const validateParamNames = (): boolean => {
 .method-select :deep(.ant-select-selector::before) {
   content: '';
   position: absolute;
-  left: 8px;
+  left: 10px;
   top: 50%;
   transform: translateY(-50%);
   width: 12px;
   height: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23bfbfbf' d='M848 359.3H627.7L825.8 109c4.1-5.3.4-13-6.3-13H436c-2.8 0-5.5 1.5-6.9 4L170 547.8c-3.1 5.3.7 12 6.9 12h174.4l-89.4 357.6c-1.9 7.8 7.5 13.3 13.3 7.7L853.5 373c5.2-4.9 1.7-13.7-5.5-13.7z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%238c8c85' d='M848 359.3H627.7L825.8 109c4.1-5.3.4-13-6.3-13H436c-2.8 0-5.5 1.5-6.9 4L170 547.8c-3.1 5.3.7 12 6.9 12h174.4l-89.4 357.6c-1.9 7.8 7.5 13.3 13.3 7.7L853.5 373c5.2-4.9 1.7-13.7-5.5-13.7z'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -1028,100 +1021,57 @@ const validateParamNames = (): boolean => {
 .post-type-select :deep(.ant-select-selector::before) {
   content: '';
   position: absolute;
-  left: 8px;
+  left: 10px;
   top: 50%;
   transform: translateY(-50%);
   width: 12px;
   height: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23bfbfbf' d='M832 64H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32zm-600 72h560v208H232V136zm560 480H232V408h560v208zm0 272H232V680h560v208z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%238c8c85' d='M832 64H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32zm-600 72h560v208H232V136zm560 480H232V408h560v208zm0 272H232V680h560v208z'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 1;
 }
 
-
-/* 确保列宽正确 */
-.interface-form-content :deep(.ant-col-2) {
-  flex: 0 0 8.333333%;
-  max-width: 8.333333%;
-}
-
-/* 确保输入框有足够空间 */
-.interface-form-content :deep(.ant-col-22) {
-  flex: 0 0 91.666667%;
-  max-width: 91.666667%;
-}
-
-/* 确保所有输入框完美对齐 */
-.interface-form-content :deep(.ant-form-item-control) {
-  display: flex;
-  align-items: center;
-}
-
-.interface-form-content :deep(.ant-form-item-control-input) {
-  width: 100%;
-}
-
-.interface-form-content :deep(.ant-form-item-control-input-content) {
-  width: 100%;
-}
-
-/* 调整标签位置，与系统管理标题x轴对齐 */
-.interface-form-content :deep(.ant-form-item-label) {
-  padding-left: 0;
-  margin-left: 0;
-  text-align: left;
-}
-
-.interface-form-content :deep(.ant-form-item-label > label) {
-  padding-left: 0;
-  margin-left: 0;
-}
-
-/* 调整输入框样式，让它们更长 */
-.form-input {
-  width: 100%;
-  min-width: 200px;
-}
-
-/* 表单区域样式 */
+/* ===== 表单分区标题 ===== */
 .form-section {
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .section-header {
   display: flex;
   align-items: center;
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #f0f0f0;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--im-border);
 }
 
 .section-icon {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  background: var(--primary-color, #1890ff);
-  display: flex;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--im-radius-xs);
+  background: var(--im-accent-soft);
+  color: var(--im-accent);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 6px;
-  color: white;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: #333;
+  font-family: var(--im-font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  letter-spacing: -0.01em;
 }
 
-/* 超紧凑型参数容器样式 */
+/* ===== 参数配置容器（双主题重构） ===== */
 .compact-params-container {
-  border: 1px solid #e8e8e8;
-  border-radius: 4px;
-  background: #fafafa;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  background: var(--im-bg-surface);
   overflow: hidden;
 }
 
@@ -1129,24 +1079,17 @@ const validateParamNames = (): boolean => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 8px;
-  background: #f5f5f5;
-  border-bottom: 1px solid #e8e8e8;
+  padding: 7px 14px;
+  background: var(--im-bg-subtle);
+  border-bottom: 1px solid var(--im-border);
 }
 
 .params-count {
-  font-size: 10px;
-  color: #666;
-  font-weight: 500;
-}
-
-.add-param-btn {
-  font-size: 12px !important;
-  padding: 6px 12px !important;
-  height: 32px !important;
-  min-width: 120px !important;
-  border-radius: 6px !important;
-  font-weight: 500 !important;
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: var(--im-text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .compact-params-list {
@@ -1157,11 +1100,11 @@ const validateParamNames = (): boolean => {
 .compact-param-item {
   display: flex;
   align-items: flex-start;
-  gap: 4px;
-  padding: 4px 8px;
-  border-bottom: 1px solid #f0f0f0;
-  background: #fff;
-  transition: background-color 0.2s ease;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
+  transition: background-color 0.15s ease;
 }
 
 .compact-param-item:last-child {
@@ -1169,7 +1112,7 @@ const validateParamNames = (): boolean => {
 }
 
 .compact-param-item:hover {
-  background: #fafafa;
+  background: var(--im-bg-hover);
 }
 
 .compact-param-content {
@@ -1177,191 +1120,102 @@ const validateParamNames = (): boolean => {
   min-width: 0;
 }
 
+/* 克制现代的幽灵删除图标按钮（告别红渐变块） */
 .compact-delete-btn {
   flex-shrink: 0;
-  width: 32px !important;
-  height: 32px !important;
+  width: 30px !important;
+  height: 30px !important;
   padding: 0 !important;
-  min-width: 32px !important;
-  border-radius: 6px !important;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%) !important;
-  border: none !important;
-  color: white !important;
-  font-size: 12px !important;
-  display: flex !important;
+  min-width: 30px !important;
+  border-radius: var(--im-radius-sm) !important;
+  background: var(--im-bg-surface) !important;
+  border: 1px solid var(--im-border) !important;
+  color: var(--im-text-muted) !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 2px 4px rgba(255, 82, 82, 0.3) !important;
-  transition: all 0.3s ease !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
 
 .compact-delete-btn:hover {
-  background: linear-gradient(135deg, #ff5252 0%, #f44336 100%) !important;
-  transform: translateY(-2px) scale(1.05) !important;
-  box-shadow: 0 4px 8px rgba(255, 82, 82, 0.4) !important;
+  background: var(--im-danger-soft) !important;
+  border-color: var(--im-danger) !important;
+  color: var(--im-danger) !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
-.compact-delete-btn .theme-button__icon {
-  color: white !important;
-  font-size: 14px !important;
-}
-
-.compact-delete-btn .theme-button__icon * {
-  color: white !important;
+.compact-delete-btn :deep(.theme-button__icon),
+.compact-delete-btn :deep(.theme-button__icon *) {
+  color: currentColor !important;
+  font-size: 13px !important;
 }
 
 .compact-no-params {
-  padding: 8px;
+  padding: 16px 12px;
   text-align: center;
-  background: #fff;
+  background: var(--im-bg-surface);
 }
 
 .no-params-text {
-  font-size: 10px;
-  color: #999;
+  font-size: 12px;
+  color: var(--im-text-muted);
 }
 
 .compact-params-footer {
-  padding: 4px 8px;
-  background: #f5f5f5;
-  border-top: 1px solid #e8e8e8;
-  text-align: center;
+  padding: 10px 14px;
+  background: var(--im-bg-subtle);
+  border-top: 1px solid var(--im-border);
+  text-align: left;
 }
 
 .compact-params-footer .add-param-btn {
   font-size: 12px !important;
-  padding: 6px 12px !important;
-  height: 32px !important;
-  min-width: 120px !important;
-  border-radius: 6px !important;
-  font-weight: 500 !important;
+  padding: 0 14px !important;
+  height: 30px !important;
+  min-width: 116px !important;
+  border-radius: var(--im-radius-pill) !important;
+  font-weight: 600 !important;
 }
 
-/* 操作按钮样式 */
+/* ===== 操作按钮区 ===== */
 .form-actions {
-  padding: 12px 0 0 0;
-  margin-top: 16px;
-  border-top: 1px solid #f0f0f0;
+  padding: 16px 0 4px 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--im-border);
   text-align: center;
 }
 
-.submit-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 100px;
+.submit-btn,
+.cancel-btn {
+  border-radius: var(--im-radius-pill);
+  transition: all 0.15s ease;
   font-size: 13px;
 }
 
-.submit-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px var(--shadow-color, rgba(24, 144, 255, 0.2));
+.submit-btn {
+  min-width: 112px;
 }
 
 .cancel-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 80px;
-  font-size: 13px;
+  min-width: 84px;
 }
 
-
-.cancel-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .form-content {
-    padding: 0 16px 16px;
-  }
-  
-  .form-header {
-    padding: 0 16px;
-    margin-top: 12px;
-  }
-  
-  .header-content {
-    padding: 14px 18px;
-  }
-  
-  .header-icon {
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
-  }
-  
-  .header-title {
-    font-size: 16px;
-  }
-  
-  .header-subtitle {
-    font-size: 12px;
-  }
-  
-  .interface-form-content {
-    padding: 14px 0;
-  }
-  
-  .form-section {
-    margin-bottom: 18px;
-  }
-  
-  .section-header {
-    margin-bottom: 14px;
-  }
-}
-
-@media (max-width: 576px) {
-  .form-content {
-    padding: 0 12px 12px;
-  }
-  
-  .form-header {
-    padding: 0 12px;
-    margin-top: 10px;
-  }
-  
-  .header-content {
-    padding: 12px 16px;
-  }
-  
-  .header-icon {
-    width: 28px;
-    height: 28px;
-    font-size: 14px;
-  }
-  
-  .header-title {
-    font-size: 15px;
-  }
-  
-  .header-subtitle {
-    font-size: 11px;
-  }
-  
-  .interface-form-content {
-    padding: 12px 0;
-  }
-  
-  .form-section {
-    margin-bottom: 16px;
-  }
-}
-
-/* 表单帮助文本样式 */
+/* 表单帮助文本 */
 .form-help-text {
-  font-size: 12px;
-  color: #999;
+  font-size: 11.5px;
+  color: var(--im-text-muted);
   margin-top: 4px;
   line-height: 1.4;
 }
 
-/* 基本信息：将高频字段成对排列，长文本字段独占一行。 */
+/* ===== 基本信息双列布局 ===== */
 .basic-info-section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 18px;
+  column-gap: 20px;
   align-items: start;
 }
 
@@ -1371,7 +1225,7 @@ const validateParamNames = (): boolean => {
 
 .basic-info-section .basic-info-item {
   min-width: 0;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .basic-info-section .basic-info-item--wide {
@@ -1382,7 +1236,7 @@ const validateParamNames = (): boolean => {
   flex: 0 0 100px;
   max-width: 100px;
   height: 34px;
-  padding: 0 8px 0 0;
+  padding: 0 10px 0 0;
   text-align: right;
   overflow: visible;
 }
@@ -1400,8 +1254,8 @@ const validateParamNames = (): boolean => {
 
 .basic-info-section :deep(.ant-form-item-label > label) {
   height: 34px;
-  color: #53657d;
-  font-size: 12px;
+  color: var(--im-text-secondary);
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -1418,39 +1272,50 @@ const validateParamNames = (): boolean => {
 .basic-info-section :deep(.ant-input-affix-wrapper),
 .basic-info-section :deep(.ant-select-selector),
 .basic-info-section :deep(.ant-input-number) {
-  border-color: #dce4ef;
-  border-radius: 6px;
-  background: #ffffff;
+  border-color: var(--im-border);
+  border-radius: var(--im-radius-sm);
+  background: var(--im-bg-surface);
+}
+
+.basic-info-section :deep(.ant-input-affix-wrapper > input.ant-input),
+.basic-info-section :deep(.ant-input-affix-wrapper > input.ant-input:hover),
+.basic-info-section :deep(.ant-input-affix-wrapper > input.ant-input:focus) {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 .basic-info-section :deep(.ant-input:hover),
 .basic-info-section :deep(.ant-input-affix-wrapper:hover),
 .basic-info-section :deep(.ant-select:hover .ant-select-selector),
 .basic-info-section :deep(.ant-input-number:hover) {
-  border-color: #b8d5f5;
+  border-color: var(--im-border-strong);
 }
 
 .basic-info-section :deep(.ant-input:focus),
 .basic-info-section :deep(.ant-input-affix-wrapper-focused),
 .basic-info-section :deep(.ant-select-focused .ant-select-selector),
 .basic-info-section :deep(.ant-input-number-focused) {
-  border-color: var(--primary-color, #397ed7);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #397ed7) 12%, transparent);
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
 }
 
 .basic-info-section .form-textarea {
   min-height: 92px;
-  border-color: #dce4ef;
-  border-radius: 6px;
-  background: #ffffff;
+  border-color: var(--im-border);
+  border-radius: var(--im-radius-sm);
+  background: var(--im-bg-surface);
 }
 
 .basic-info-section .form-help-text {
-  margin-top: 3px;
-  color: #8b98a8;
-  font-size: 11px;
+  margin-top: 4px;
+  color: var(--im-text-muted);
+  font-size: 11.5px;
 }
 
+/* 响应式设计 */
 @media (max-width: 900px) {
   .basic-info-section {
     grid-template-columns: 1fr;
@@ -1459,6 +1324,22 @@ const validateParamNames = (): boolean => {
   .basic-info-section .basic-info-item--wide,
   .basic-info-section .section-header {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    padding: 14px 16px;
+  }
+
+  .header-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .header-title {
+    font-size: 15px;
   }
 }
 </style>

@@ -32,13 +32,13 @@
           <a-button-group style="margin-left: 12px">
             <a-button @click="formatCode" :disabled="!canFormat">
               <template #icon>
-                <span>🎨</span>
+                <FormatPainterOutlined />
               </template>
               格式化
             </a-button>
             <a-button @click="clearCode">
               <template #icon>
-                <span>🗑️</span>
+                <DeleteOutlined />
               </template>
               清空
             </a-button>
@@ -65,24 +65,20 @@
       <!-- 状态栏 -->
       <div class="status-bar">
         <div class="status-left">
-          <span class="status-item">
-            <span class="status-icon">🌐</span>
+          <span class="status-item status-lang">
             {{ getLanguageLabel(selectedLanguage) }}
           </span>
+          <span class="status-sep">/</span>
           <span class="status-item">
-            <span class="status-icon">📄</span>
             {{ lineCount }} 行
           </span>
+          <span class="status-sep">/</span>
           <span class="status-item">
-            <span class="status-icon">🔤</span>
             {{ characterCount }} 字符
           </span>
         </div>
         <div class="status-right">
-          <span class="status-item">
-            <span class="status-icon">💡</span>
-            支持语法高亮和格式化
-          </span>
+          <span class="status-hint">支持语法高亮与一键格式化</span>
         </div>
       </div>
     </div>
@@ -92,6 +88,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import { message } from 'ant-design-vue'
+import { FormatPainterOutlined, DeleteOutlined } from '@ant-design/icons-vue'
 import CodeEditor from './CodeEditor.vue'
 import * as prettier from 'prettier/standalone'
 import * as prettierParserBabel from 'prettier/parser-babel'
@@ -526,17 +523,17 @@ defineExpose({
   display: flex;
   flex-direction: column;
   height: 80vh;
-  min-height: 400px; /* 确保有足够的最小高度 */
+  min-height: 400px;
 }
 
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
-  border-bottom: 1px solid #e8e8e8;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 8px 8px 0 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-subtle);
+  border-radius: var(--im-radius-sm) var(--im-radius-sm) 0 0;
 }
 
 .toolbar-left {
@@ -551,10 +548,9 @@ defineExpose({
 
 .editor-container {
   flex: 1;
-  padding: 20px 24px;
-  background: #ffffff;
-  border-radius: 0 0 8px 8px;
-  min-height: 200px; /* 与CodeEditor的最小高度保持一致 */
+  padding: 16px 20px;
+  background: var(--im-bg-surface);
+  min-height: 200px;
   display: flex;
   flex-direction: column;
 }
@@ -563,68 +559,62 @@ defineExpose({
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-top: 1px solid #e8e8e8;
-  font-size: 13px;
-  color: #495057;
+  padding: 9px 20px;
+  background: var(--im-bg-subtle);
+  border-top: 1px solid var(--im-border);
+  font-family: var(--im-font-mono);
+  font-size: 11.5px;
+  color: var(--im-text-secondary);
   font-weight: 500;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 var(--im-radius-sm) var(--im-radius-sm);
 }
 
 .status-left,
 .status-right {
   display: flex;
   align-items: center;
+  gap: 8px;
 }
 
 .status-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  margin-right: 16px;
 }
 
-.status-item:last-child {
-  margin-right: 0;
+.status-lang {
+  color: var(--im-text-primary);
+  font-weight: 700;
 }
 
-.status-icon {
-  margin-right: 6px;
-  font-size: 14px;
+.status-sep {
+  color: var(--im-border-strong);
 }
 
-.status-item:last-child {
-  margin-right: 0;
+.status-hint {
+  font-family: var(--im-font-sans);
+  color: var(--im-text-muted);
 }
 
-/* 响应式设计 */
 @media (max-width: 768px) {
   .code-editor-modal :deep(.ant-modal) {
     width: 95% !important;
     max-width: none;
   }
-  
+
   .toolbar {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     align-items: stretch;
   }
-  
-  .toolbar-left {
-    justify-content: center;
-  }
-  
+
+  .toolbar-left,
   .toolbar-right {
     justify-content: center;
   }
-  
+
   .status-bar {
     flex-wrap: wrap;
-    gap: 8px;
-  }
-  
-  .status-item {
-    margin-right: 8px;
+    gap: 6px;
   }
 }
 </style>

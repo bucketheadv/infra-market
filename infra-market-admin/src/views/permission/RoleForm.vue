@@ -274,41 +274,53 @@ onMounted(async () => {
 <style scoped>
 .role-form {
   min-height: 100%;
-  background: #f0f2f5;
+  background: transparent;
   padding: 0;
 }
 
 .form-header {
-  margin-bottom: 8px;
-  padding: 0 16px;
-  margin-top: 16px;
+  margin-bottom: 14px;
 }
 
 .header-content {
   display: flex;
   align-items: center;
-  background: #fff;
-  border-radius: 6px;
-  padding: 12px 16px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  background: var(--im-bg-surface);
+  border-radius: var(--im-radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--im-shadow-sm);
+  border: 1px solid var(--im-border);
+}
+
+:global(:root[data-theme='google']) .header-content {
+  background: var(--im-bg-subtle);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .header-icon {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--primary-color, #1890ff), var(--secondary-color, #40a9ff));
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  background: var(--im-ink-solid);
+  border-radius: var(--im-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
-  box-shadow: 0 2px 6px var(--shadow-color, rgba(24, 144, 255, 0.15));
+  margin-right: 14px;
+}
+
+:global(:root[data-theme='google']) .header-icon {
+  background: var(--im-accent-soft);
+  border-radius: var(--im-radius-md);
 }
 
 .header-icon :deep(.anticon) {
-  font-size: 18px;
-  color: white;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+:global(:root[data-theme='google']) .header-icon :deep(.anticon) {
+  color: var(--im-accent);
 }
 
 .header-text {
@@ -316,267 +328,119 @@ onMounted(async () => {
 }
 
 .header-title {
-  margin: 0 0 2px 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a1a;
-  line-height: 1.2;
+  margin: 0 0 3px 0;
+  font-family: var(--im-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  line-height: 1.25;
 }
 
 .header-subtitle {
   margin: 0;
-  font-size: 11px;
-  color: #666;
-  line-height: 1.2;
-}
-
-.form-content {
-  padding: 0 16px 16px;
+  font-size: 12px;
+  color: var(--im-text-secondary);
+  line-height: 1.3;
 }
 
 .form-card {
-  border-radius: 6px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  border-radius: var(--im-radius-lg);
+  box-shadow: var(--im-shadow-sm);
+  border: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
 }
 
 .role-form-content {
-  padding: 12px 0;
+  padding: 8px 0;
 }
 
-/* 确保角色描述标签与其他标签对齐 */
-.description-item :deep(.ant-form-item-label) {
-  text-align: left;
-  padding-left: 0;
-  line-height: 32px;
-  padding-top: 0;
-}
-
-/* 调整表单标签的对齐方式 */
-.role-form-content :deep(.ant-form-item-label) {
-  text-align: right;
-  padding-right: 6px;
-  line-height: 32px;
-}
-
-/* 确保所有标签垂直对齐 */
 .role-form-content :deep(.ant-form-item) {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.role-form-content :deep(.ant-form-item-label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  padding-right: 10px;
 }
 
 .role-form-content :deep(.ant-form-item-label > label) {
   height: 32px;
   line-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--im-text-secondary);
   white-space: nowrap;
 }
 
-/* 统一所有表单项的标签对齐 */
-.role-form-content :deep(.ant-form-item-label) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  height: 32px;
-}
-
-/* 确保输入框区域对齐 */
-.role-form-content :deep(.ant-form-item-control) {
-  display: flex;
-  align-items: flex-start;
-  min-height: 32px;
-}
-
-/* 统一标签对齐方式 */
-.role-form-content :deep(.ant-form-item-label) {
-  text-align: left;
-  padding-left: 0;
-  padding-right: 0;
-  margin-left: 0;
-}
-
-/* 输入框样式 */
-.form-input {
-  height: 32px;
-  line-height: 32px;
-  width: 100%;
-  min-width: 300px;
-}
-
-.form-textarea {
-  height: auto;
-  min-height: 32px;
-  line-height: 1.5;
-  padding: 6px 11px;
-  width: 100%;
-  min-width: 300px;
-}
-
-/* 优化标签列宽度，减少占用空间 */
 .role-form-content :deep(.ant-col-2) {
-  flex: 0 0 8.333333%;
-  max-width: 8.333333%;
+  flex: 0 0 100px;
+  max-width: 100px;
 }
 
-/* 确保输入框有足够空间 */
 .role-form-content :deep(.ant-col-22) {
-  flex: 0 0 91.666667%;
-  max-width: 91.666667%;
+  flex: 1 1 0;
+  max-width: none;
 }
 
-/* 确保所有输入框完美对齐 */
-.role-form-content :deep(.ant-form-item-control) {
-  display: flex;
-  align-items: center;
-}
-
-.role-form-content :deep(.ant-form-item-control-input) {
-  width: 100%;
-}
-
+.role-form-content :deep(.ant-form-item-control),
+.role-form-content :deep(.ant-form-item-control-input),
 .role-form-content :deep(.ant-form-item-control-input-content) {
   width: 100%;
 }
 
-/* 调整标签位置，与系统管理标题x轴对齐 */
-.role-form-content :deep(.ant-form-item-label) {
-  padding-left: 0;
-  margin-left: 0;
-  text-align: left;
-}
-
-.role-form-content :deep(.ant-form-item-label > label) {
-  padding-left: 0;
-  margin-left: 0;
-}
-
-/* 调整输入框样式，让它们更长 */
-.form-input {
-  width: 100%;
-  min-width: 200px;
-}
-
-.form-textarea {
-  width: 100%;
-  min-width: 100%;
-}
-
-/* 确保角色描述占满整行 */
-.description-item :deep(.ant-form-item-control-input) {
-  width: 100%;
-}
-
-.description-item :deep(.ant-form-item-control-input-content) {
-  width: 100%;
-}
-
-/* 调整角色描述表单项的布局，让输入框与上一行对齐 */
-.description-item :deep(.ant-form-item-control) {
-  margin-left: 0;
-  padding-left: 0;
-  width: 100%;
-}
-
-.description-item :deep(.ant-form-item-control-input) {
-  margin-left: 0;
-  padding-left: 0;
-  width: 100%;
-}
-
-.description-item :deep(.ant-form-item-control-input-content) {
-  margin-left: 0;
-  padding-left: 0;
-  width: 100%;
-}
-
-/* 确保角色描述输入框与上一行完全对齐 */
-.description-item :deep(.ant-form-item-control-input-content > .ant-input) {
-  margin-left: 0;
-  padding-left: 0;
-  width: 100%;
-}
-
 .form-section {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .section-header {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #f0f0f0;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--im-border);
 }
 
 .section-icon {
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, var(--primary-color, #1890ff), var(--secondary-color, #40a9ff));
-  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  background: var(--im-accent-soft);
+  border-radius: var(--im-radius-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 6px;
-  box-shadow: 0 1px 3px var(--shadow-color, rgba(24, 144, 255, 0.12));
 }
 
 .section-icon :deep(.anticon) {
-  font-size: 10px;
-  color: white;
+  font-size: 12px;
+  color: var(--im-accent);
 }
 
 .section-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-right: 6px;
+  font-family: var(--im-font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--im-text-primary);
 }
 
 .section-subtitle {
-  font-size: 10px;
-  color: #666;
-  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--im-text-muted);
 }
 
-.form-input {
-  border-radius: 4px;
-  transition: all 0.2s ease;
+.form-input,
+.form-textarea {
+  border-radius: var(--im-radius-sm);
   font-size: 13px;
   width: 100%;
-}
-
-.form-input:hover {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.1));
-}
-
-.form-input:focus {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.15));
 }
 
 .input-icon {
-  color: #bfbfbf;
+  color: var(--im-text-muted);
   font-size: 12px;
-}
-
-.form-textarea {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  resize: vertical;
-  font-size: 13px;
-  width: 100%;
-}
-
-.form-textarea:hover {
-  border-color: var(--primary-color, #1890ff);
-}
-
-.form-textarea:focus {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 1px var(--shadow-color, rgba(24, 144, 255, 0.15));
 }
 
 .permission-tree-item {
@@ -584,154 +448,52 @@ onMounted(async () => {
 }
 
 .permission-tree {
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 4px;
-  padding: 8px;
-  max-height: 250px;
+  background: var(--im-bg-subtle);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
+  padding: 10px 12px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
+.permission-tree :deep(.ant-tree) {
+  background: transparent;
+}
+
 .permission-tree :deep(.ant-tree-node-content-wrapper) {
-  border-radius: 3px;
-  transition: all 0.15s ease;
-  font-size: 12px;
-  padding: 2px 4px;
+  border-radius: var(--im-radius-xs);
+  font-size: 12.5px;
+  padding: 2px 6px;
 }
 
 .permission-tree :deep(.ant-tree-node-content-wrapper:hover) {
-  background-color: rgba(24, 144, 255, 0.08);
-}
-
-.permission-tree :deep(.ant-tree-checkbox) {
-  margin-right: 4px;
-}
-
-.permission-tree :deep(.ant-tree-title) {
-  font-size: 12px;
-}
-
-.permission-tree :deep(.ant-tree-treenode) {
-  padding: 1px 0;
+  background-color: var(--im-accent-soft);
 }
 
 .form-actions {
-  padding: 12px 0 0 0;
+  padding: 16px 0 4px 0;
   margin-top: 16px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--im-border);
   text-align: center;
 }
 
-.submit-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 100px;
+.submit-btn,
+.cancel-btn {
+  border-radius: var(--im-radius-pill);
   font-size: 13px;
 }
 
-.submit-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px var(--shadow-color, rgba(24, 144, 255, 0.2));
+.submit-btn {
+  min-width: 108px;
 }
 
 .cancel-btn {
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  min-width: 80px;
-  font-size: 13px;
+  min-width: 84px;
 }
 
-.cancel-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-/* 响应式设计 */
 @media (max-width: 768px) {
-  .form-content {
-    padding: 0 16px 16px;
-  }
-  
-  .form-header {
-    padding: 0 16px;
-    margin-top: 12px;
-  }
-  
   .header-content {
-    padding: 14px 18px;
-  }
-  
-  .header-icon {
-    width: 32px;
-    height: 32px;
-    margin-right: 10px;
-  }
-  
-  .header-title {
-    font-size: 15px;
-  }
-  
-  .header-subtitle {
-    font-size: 11px;
-  }
-  
-  .role-form-content {
-    padding: 14px 0;
-  }
-  
-  .form-section {
-    margin-bottom: 18px;
-  }
-  
-  .section-header {
-    margin-bottom: 14px;
-  }
-  
-  .permission-tree {
-    padding: 10px;
-    max-height: 280px;
-  }
-}
-
-@media (max-width: 480px) {
-  .form-content {
-    padding: 0 12px 12px;
-  }
-  
-  .form-header {
-    padding: 0 12px;
-    margin-top: 10px;
-  }
-  
-  .header-content {
-    padding: 12px 16px;
-  }
-  
-  .header-icon {
-    width: 28px;
-    height: 28px;
-    margin-right: 8px;
-  }
-  
-  .header-title {
-    font-size: 14px;
-  }
-  
-  .header-subtitle {
-    font-size: 10px;
-  }
-  
-  .role-form-content {
-    padding: 12px 0;
-  }
-  
-  .form-section {
-    margin-bottom: 16px;
-  }
-  
-  .permission-tree {
-    padding: 8px;
-    max-height: 220px;
+    padding: 14px 16px;
   }
 }
 </style>

@@ -553,72 +553,39 @@ defineExpose({
 
 <style scoped>
 .code-editor-container {
-  border: 1px solid #d9d9d9;
-  border-radius: 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
   overflow: hidden;
-  background: #ffffff;
-  transition: all 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: var(--im-bg-surface);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: none;
   min-height: 200px;
   height: 100%;
 }
 
 .code-editor-container:hover {
-  border-color: #40a9ff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: var(--im-border-strong);
 }
 
 .code-editor-container:focus-within {
-  border-color: #1890ff;
-  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
 }
 
-/* Monaco Editor 样式覆盖 - 确保字体应用 */
 .code-editor-container :deep(.monaco-editor) {
   height: 100%;
 }
 
 .code-editor-container :deep(.monaco-editor .margin) {
-  background-color: #fafafa;
+  background-color: var(--im-bg-subtle);
 }
 
-/* 强制应用 Space Mono 字体到所有编辑器文本 */
 .code-editor-container :deep(.monaco-editor .lines-content),
 .code-editor-container :deep(.monaco-editor .view-lines),
 .code-editor-container :deep(.monaco-editor .view-line),
-.code-editor-container :deep(.monaco-editor .monaco-mouse-cursor-text) {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
-}
-
-/* Hover 提示框字体 */
-:deep(.monaco-hover) {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
-}
-
+.code-editor-container :deep(.monaco-editor .monaco-mouse-cursor-text),
+:deep(.monaco-hover),
 :deep(.monaco-hover .monaco-hover-content) {
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace !important;
-}
-
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .code-editor-container {
-    border-radius: 6px;
-  }
-}
-
-/* 动画效果 */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.code-editor-container {
-  animation: fadeIn 0.3s ease-out;
+  font-family: var(--im-font-mono) !important;
 }
 </style>

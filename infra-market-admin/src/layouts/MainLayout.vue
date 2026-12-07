@@ -1,138 +1,474 @@
 <template>
-  <a-layout class="main-layout">
-    <a-layout-header class="header">
-      <div class="logo">
-        <div class="logo-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
+  <div class="im-shell" :class="[themeStore.isSwiss ? 'im-shell--swiss' : 'im-shell--google', { 'drawer-collapsed': drawerCollapsed }]">
+    <!-- ================= 方案一：瑞士精密网格顶栏 ================= -->
+    <header v-if="themeStore.isSwiss" class="swiss-topbar">
+      <div class="swiss-topbar-left">
+        <button type="button" class="swiss-brand-square" title="返回仪表盘" @click="navigateTo('/')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <path d="M14 17.5h7M17.5 14v7" stroke="#D9381E" />
+          </svg>
+        </button>
+
+        <div class="swiss-brand-meta" @click="navigateTo('/')">
+          <span class="swiss-brand-name">INFRA MARKET</span>
+          <span class="swiss-brand-tag">SWISS GRID</span>
         </div>
-        <div class="logo-text">
-          <span class="logo-title">运营控制台</span>
-          <span class="logo-subtitle">Infra Console</span>
-        </div>
+
+        <nav class="swiss-top-nav" aria-label="主导航">
+          <button
+            type="button"
+            class="swiss-nav-btn"
+            :class="{ active: isDashboardActive }"
+            @click="navigateTo('/')"
+          >
+            总览仪表盘
+          </button>
+
+          <template v-for="menu in validMenus" :key="menu.id">
+            <a-dropdown v-if="menu.children && menu.children.length > 0" :trigger="['hover', 'click']" placement="bottomLeft">
+              <button
+                type="button"
+                class="swiss-nav-btn"
+                :class="{ active: isGroupActive(menu) }"
+              >
+                <span>{{ menu.name }}</span>
+                <DownOutlined class="swiss-nav-caret" />
+              </button>
+              <template #overlay>
+                <div class="swiss-dropdown-panel">
+                  <button
+                    v-for="child in getValidChildren(menu)"
+                    :key="child.id"
+                    type="button"
+                    class="swiss-dropdown-item"
+                    :class="{ active: isPathActive(child.path) }"
+                    @click="navigateTo(child.path)"
+                  >
+                    <component :is="getIconComponent(child.icon)" class="dropdown-item-icon" />
+                    <span>{{ child.name }}</span>
+                  </button>
+                </div>
+              </template>
+            </a-dropdown>
+
+            <button
+              v-else-if="menu.path"
+              type="button"
+              class="swiss-nav-btn"
+              :class="{ active: isPathActive(menu.path) }"
+              @click="navigateTo(menu.path)"
+            >
+              {{ menu.name }}
+            </button>
+          </template>
+        </nav>
       </div>
-      <div class="header-right">
+
+      <div class="swiss-topbar-right">
+        <button type="button" class="swiss-cmd-trigger" @click="openCommandPalette">
+          <SearchOutlined />
+          <span class="swiss-cmd-placeholder">搜索菜单或工具...</span>
+          <kbd class="swiss-kbd">⌘ K</kbd>
+        </button>
+
         <ThemeSelector />
-        <a-dropdown>
-          <a class="user-dropdown">
-            <div class="user-info">
-              <a-avatar class="user-avatar">
-                {{ user?.username?.charAt(0)?.toUpperCase() }}
-              </a-avatar>
-              <div class="user-details">
-                <span class="username">{{ user?.username }}</span>
-                <span class="user-role">管理员</span>
-              </div>
-            </div>
-            <DownOutlined class="dropdown-icon" />
-          </a>
+
+        <a-dropdown placement="bottomRight" :trigger="['click']">
+          <button type="button" class="swiss-user-btn">
+            <span class="swiss-avatar">{{ userInitial }}</span>
+            <span class="swiss-user-meta">
+              <span class="swiss-user-name">{{ user?.username || 'Admin' }}</span>
+              <span class="swiss-user-role">CONSOLE</span>
+            </span>
+          </button>
           <template #overlay>
-            <a-menu class="user-menu">
-              <div class="menu-header">
-                <div class="menu-avatar-wrapper">
-                  <a-avatar class="menu-avatar">
-                    {{ user?.username?.charAt(0)?.toUpperCase() }}
-                  </a-avatar>
-                  <div class="online-indicator"></div>
-                </div>
-                <div class="menu-user-info">
-                  <div class="menu-username">{{ user?.username }}</div>
-                  <div class="menu-role">管理员</div>
-                  <div class="menu-status">在线</div>
-                </div>
+            <div class="user-popover">
+              <div class="user-popover-head">
+                <div class="user-popover-name">{{ user?.username || 'Admin' }}</div>
+                <div class="user-popover-sub">已认证管理员</div>
               </div>
-              <div class="menu-divider"></div>
-              <div @click="handleChangePassword" class="custom-menu-item">
-                <div class="menu-action-icon">
-                  <KeyOutlined />
-                </div>
-                <div class="menu-action-copy">
-                  <div class="menu-action-title">修改密码</div>
-                  <div class="menu-action-desc">更新您的账户密码</div>
-                </div>
-              </div>
-              <div class="menu-divider"></div>
-              <div @click="handleLogout" class="custom-menu-item custom-menu-item-danger">
-                <div class="menu-action-icon">
-                  <LogoutOutlined />
-                </div>
-                <div class="menu-action-copy">
-                  <div class="menu-action-title">退出登录</div>
-                  <div class="menu-action-desc">安全退出系统</div>
-                </div>
-              </div>
-            </a-menu>
+              <button type="button" class="user-popover-item" @click="handleChangePassword">
+                <KeyOutlined />
+                <span>修改密码</span>
+              </button>
+              <button type="button" class="user-popover-item user-popover-danger" @click="handleLogout">
+                <LogoutOutlined />
+                <span>退出登录</span>
+              </button>
+            </div>
           </template>
         </a-dropdown>
       </div>
-    </a-layout-header>
-    
-    <a-layout>
-      <a-layout-sider width="200" class="sider">
-        <a-menu
-          class="navigation-menu"
-          mode="inline"
-          :selectedKeys="selectedKeys"
-          :openKeys="openKeys"
-          @click="handleMenuClick"
-          @openChange="handleOpenChange"
-        >
+    </header>
 
-          <!-- 仪表盘 -->
-          <a-menu-item key="dashboard">
-            <DashboardOutlined />
-            <span>仪表盘</span>
-          </a-menu-item>
-          
-          
-          
-          <!-- 动态菜单 -->
-          <template v-for="menu in validMenus" :key="menu.id">
-            <a-sub-menu v-if="menu.children && menu.children.length > 0" :key="`submenu-${menu.id}`">
-              <template #title>
-                <component :is="getIconComponent(menu.icon)" v-if="menu.icon" />
-                <span>{{ menu.name }}</span>
-              </template>
-              <template v-for="child in menu.children" :key="child.id">
-                <a-menu-item 
-                  v-if="child && child.path && child.name"
-                  :key="child.id.toString()"
+    <!-- ================= 方案四：谷歌 Material Design 3 顶栏 ================= -->
+    <header v-else class="google-topbar">
+      <div class="google-topbar-left">
+        <button
+          type="button"
+          class="google-icon-btn"
+          aria-label="展开或收起导航栏"
+          @click="drawerCollapsed = !drawerCollapsed"
+        >
+          <MenuOutlined />
+        </button>
+
+        <div class="google-brand" @click="navigateTo('/')">
+          <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="2" y="2" width="11" height="11" rx="3.5" fill="#4285F4" />
+            <rect x="15" y="2" width="11" height="11" rx="3.5" fill="#EA4335" />
+            <rect x="2" y="15" width="11" height="11" rx="3.5" fill="#FBBC04" />
+            <rect x="15" y="15" width="11" height="11" rx="5.5" fill="#34A853" />
+          </svg>
+          <span class="google-brand-text"><strong>INFRA</strong> MARKET</span>
+        </div>
+      </div>
+
+      <button type="button" class="google-search-pill" @click="openCommandPalette">
+        <span class="google-search-left">
+          <SearchOutlined class="google-search-icon" />
+          <span>在 INFRA MARKET 中搜索页面、接口管理或权限配置...</span>
+        </span>
+        <span class="google-search-kbd">⌘K</span>
+      </button>
+
+      <div class="google-topbar-right">
+        <ThemeSelector />
+
+        <a-dropdown placement="bottomRight" :trigger="['click']">
+          <button type="button" class="google-icon-btn" title="快捷应用">
+            <AppstoreOutlined />
+          </button>
+          <template #overlay>
+            <div class="google-apps-panel">
+              <div class="google-apps-title">快捷工作区</div>
+              <div class="google-apps-grid">
+                <button
+                  v-for="leaf in flatLeafMenus.slice(0, 6)"
+                  :key="leaf.path"
+                  type="button"
+                  class="google-app-tile"
+                  @click="navigateTo(leaf.path)"
                 >
-                  <component :is="getIconComponent(child.icon)" v-if="child.icon" />
-                  <span>{{ child.name }}</span>
-                </a-menu-item>
-              </template>
-            </a-sub-menu>
-            <a-menu-item v-else :key="`item-${menu.id}`">
-              <component :is="getIconComponent(menu.icon)" v-if="menu.icon" />
-              <span>{{ menu.name }}</span>
-            </a-menu-item>
+                  <component :is="getIconComponent(leaf.icon)" class="google-app-icon" />
+                  <span>{{ leaf.name }}</span>
+                </button>
+              </div>
+            </div>
           </template>
-        </a-menu>
-      </a-layout-sider>
-      
-      <a-layout-content class="main-content">
-        <Breadcrumb />
-        <router-view v-slot="{ Component, route }">
-          <!-- 列表页保留在内存中，返回时不重复挂载和请求数据。编辑页不缓存，避免保留过期表单。 -->
+        </a-dropdown>
+
+        <a-dropdown placement="bottomRight" :trigger="['click']">
+          <button type="button" class="google-avatar-ring" aria-label="账户菜单">
+            <span class="google-avatar-inner">{{ userInitial }}</span>
+          </button>
+          <template #overlay>
+            <div class="user-popover">
+              <div class="user-popover-head">
+                <div class="user-popover-name">{{ user?.username || 'Admin' }}</div>
+                <div class="user-popover-sub">Google Material 3 工作区</div>
+              </div>
+              <button type="button" class="user-popover-item" @click="handleChangePassword">
+                <KeyOutlined />
+                <span>修改密码</span>
+              </button>
+              <button type="button" class="user-popover-item user-popover-danger" @click="handleLogout">
+                <LogoutOutlined />
+                <span>退出登录</span>
+              </button>
+            </div>
+          </template>
+        </a-dropdown>
+      </div>
+    </header>
+
+    <!-- ================= 方案一左侧：56px 极窄图标轨 ================= -->
+    <aside v-if="themeStore.isSwiss" class="swiss-rail" aria-label="快捷工具轨">
+      <div class="swiss-rail-group">
+        <a-tooltip placement="right" title="总览仪表盘">
+          <button
+            type="button"
+            class="swiss-rail-btn"
+            :class="{ active: isDashboardActive }"
+            @click="navigateTo('/')"
+          >
+            <DashboardOutlined />
+          </button>
+        </a-tooltip>
+
+        <a-tooltip
+          v-for="leaf in flatLeafMenus"
+          :key="leaf.path"
+          placement="right"
+          :title="leaf.name"
+        >
+          <button
+            type="button"
+            class="swiss-rail-btn"
+            :class="{ active: isPathActive(leaf.path) }"
+            @click="navigateTo(leaf.path)"
+          >
+            <component :is="getIconComponent(leaf.icon)" />
+          </button>
+        </a-tooltip>
+      </div>
+
+      <div class="swiss-rail-group">
+        <a-tooltip placement="right" title="修改密码">
+          <button
+            type="button"
+            class="swiss-rail-btn"
+            :class="{ active: route.path === '/change-password' }"
+            @click="handleChangePassword"
+          >
+            <KeyOutlined />
+          </button>
+        </a-tooltip>
+      </div>
+    </aside>
+
+    <!-- ================= 方案四左侧：Google Material 3 抽屉导航 ================= -->
+    <aside v-else class="google-drawer" aria-label="侧边导航">
+      <div class="google-drawer-top">
+        <button
+          v-if="canCreateInterface"
+          type="button"
+          class="google-fab"
+          @click="navigateTo('/tools/interface/create')"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4h2v16h-2z" fill="#34A853" />
+            <path d="M4 11h16v2H4z" fill="#EA4335" />
+            <path d="M11 11h2v9h-2z" fill="#4285F4" />
+            <path d="M4 11h9v2H4z" fill="#FBBC04" />
+          </svg>
+          <span v-if="!drawerCollapsed">新建接口</span>
+        </button>
+
+        <nav class="google-nav">
+          <button
+            type="button"
+            class="google-nav-pill"
+            :class="{ active: isDashboardActive }"
+            :title="drawerCollapsed ? '工作台概览' : undefined"
+            @click="navigateTo('/')"
+          >
+            <DashboardOutlined class="google-nav-icon" />
+            <span v-if="!drawerCollapsed" class="google-nav-label">工作台概览</span>
+          </button>
+
+          <template v-for="menu in validMenus" :key="menu.id">
+            <template v-if="menu.children && menu.children.length > 0">
+              <div v-if="!drawerCollapsed" class="google-nav-group-title">
+                {{ menu.name }}
+              </div>
+              <div v-else class="google-nav-divider"></div>
+
+              <button
+                v-for="child in getValidChildren(menu)"
+                :key="child.id"
+                type="button"
+                class="google-nav-pill"
+                :class="{ active: isPathActive(child.path) }"
+                :title="drawerCollapsed ? child.name : undefined"
+                @click="navigateTo(child.path)"
+              >
+                <component :is="getIconComponent(child.icon)" class="google-nav-icon" />
+                <span v-if="!drawerCollapsed" class="google-nav-label">{{ child.name }}</span>
+              </button>
+            </template>
+
+            <button
+              v-else-if="menu.path"
+              type="button"
+              class="google-nav-pill"
+              :class="{ active: isPathActive(menu.path) }"
+              :title="drawerCollapsed ? menu.name : undefined"
+              @click="navigateTo(menu.path)"
+            >
+              <component :is="getIconComponent(menu.icon)" class="google-nav-icon" />
+              <span v-if="!drawerCollapsed" class="google-nav-label">{{ menu.name }}</span>
+            </button>
+          </template>
+        </nav>
+      </div>
+
+      <div v-if="!drawerCollapsed" class="google-drawer-foot">
+        <div class="google-foot-head">
+          <CloudServerOutlined />
+          <span>工作区状态</span>
+        </div>
+        <div class="google-foot-bar">
+          <div class="google-foot-bar-fill"></div>
+        </div>
+        <div class="google-foot-desc">已授权 {{ flatLeafMenus.length + 1 }} 个功能模块 · Material 3</div>
+      </div>
+    </aside>
+
+    <!-- ================= 主内容区域（完整保留 keep-alive 缓存机制） ================= -->
+    <main class="im-main-content" :class="themeStore.isSwiss ? 'im-main--swiss' : 'im-main--google'">
+      <Breadcrumb />
+      <div class="im-route-viewport">
+        <router-view v-slot="{ Component, route: currentRoute }">
           <keep-alive>
-            <component :is="Component" v-if="route.meta.keepAlive" :key="route.fullPath" />
+            <component :is="Component" v-if="currentRoute.meta.keepAlive" :key="currentRoute.fullPath" />
           </keep-alive>
-          <component :is="Component" v-if="!route.meta.keepAlive" />
+          <component :is="Component" v-if="!currentRoute.meta.keepAlive" />
         </router-view>
-      </a-layout-content>
-    </a-layout>
-  </a-layout>
+      </div>
+    </main>
+
+    <!-- ================= 全局 ⌘K 快捷命令搜索弹窗 ================= -->
+    <a-modal
+      v-model:open="cmdVisible"
+      :footer="null"
+      :closable="false"
+      width="520px"
+      class="cmd-modal"
+      @cancel="cmdVisible = false"
+    >
+      <div class="cmd-panel">
+        <div class="cmd-input-row">
+          <SearchOutlined class="cmd-search-icon" />
+          <input
+            ref="cmdInputRef"
+            v-model="cmdQuery"
+            type="text"
+            class="cmd-input"
+            placeholder="输入菜单名、路径或切换主题..."
+            @keydown.enter.prevent="handleCmdEnter"
+          />
+          <button type="button" class="cmd-esc" @click="cmdVisible = false">ESC</button>
+        </div>
+
+        <div class="cmd-list">
+          <div v-if="filteredCmdItems.length === 0" class="cmd-empty">
+            未找到匹配的菜单或命令
+          </div>
+          <button
+            v-for="item in filteredCmdItems"
+            :key="item.key"
+            type="button"
+            class="cmd-item"
+            @click="executeCmdItem(item)"
+          >
+            <div class="cmd-item-left">
+              <component :is="item.icon" class="cmd-item-icon" />
+              <div>
+                <div class="cmd-item-title">{{ item.title }}</div>
+                <div class="cmd-item-sub">{{ item.subtitle }}</div>
+              </div>
+            </div>
+            <span class="cmd-item-tag">{{ item.tag }}</span>
+          </button>
+        </div>
+      </div>
+    </a-modal>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
+import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
+import type { Permission } from '@/types'
 import ThemeSelector from '@/components/ThemeSelector.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import {
+  ApiOutlined,
+  AppstoreOutlined,
+  CloudServerOutlined,
   DashboardOutlined,
+  DesktopOutlined,
+  DownOutlined,
+  FileTextOutlined,
+  FolderOutlined,
+  KeyOutlined,
+  LogoutOutlined,
+  MenuOutlined,
+  PictureOutlined,
+  QuestionOutlined,
+  SafetyCertificateOutlined,
+  SearchOutlined,
+  SettingOutlined,
+  ShoppingOutlined,
+  SwapOutlined,
+  TeamOutlined,
+  ToolOutlined,
+  UserOutlined,
+} from '@ant-design/icons-vue'
+
+interface LeafMenuItem {
+  id: number | string
+  name: string
+  path: string
+  icon?: string
+  groupName?: string
+}
+
+interface CommandItem {
+  key: string
+  title: string
+  subtitle: string
+  tag: string
+  icon: any
+  run: () => void
+}
+
+const router = useRouter()
+const route = useRoute()
+const authStore = useAuthStore()
+const themeStore = useThemeStore()
+
+const drawerCollapsed = ref(false)
+const cmdVisible = ref(false)
+const cmdQuery = ref('')
+const cmdInputRef = ref<HTMLInputElement | null>(null)
+
+const user = computed(() => authStore.user)
+const userInitial = computed(() => (user.value?.username?.charAt(0) || 'A').toUpperCase())
+const validMenus = computed(() => (authStore.menus || []).filter(menu => menu && menu.name))
+const isDashboardActive = computed(() => route.path === '/')
+const canCreateInterface = computed(() => authStore.hasPermission('interface:create'))
+
+const getValidChildren = (menu: Permission): Permission[] => {
+  return (menu.children || []).filter(child => Boolean(child && child.name && child.path))
+}
+
+const flatLeafMenus = computed<LeafMenuItem[]>(() => {
+  const result: LeafMenuItem[] = []
+  for (const menu of validMenus.value) {
+    const children = getValidChildren(menu)
+    if (children.length > 0) {
+      for (const child of children) {
+        if (child.path) {
+          result.push({
+            id: child.id,
+            name: child.name,
+            path: child.path,
+            icon: child.icon || menu.icon,
+            groupName: menu.name,
+          })
+        }
+      }
+    } else if (menu.path) {
+      result.push({
+        id: menu.id,
+        name: menu.name,
+        path: menu.path,
+        icon: menu.icon,
+      })
+    }
+  }
+  return result
+})
+
+const iconMap: Record<string, any> = {
   SettingOutlined,
   UserOutlined,
   TeamOutlined,
@@ -144,1417 +480,963 @@ import {
   AppstoreOutlined,
   FileTextOutlined,
   FolderOutlined,
-  LogoutOutlined,
-  QuestionOutlined,
-  KeyOutlined,
-  DownOutlined,
   ToolOutlined,
   PictureOutlined,
-} from '@ant-design/icons-vue'
-
-const router = useRouter()
-const route = useRoute()
-const authStore = useAuthStore()
-
-const user = computed(() => authStore.user)
-const userMenus = computed(() => authStore.menus)
-const selectedKeys = ref<string[]>([])
-const openKeys = ref<string[]>([])
-const isUpdatingFromRoute = ref(false)
-
-// 初始化默认展开的菜单
-const initializeDefaultOpenKeys = () => {
-  const defaultOpenKeys: string[] = []
-  
-  // 遍历菜单，找到有子菜单的顶级菜单，默认展开
-  for (const menu of validMenus.value) {
-    if (menu.children && menu.children.length > 0) {
-      defaultOpenKeys.push(`submenu-${menu.id}`)
-    }
-  }
-  
-  openKeys.value = defaultOpenKeys
+  DashboardOutlined,
 }
 
-// 过滤有效的菜单项
-const validMenus = computed(() => {
-  return userMenus.value.filter(menu => menu && menu.name)
-})
-
-// 权限检查（暂时保留，可能后续会用到）
-// const hasPermission = (permission: string) => {
-//   return authStore.hasPermission(permission)
-// }
-
-// 获取图标组件
-const getIconComponent = (iconName: string) => {
-  const iconMap: Record<string, any> = {
-    SettingOutlined,
-    UserOutlined,
-    TeamOutlined,
-    SafetyCertificateOutlined,
-    CloudServerOutlined,
-    DesktopOutlined,
-    ApiOutlined,
-    ShoppingOutlined,
-    AppstoreOutlined,
-    FileTextOutlined,
-    FolderOutlined,
-    ToolOutlined,
-    PictureOutlined,
-  }
+const getIconComponent = (iconName?: string) => {
+  if (!iconName) return AppstoreOutlined
   return iconMap[iconName] || QuestionOutlined
 }
 
-  // 更新菜单状态的函数
-  const updateMenuState = (path: string) => {
-    isUpdatingFromRoute.value = true
-    
-    // 特殊处理仪表盘
-    if (path === '/') {
-      selectedKeys.value = ['dashboard']
-      // 保持现有的展开状态，不清空
-      isUpdatingFromRoute.value = false
-      return
-    }
-    
-    // 根据路径找到对应的菜单ID和父菜单ID
-    const findMenuInfoByPath = (menus: any[], targetPath: string): { menuId: string | null, parentId: string | null } => {
-      for (const menu of menus) {
-        if (menu.path === targetPath) {
-          return { menuId: menu.id.toString(), parentId: null }
-        }
-        if (menu.children) {
-          for (const child of menu.children) {
-            if (child.path === targetPath) {
-              return { menuId: child.id.toString(), parentId: menu.id.toString() }
-            }
-          }
-        }
-      }
-      return { menuId: null, parentId: null }
-    }
-    
-          // 特殊处理编辑页面：根据路径前缀找到对应的列表页面
-      const findMenuInfoByPathPrefix = (menus: any[], targetPath: string): { menuId: string | null, parentId: string | null } => {
-        // 处理编辑页面的路径模式
-        const editPatterns = [
-          { prefix: '/system/users/', listPath: '/system/users' },
-          { prefix: '/system/roles/', listPath: '/system/roles' },
-          { prefix: '/system/permissions/', listPath: '/system/permissions' },
-          { prefix: '/tools/interface/', listPath: '/tools/interface' },
-          { prefix: '/tools/interface/execution/record', listPath: '/tools/interface/execution/record' }
-        ]
-      
-      for (const pattern of editPatterns) {
-        if (targetPath.startsWith(pattern.prefix)) {
-          // 找到对应的列表页面路径
-          return findMenuInfoByPath(menus, pattern.listPath)
-        }
-      }
-      
-      return { menuId: null, parentId: null }
-    }
-    
-    // 先尝试精确匹配，再尝试前缀匹配
-    let { menuId, parentId } = findMenuInfoByPath(validMenus.value, path)
-    
-    // 如果精确匹配失败，尝试前缀匹配（用于编辑页面）
-    if (!menuId) {
-      const prefixResult = findMenuInfoByPathPrefix(validMenus.value, path)
-      menuId = prefixResult.menuId
-      parentId = prefixResult.parentId
-    }
-    
-    selectedKeys.value = menuId ? [menuId.toString()] : []
-    
-    // 设置展开的菜单状态
-    if (parentId) {
-      // 如果是子菜单，确保父菜单展开
-      const currentOpenKeys = new Set(openKeys.value)
-      currentOpenKeys.add(parentId.toString())
-      openKeys.value = Array.from(currentOpenKeys)
-    }
-    // 如果是顶级菜单，保持现有的展开状态
-    
-    isUpdatingFromRoute.value = false
+const isPathActive = (targetPath?: string): boolean => {
+  if (!targetPath) return false
+  if (route.path === targetPath) return true
+  if (targetPath === '/tools/interface') {
+    return route.path.startsWith('/tools/interface/') && !route.path.startsWith('/tools/interface/execution/record')
   }
-
-// 监听路由变化，更新选中的菜单项
-watch(
-  () => route.path,
-  (path) => {
-    updateMenuState(path)
-  },
-  { immediate: true }
-)
-
-// 监听菜单数据变化，确保数据加载后更新状态
-watch(
-  () => validMenus.value,
-  (newMenus, oldMenus) => {
-    // 只在菜单数据从空变为有数据时更新状态
-    if (newMenus.length > 0 && (!oldMenus || oldMenus.length === 0)) {
-      // 初始化默认展开的菜单
-      initializeDefaultOpenKeys()
-      // 更新当前路由对应的菜单状态
-      updateMenuState(route.path)
-    }
-  },
-  { immediate: true }
-)
-
-  // 菜单点击处理
-  const handleMenuClick = ({ key }: { key: string }) => {
-    // 特殊处理仪表盘
-    if (key === 'dashboard') {
-      router.push('/')
-      return
-    }
-    
-    // 根据菜单ID找到对应的路径
-    const findPathById = (menus: any[], targetId: string): string | null => {
-      for (const menu of menus) {
-        if (menu.id == targetId) {
-          return menu.path
-        }
-        if (menu.children) {
-          for (const child of menu.children) {
-            if (child.id == targetId) {
-              return child.path
-            }
-          }
-        }
-      }
-      return null
-    }
-    
-    const path = findPathById(validMenus.value, key)
-    if (path) {
-      router.push(path)
-    }
-  }
-
-// 菜单展开/收起处理
-const handleOpenChange = (keys: string[]) => {
-  // 只在用户手动操作时更新，忽略程序自动设置
-  if (!isUpdatingFromRoute.value) {
-    openKeys.value = keys
-  }
+  return route.path.startsWith(`${targetPath}/`)
 }
 
-// 修改密码
+const isGroupActive = (menu: Permission): boolean => {
+  return getValidChildren(menu).some(child => isPathActive(child.path))
+}
+
+const navigateTo = (path?: string) => {
+  if (!path || route.path === path) return
+  router.push(path)
+}
+
 const handleChangePassword = () => {
   router.push('/change-password')
 }
 
-// 退出登录
 const handleLogout = async () => {
   try {
     await authStore.logout()
     message.success('退出登录成功')
     router.push('/login')
-  } catch (error) {
+  } catch {
     message.error('退出登录失败')
   }
 }
+
+/* ⌘K 命令面板逻辑 */
+const commandItems = computed<CommandItem[]>(() => {
+  const items: CommandItem[] = [
+    {
+      key: 'nav-dashboard',
+      title: '工作台仪表盘',
+      subtitle: '/',
+      tag: '页面',
+      icon: DashboardOutlined,
+      run: () => navigateTo('/'),
+    },
+  ]
+
+  for (const leaf of flatLeafMenus.value) {
+    items.push({
+      key: `nav-${leaf.path}`,
+      title: leaf.name,
+      subtitle: leaf.groupName ? `${leaf.groupName} · ${leaf.path}` : leaf.path,
+      tag: '菜单',
+      icon: getIconComponent(leaf.icon),
+      run: () => navigateTo(leaf.path),
+    })
+  }
+
+  items.push(
+    {
+      key: 'action-toggle-theme',
+      title: `切换为「${themeStore.isSwiss ? '谷歌 Material 3' : '瑞士精密网格'}」风格`,
+      subtitle: '实时切换整站设计语言与导航布局',
+      tag: '主题',
+      icon: SwapOutlined,
+      run: () => {
+        themeStore.toggleTheme()
+        message.success(`已切换为「${themeStore.currentThemeConfig.label}」设计风格`)
+      },
+    },
+    {
+      key: 'action-password',
+      title: '修改账户密码',
+      subtitle: '/change-password',
+      tag: '账户',
+      icon: KeyOutlined,
+      run: handleChangePassword,
+    }
+  )
+
+  return items
+})
+
+const filteredCmdItems = computed(() => {
+  const q = cmdQuery.value.trim().toLowerCase()
+  if (!q) return commandItems.value
+  return commandItems.value.filter(
+    item => item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
+  )
+})
+
+const openCommandPalette = () => {
+  cmdQuery.value = ''
+  cmdVisible.value = true
+  nextTick(() => {
+    cmdInputRef.value?.focus()
+  })
+}
+
+const executeCmdItem = (item: CommandItem) => {
+  cmdVisible.value = false
+  item.run()
+}
+
+const handleCmdEnter = () => {
+  const first = filteredCmdItems.value[0]
+  if (first) {
+    executeCmdItem(first)
+  }
+}
+
+const handleGlobalKeydown = (event: KeyboardEvent) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    openCommandPalette()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleGlobalKeydown)
+})
 </script>
 
 <style scoped>
-.main-layout {
+/* ==========================================================================
+   双形态应用外壳骨架
+   ========================================================================== */
+.im-shell {
+  min-height: 100vh;
   height: 100vh;
   overflow: hidden;
+  display: grid;
+  background: var(--im-bg-outer);
+  color: var(--im-text-primary);
 }
 
-.header {
+/* 方案一：顶栏 52px + 极窄 56px 左侧图标轨 */
+.im-shell--swiss {
+  grid-template-rows: 52px 1fr;
+  grid-template-columns: 56px 1fr;
+}
+
+/* 方案四：谷歌 64px 应用顶栏 + 252px 左侧抽屉 + 右下纯白圆角容器 */
+.im-shell--google {
+  grid-template-rows: 64px 1fr;
+  grid-template-columns: 252px 1fr;
+  transition: grid-template-columns 0.18s ease;
+}
+
+.im-shell--google.drawer-collapsed {
+  grid-template-columns: 76px 1fr;
+}
+
+/* ==========================================================================
+   方案一：瑞士精密网格顶栏与左轨
+   ========================================================================== */
+.swiss-topbar {
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: #fff;
-  padding: 0 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1000;
-  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  justify-content: space-between;
+  padding-right: 18px;
+  background: var(--im-bg-surface);
+  border-bottom: 1px solid var(--im-border);
+  z-index: 20;
 }
 
-.header::before {
+.swiss-topbar-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.swiss-brand-square {
+  width: 56px;
+  height: 52px;
+  border: none;
+  border-right: 1px solid var(--im-border);
+  background: #141413;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.swiss-brand-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  height: 100%;
+  border-right: 1px solid var(--im-border);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.swiss-brand-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.swiss-brand-tag {
+  font-family: var(--im-font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid var(--im-border-strong);
+  color: var(--im-text-secondary);
+}
+
+.swiss-top-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 6px;
+  overflow-x: auto;
+}
+
+.swiss-nav-btn {
+  position: relative;
+  height: 100%;
+  padding: 0 15px;
+  border: none;
+  background: transparent;
+  color: var(--im-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.swiss-nav-btn:hover {
+  color: var(--im-text-primary);
+}
+
+.swiss-nav-btn.active {
+  color: var(--im-text-primary);
+  font-weight: 700;
+}
+
+.swiss-nav-btn.active::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+  left: 15px;
+  right: 15px;
+  bottom: 0;
+  height: 2px;
+  background: var(--im-accent);
 }
 
-.logo {
+.swiss-nav-caret {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.swiss-dropdown-panel {
+  min-width: 176px;
+  background: #FFFFFF;
+  border: 1px solid var(--im-border-strong);
+  border-radius: 2px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(20, 20, 19, 0.1);
+}
+
+.swiss-dropdown-item {
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--im-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
   display: flex;
   align-items: center;
+  gap: 8px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 8px 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  position: relative;
+  text-align: left;
 }
 
-
-
-.logo:hover {
-  transform: translateY(-1px);
+.swiss-dropdown-item:hover {
+  background: var(--im-bg-canvas);
+  color: var(--im-text-primary);
 }
 
-.logo-icon {
-  width: 36px;
-  height: 36px;
-  margin-right: 12px;
-  flex-shrink: 0;
-  transition: all 0.3s ease;
+.swiss-dropdown-item.active {
+  background: var(--im-accent-soft);
+  color: var(--im-accent);
+  font-weight: 700;
 }
 
-.logo:hover .logo-icon {
-  transform: scale(1.05);
-}
-
-.logo-icon svg {
-  transition: all 0.3s ease;
-  filter: drop-shadow(0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.2)));
-}
-
-.logo:hover .logo-icon svg {
-  filter: brightness(1.1) drop-shadow(0 4px 8px var(--shadow-color, rgba(24, 144, 255, 0.3)));
-  transform: scale(1.05);
-}
-
-.logo-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.logo-title {
-  font-size: 20px;
-  font-weight: 300;
-  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  color: var(--primary-color, #0f172a);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: 3px;
-  transition: color 0.3s ease;
-}
-
-.logo-subtitle {
-  font-size: 11px;
-  font-weight: 300;
-  font-family: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  color: var(--secondary-color, #475569);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  transition: color 0.3s ease;
-}
-
-.header-right {
+.swiss-topbar-right {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.user-dropdown {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  min-width: 140px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  position: relative;
-  overflow: hidden;
-}
-
-.user-dropdown::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.user-dropdown:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: var(--primary-color, rgba(24, 144, 255, 0.3));
-  box-shadow: 0 4px 12px var(--shadow-color, rgba(24, 144, 255, 0.15));
-}
-
-.user-dropdown:hover::before {
-  opacity: 1;
-}
-
-.user-info {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.user-avatar {
-  background: linear-gradient(135deg, var(--primary-color, #1890ff) 0%, var(--secondary-color, #40a9ff) 100%);
-  color: white;
-  font-weight: bold;
-  margin-right: 8px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px var(--shadow-color, rgba(24, 144, 255, 0.2));
-  width: 32px;
-  height: 32px;
-  font-size: 14px;
-}
-
-.user-dropdown:hover .user-avatar {
-  background: linear-gradient(135deg, #096dd9 0%, var(--primary-color, #1890ff) 100%);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 4px 12px var(--shadow-color, rgba(24, 144, 255, 0.3));
-}
-
-.user-details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.username {
-  color: #333333;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 1.2;
-  transition: all 0.3s ease;
-  margin-bottom: 1px;
-}
-
-.user-role {
-  color: #666666;
-  font-size: 11px;
-  line-height: 1.2;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.user-dropdown:hover .username {
-  color: var(--primary-color, #1890ff);
-}
-
-.user-dropdown:hover .user-role {
-  color: var(--secondary-color, #40a9ff);
-}
-
-.dropdown-icon {
-  color: #666666;
-  font-size: 10px;
-  transition: all 0.3s ease;
-  margin-left: 6px;
-  position: relative;
-  z-index: 1;
-}
-
-.user-dropdown:hover .dropdown-icon {
-  transform: rotate(180deg);
-  color: var(--primary-color, #1890ff);
-}
-
-/* 用户菜单美化 */
-.user-menu {
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: none;
-  padding: 3px;
-  background: #ffffff;
-  overflow: hidden;
-  min-width: 220px;
-  max-width: 240px;
-  backdrop-filter: blur(20px);
-}
-
-.menu-header {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, var(--primary-color, #1890ff) 0%, var(--secondary-color, #40a9ff) 100%);
-  border-radius: 8px;
-  margin: 6px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 2px 8px var(--shadow-color, rgba(24, 144, 255, 0.25));
-}
-
-.menu-header::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-  opacity: 0.2;
-  border-radius: 8px 8px 0 0;
-}
-
-.menu-avatar-wrapper {
-  position: relative;
-  margin-right: 10px;
-}
-
-.menu-avatar {
-  background: rgba(255, 255, 255, 0.25);
-  color: white;
-  font-weight: 700;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(10px);
-  position: relative;
-  z-index: 1;
-  width: 32px;
-  height: 32px;
-  font-size: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-}
-
-.online-indicator {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 6px;
-  height: 6px;
-  background: #52c41a;
-  border: 1px solid white;
-  border-radius: 50%;
-  z-index: 2;
-}
-
-.menu-user-info {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  z-index: 1;
-}
-
-.menu-username {
-  color: white;
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.2;
-  margin-bottom: 2px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  letter-spacing: 0.2px;
-}
-
-.menu-role {
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 11px;
-  line-height: 1.2;
-  font-weight: 500;
-  margin-bottom: 1px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.menu-status {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 10px;
-  line-height: 1.1;
-  font-weight: 400;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-/* 强制覆盖 Ant Design 菜单项样式 */
-.user-menu :deep(.ant-menu-item.menu-item-change-password),
-.user-menu :deep(.ant-menu-item.menu-item-logout) {
-  display: flex !important;
-  align-items: center !important;
-  padding: 12px 16px !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  transition: all 0.3s ease !important;
-  color: #333 !important;
-  border-bottom: 1px solid #f5f5f5 !important;
-  height: auto !important;
-  line-height: normal !important;
-  width: 100% !important;
-  justify-content: flex-start !important;
-  box-sizing: border-box !important;
-}
-
-.user-menu :deep(.ant-menu-item) {
-  display: flex !important;
-  align-items: center !important;
-  padding: 12px 16px !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  transition: all 0.3s ease !important;
-  color: #333 !important;
-  border-bottom: 1px solid #f5f5f5 !important;
-  height: auto !important;
-  line-height: normal !important;
-  width: 100% !important;
-  justify-content: flex-start !important;
-}
-
-.user-menu :deep(.ant-menu-item:last-child) {
-  border-bottom: none;
-}
-
-.user-menu :deep(.ant-menu-item:hover) {
-  background: #f8f9fa;
-  color: #1890ff;
-  transform: translateX(4px);
-}
-
-.user-menu :deep(.ant-menu-item .anticon) {
-  font-size: 14px;
-  color: inherit;
-  margin-right: 0 !important;
-  margin-left: 0 !important;
-}
-
-.user-menu :deep(.ant-menu-item) > * {
-  margin-right: 0 !important;
-  margin-left: 0 !important;
-}
-
-.user-menu :deep(.ant-menu-item) .menu-item-icon + .menu-item-content {
-  flex: 1 !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-.user-menu :deep(.ant-menu-item-content) {
-  width: 100% !important;
-  flex: 1 !important;
-}
-
-.user-menu :deep(.ant-menu-divider) {
-  margin: 0;
-  border-color: #f0f0f0;
-}
-
-/* 自定义菜单项样式 */
-.custom-menu-item:hover {
-  background: rgba(0, 0, 0, 0.04) !important;
-}
-
-.custom-menu-item:active {
-  background: rgba(0, 0, 0, 0.08) !important;
-}
-
-.menu-item-change-password, .menu-item-logout {
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 8px;
-  transition: all 0.3s ease;
-  background: linear-gradient(135deg, #f0f0f0, #ffffff);
-}
-
-.menu-item-change-password:hover, .menu-item-logout:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
-}
-
-.user-menu .menu-item-icon {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 50% !important;
-  background: rgba(24, 144, 255, 0.1) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin-right: 16px !important;
-  flex-shrink: 0 !important;
-}
-
-/* 强制菜单项内容布局 */
-.user-menu :deep(.menu-item-change-password) .menu-item-content,
-.user-menu :deep(.menu-item-logout) .menu-item-content,
-.user-menu .menu-item-content {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  flex: 1 !important;
-  width: calc(100% - 52px) !important;
-  min-width: 0 !important;
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-}
-
-.user-menu .menu-item-title {
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  color: #333 !important;
-  margin: 0 !important;
-  line-height: 1.4 !important;
-}
-
-.user-menu .menu-item-desc {
-  font-size: 13px !important;
-  color: #666 !important;
-  margin: 2px 0 0 0 !important;
-  line-height: 1.4 !important;
-}
-
-.user-menu .menu-item-change-password .menu-item-icon {
-  background: rgba(24, 144, 255, 0.1) !important;
-  color: #1890ff !important;
-}
-
-.user-menu .menu-item-logout .menu-item-icon {
-  background: rgba(255, 77, 79, 0.1) !important;
-  color: #ff4d4f !important;
-}
-
-.menu-item-change-password:hover .menu-item-desc {
-  color: #1890ff;
-}
-
-.menu-item-logout:hover .menu-item-desc {
-  color: #ff4d4f;
-}
-
-.sider {
-  background: #fff;
-  border-right: 1px solid #f0f0f0;
-  height: calc(100vh - 64px);
-  overflow-y: auto;
   flex-shrink: 0;
 }
 
-/* 菜单选中样式 */
-.sider :deep(.ant-menu-item-selected) {
-  background-color: #e6f7ff !important;
-  border-right: 3px solid var(--primary-color, #1890ff) !important;
-  color: var(--primary-color, #1890ff) !important;
-}
-
-.sider :deep(.ant-menu-item-selected .anticon) {
-  color: var(--primary-color, #1890ff) !important;
-}
-
-.sider :deep(.ant-menu-item:hover) {
-  background-color: #f5f5f5 !important;
-}
-
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
-  color: var(--primary-color, #1890ff) !important;
-}
-
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
-  color: var(--primary-color, #1890ff) !important;
-}
-
-.main-content {
-  background: #f0f2f5;
-  min-height: calc(100vh - 64px);
-  overflow-y: auto;
-  padding: 0;
-}
-
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .header {
-    padding: 0 16px;
-  }
-  
-  .logo {
-    padding: 6px 0;
-  }
-  
-  .logo-icon {
-    width: 28px;
-    height: 28px;
-    margin-right: 8px;
-  }
-  
-  .logo-title {
-    font-size: 16px;
-  }
-  
-  .logo-subtitle {
-    font-size: 9px;
-  }
-  
-  .user-dropdown {
-    min-width: 120px;
-    padding: 6px 10px;
-  }
-  
-  .user-details {
-    display: none;
-  }
-  
-  .dropdown-icon {
-    margin-left: 4px;
-  }
-  
-  .user-menu {
-    min-width: 240px;
-  }
-  
-  .menu-header {
-    padding: 12px 16px;
-  }
-  
-  .user-menu :deep(.ant-menu-item) {
-    padding: 12px 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .header {
-    padding: 0 12px;
-  }
-  
-  .logo {
-    padding: 4px 0;
-  }
-  
-  .logo-icon {
-    width: 24px;
-    height: 24px;
-    margin-right: 6px;
-  }
-  
-  .logo-title {
-    font-size: 14px;
-  }
-  
-  .logo-subtitle {
-    font-size: 8px;
-  }
-  
-  .user-dropdown {
-    min-width: 100px;
-    padding: 6px 8px;
-  }
-  
-  .user-avatar {
-    margin-right: 6px;
-    width: 28px;
-    height: 28px;
-    font-size: 12px;
-  }
-  
-  .user-menu {
-    min-width: 200px;
-  }
-}
-
-/* Blue-gray admin shell shared with the access page. */
-.main-layout {
-  background: #f5f7fb;
-}
-
-.header {
-  height: 64px;
-  padding: 0 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5eaf1;
-  box-shadow: none;
-}
-
-.header::before {
-  display: none;
-}
-
-.logo {
-  padding: 0;
-}
-
-.logo:hover {
-  transform: none;
-}
-
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  margin-right: 11px;
-  padding: 5px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3px;
-  border-radius: 9px;
-  background: #182b49;
-}
-
-.logo-mark span {
-  display: block;
-  border-radius: 2px;
-  background: #f5fbff;
-}
-
-.logo-mark span:nth-child(2) {
-  background: #5bd6c2;
-}
-
-.logo-mark span:nth-child(3) {
-  background: #65aaff;
-}
-
-.logo-title {
-  margin: 0;
-  color: #1c2b42;
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.logo-subtitle {
-  margin-top: 4px;
-  color: #8491a2;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.25px;
-}
-
-.header-right {
-  gap: 10px;
-}
-
-.user-dropdown {
-  min-width: auto;
-  padding: 4px 8px 4px 5px;
-  border: 1px solid #e2e8f0;
-  border-radius: 7px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.user-dropdown::before {
-  display: none;
-}
-
-.user-dropdown:hover {
-  border-color: #b7ceed;
-  background: #f8fbff;
-  box-shadow: none;
-}
-
-.user-avatar,
-.user-dropdown:hover .user-avatar {
-  width: 28px;
-  height: 28px;
-  margin-right: 8px;
-  border: 0;
-  background: #e7f0ff;
-  color: #397ed7;
-  box-shadow: none;
-  font-size: 12px;
-}
-
-.username,
-.user-dropdown:hover .username {
-  color: #34445a;
-  font-size: 12px;
-}
-
-.user-role,
-.user-dropdown:hover .user-role {
-  color: #8b98a8;
-  font-size: 10px;
-}
-
-.dropdown-icon,
-.user-dropdown:hover .dropdown-icon {
-  color: #8794a4;
-  transform: none;
-}
-
-.sider {
-  width: 224px !important;
-  min-width: 224px !important;
-  background: #ffffff;
-  border-right: 1px solid #e5eaf1;
-  height: calc(100vh - 64px);
-}
-
-.sider :deep(.ant-menu) {
-  padding: 14px 10px;
-  background: #ffffff;
-  color: #627085;
-  font-size: 13px;
-}
-
-.sider :deep(.ant-menu-item),
-.sider :deep(.ant-menu-submenu-title) {
-  height: 38px;
-  margin: 3px 0;
-  width: 100%;
-  line-height: 38px;
-  border-radius: 6px;
-}
-
-.sider :deep(.ant-menu-sub) {
-  background: transparent;
-}
-
-.sider :deep(.ant-menu-item-selected) {
-  background: #eaf2ff !important;
-  border-right: 0 !important;
-  color: #276dc7 !important;
-  font-weight: 600;
-}
-
-.sider :deep(.ant-menu-item-selected::after) {
-  display: none;
-}
-
-.sider :deep(.ant-menu-item-selected .anticon),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
-  color: #276dc7 !important;
-}
-
-.sider :deep(.ant-menu-item:hover),
-.sider :deep(.ant-menu-submenu-title:hover) {
-  background: #f5f8fc !important;
-  color: #344d70;
-}
-
-.main-content {
-  min-height: calc(100vh - 64px);
-  padding: 0 24px 30px;
-  background: #f5f7fb;
-}
-
-@media (max-width: 768px) {
-  .header {
-    padding: 0 16px;
-  }
-
-  .sider {
-    width: 200px !important;
-    min-width: 200px !important;
-  }
-
-  .main-content {
-    padding: 0 14px 24px;
-  }
-}
-
-/* Account menu aligned to the compact admin shell. */
-.user-menu {
-  min-width: 220px;
-  padding: 6px;
-  border: 1px solid #e1e8f2;
-  border-radius: 9px;
-  background: #ffffff;
-  box-shadow: 0 12px 28px rgba(37, 62, 100, 0.13);
-}
-
-.menu-header {
-  margin: 0;
-  padding: 13px 12px;
-  border-radius: 6px;
-  background: #1e3e70;
-  box-shadow: none;
-}
-
-.menu-header::before {
-  display: none;
-}
-
-.menu-avatar-wrapper {
-  margin-right: 10px;
-}
-
-.menu-avatar {
-  width: 32px;
+.swiss-cmd-trigger {
   height: 32px;
-  border: 0;
-  background: #e7f0ff;
-  color: #397ed7;
-  box-shadow: none;
-}
-
-.online-indicator {
-  width: 7px;
-  height: 7px;
-  border: 1px solid #1e3e70;
-  background: #54ae77;
-}
-
-.menu-username {
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 650;
-  text-shadow: none;
-}
-
-.menu-role,
-.menu-status {
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 10px;
-  text-shadow: none;
-}
-
-.menu-divider {
-  height: 1px;
-  margin: 6px 4px;
-  background: #edf1f6;
-}
-
-.custom-menu-item {
+  padding: 0 10px;
+  min-width: 210px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 9px 8px;
-  border-radius: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--im-border);
+  background: var(--im-bg-canvas);
+  color: var(--im-text-muted);
+  font-size: 12px;
   cursor: pointer;
-  transition: background 0.18s ease;
 }
 
-.custom-menu-item:hover {
-  background: #f4f8ff !important;
+.swiss-cmd-trigger:hover {
+  border-color: var(--im-border-strong);
+  color: var(--im-text-primary);
 }
 
-.menu-action-icon {
+.swiss-cmd-placeholder {
+  flex: 1;
+  text-align: left;
+}
+
+.swiss-kbd {
+  font-family: var(--im-font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--im-border);
+  color: var(--im-text-secondary);
+}
+
+.swiss-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 0 12px;
+  border: none;
+  border-left: 1px solid var(--im-border);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.swiss-avatar {
   width: 28px;
   height: 28px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 6px;
-  background: #eaf2ff;
-  color: #397ed7;
-  font-size: 14px;
+  background: #141413;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.menu-action-copy {
-  min-width: 0;
+.swiss-user-meta {
   display: flex;
-  flex: 1;
   flex-direction: column;
 }
 
-.menu-action-title {
-  color: #34445a;
+.swiss-user-name {
   font-size: 12px;
-  font-weight: 650;
-  line-height: 1.3;
+  font-weight: 600;
+  color: var(--im-text-primary);
+  line-height: 1.15;
 }
 
-.menu-action-desc {
-  margin-top: 2px;
-  color: #8b98a8;
-  font-size: 10px;
-  line-height: 1.3;
+.swiss-user-role {
+  font-family: var(--im-font-mono);
+  font-size: 9.5px;
+  color: var(--im-text-muted);
 }
 
-.custom-menu-item-danger .menu-action-icon {
-  background: #fff0f0;
-  color: #d86464;
+/* 左侧极窄工具轨 */
+.swiss-rail {
+  background: var(--im-bg-surface);
+  border-right: 1px solid var(--im-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  overflow-y: auto;
 }
 
-.custom-menu-item-danger:hover {
-  background: #fff7f7 !important;
+.swiss-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-/* Theme variables deliberately drive the shell, not just individual buttons. */
-.main-layout {
-  --theme-tint: color-mix(in srgb, var(--primary-color) 10%, white);
-  --theme-tint-strong: color-mix(in srgb, var(--primary-color) 16%, white);
+.swiss-rail-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--im-text-secondary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
 }
 
-.logo-mark {
-  background: #182b49;
+.swiss-rail-btn:hover {
+  background: var(--im-bg-subtle);
+  color: var(--im-text-primary);
 }
 
-.user-dropdown:hover {
-  border-color: var(--accent-color);
-  background: color-mix(in srgb, var(--primary-color) 4%, white);
+.swiss-rail-btn.active {
+  background: var(--im-bg-subtle);
+  border-color: var(--im-border);
+  color: var(--im-text-primary);
 }
 
-.user-avatar,
-.user-dropdown:hover .user-avatar {
-  background: var(--theme-tint);
-  color: var(--primary-color);
+.swiss-rail-btn.active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  background: var(--im-accent);
 }
 
-.sider :deep(.ant-menu-item-selected) {
-  background: var(--theme-tint) !important;
-  color: var(--primary-color) !important;
+/* ==========================================================================
+   方案四：谷歌 Material Design 3 顶栏与抽屉
+   ========================================================================== */
+.google-topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 14px;
+  gap: 16px;
+  background: var(--im-bg-outer);
 }
 
-.sider :deep(.ant-menu-item-selected .anticon),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
-  color: var(--primary-color) !important;
+.google-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
 }
 
-.sider :deep(.ant-menu-item:hover),
-.sider :deep(.ant-menu-submenu-title:hover) {
-  background: color-mix(in srgb, var(--primary-color) 13%, white) !important;
-  color: var(--primary-color);
+.google-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--im-text-secondary);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.google-icon-btn:hover {
+  background: rgba(68, 71, 70, 0.08);
+}
+
+.google-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.google-brand-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--im-text-secondary);
+  letter-spacing: -0.02em;
+}
+
+.google-brand-text strong {
+  color: var(--im-text-primary);
   font-weight: 600;
 }
 
-.sider :deep(.ant-menu-item:hover .anticon),
-.sider :deep(.ant-menu-submenu-title:hover .anticon) {
-  color: var(--primary-color);
-}
-
-.menu-header {
-  background: var(--primary-color);
-}
-
-.online-indicator {
-  border-color: var(--primary-color);
-}
-
-.menu-action-icon {
-  background: var(--theme-tint);
-  color: var(--primary-color);
-}
-
-/* The schedule console palette, adapted to the persistent left navigation. */
-.main-layout {
-  background: #eef2f6;
-  font-family: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-}
-
-.header {
-  height: 66px;
-  padding: 0 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
-    linear-gradient(90deg, #12363b 0%, #174247 48%, #1a4d53 100%);
-  box-shadow: 0 8px 24px rgba(16, 42, 46, 0.18);
-}
-
-.header::before {
-  display: none;
-}
-
-.logo-mark {
-  background: linear-gradient(145deg, #c9f0e5, #a8ddd0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-.logo-mark span {
-  background: #174247;
-}
-
-.logo-mark span:nth-child(2),
-.logo-mark span:nth-child(3) {
-  background: #286269;
-}
-
-.logo-title {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.logo-subtitle {
-  color: #b8d0d0;
-}
-
-.header :deep(.theme-trigger),
-.user-dropdown {
-  border-color: rgba(168, 221, 208, 0.22);
-  background: rgba(40, 98, 105, 0.7);
-  color: #d7e8e7;
-}
-
-.header :deep(.theme-trigger):hover,
-.user-dropdown:hover {
-  border-color: rgba(168, 221, 208, 0.42);
-  background: rgba(40, 98, 105, 0.95);
-}
-
-.username,
-.user-dropdown:hover .username {
-  color: #ffffff;
-}
-
-.user-role,
-.user-dropdown:hover .user-role,
-.dropdown-icon,
-.user-dropdown:hover .dropdown-icon {
-  color: #b8d0d0;
-}
-
-.user-avatar,
-.user-dropdown:hover .user-avatar {
-  background: #a8ddd0;
-  color: #174247;
-}
-
-.sider {
-  width: 224px !important;
-  min-width: 224px !important;
-  height: calc(100vh - 66px);
-  border-right: 0;
-  background: #174247;
-}
-
-.sider :deep(.ant-menu),
-.sider :deep(.ant-menu-sub) {
-  background: #174247;
-  color: #b8d0d0;
-}
-
-.sider :deep(.ant-menu) {
-  padding: 16px 12px;
-}
-
-.sider :deep(.ant-menu-item),
-.sider :deep(.ant-menu-submenu-title) {
-  height: 40px;
-  margin: 4px 0;
-  line-height: 40px;
-  border-radius: 8px;
-}
-
-.sider :deep(.ant-menu-item .anticon),
-.sider :deep(.ant-menu-submenu-title .anticon) {
-  color: #b8d0d0;
-}
-
-.sider :deep(.ant-menu-item:hover),
-.sider :deep(.ant-menu-submenu-title:hover) {
-  background: rgba(181, 224, 216, 0.14) !important;
-  color: #ffffff;
-}
-
-.sider :deep(.ant-menu-item-selected) {
-  border-right: 0 !important;
-  background: rgba(40, 98, 105, 0.95) !important;
-  box-shadow: inset 0 0 0 1px rgba(168, 221, 208, 0.22);
-  color: #ffffff !important;
-  font-weight: 700;
-}
-
-.sider :deep(.ant-menu-item-selected .anticon),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title),
-.sider :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
-  color: #a8ddd0 !important;
-}
-
-.main-content {
-  min-height: calc(100vh - 66px);
-  padding: 0 28px 52px;
-  overflow-y: auto;
-  background:
-    radial-gradient(950px 340px at 12% -10%, rgba(168, 221, 208, 0.18), transparent 60%),
-    radial-gradient(780px 320px at 96% 0%, rgba(31, 102, 211, 0.06), transparent 58%),
-    #eef2f6;
-}
-
-@media (max-width: 768px) {
-  .main-content { padding: 0 14px 32px; }
-  .sider { width: 200px !important; min-width: 200px !important; }
-}
-
-/* Persistent navigation: stronger hierarchy without making the left rail busy. */
-.sider :deep(.navigation-menu) {
-  height: 100%;
-  padding: 18px 12px 24px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(184, 208, 208, .3) transparent;
-}
-
-.sider :deep(.navigation-menu::-webkit-scrollbar) {
-  width: 5px;
-}
-
-.sider :deep(.navigation-menu::-webkit-scrollbar-thumb) {
-  border-radius: 99px;
-  background: rgba(184, 208, 208, .28);
-}
-
-.sider :deep(.navigation-menu > .ant-menu-item),
-.sider :deep(.navigation-menu > .ant-menu-submenu > .ant-menu-submenu-title) {
+.google-search-pill {
+  flex: 1;
+  max-width: 600px;
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: #E9EEF6;
+  color: var(--im-text-secondary);
+  font-size: 13.5px;
   display: flex;
   align-items: center;
-  padding-inline: 12px !important;
-  letter-spacing: .01em;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.sider :deep(.navigation-menu .ant-menu-item .anticon),
-.sider :deep(.navigation-menu .ant-menu-submenu-title .anticon) {
-  width: 18px;
-  margin-right: 10px;
+.google-search-pill:hover {
+  background: #E2E9F4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.google-search-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.google-search-icon {
   font-size: 16px;
-  text-align: center;
 }
 
-.sider :deep(.navigation-menu .ant-menu-submenu-arrow) {
-  color: #8fb2b3;
+.google-search-kbd {
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: var(--im-text-muted);
 }
 
-.sider :deep(.navigation-menu .ant-menu-submenu-open > .ant-menu-submenu-title) {
-  color: #ffffff;
+.google-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.sider :deep(.navigation-menu .ant-menu-sub) {
-  position: relative;
-  margin: 2px 0 6px;
-  padding: 0 0 0 8px;
-}
-
-.sider :deep(.navigation-menu .ant-menu-sub::before) {
-  position: absolute;
-  top: 7px;
-  bottom: 7px;
-  left: 27px;
-  width: 1px;
-  background: rgba(184, 208, 208, .18);
-  content: '';
-}
-
-.sider :deep(.navigation-menu .ant-menu-sub .ant-menu-item) {
-  position: relative;
+.google-avatar-ring {
+  width: 36px;
   height: 36px;
-  margin: 2px 0;
-  padding-left: 38px !important;
-  line-height: 36px;
+  padding: 2px;
+  border: none;
+  border-radius: 50%;
+  background: conic-gradient(#EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC04 270deg 360deg);
+  cursor: pointer;
+}
+
+.google-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0B57D0;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
   font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.sider :deep(.navigation-menu .ant-menu-sub .ant-menu-item::before) {
-  position: absolute;
-  top: 17px;
-  left: 19px;
-  width: 7px;
+.google-drawer {
+  padding: 4px 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  background: var(--im-bg-outer);
+}
+
+.google-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  margin: 0 0 16px 2px;
+  border: none;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #1F1F1F;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.drawer-collapsed .google-fab {
+  width: 52px;
+  padding: 0;
+}
+
+.google-fab:hover {
+  background: #EDF4FE;
+  box-shadow: 0 3px 10px rgba(11, 87, 208, 0.16);
+}
+
+.google-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.google-nav-group-title {
+  padding: 12px 16px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--im-text-muted);
+  letter-spacing: 0.03em;
+}
+
+.google-nav-divider {
   height: 1px;
-  background: rgba(184, 208, 208, .32);
-  content: '';
+  background: var(--im-border);
+  margin: 8px 10px;
 }
 
-.sider :deep(.navigation-menu .ant-menu-item-selected) {
-  position: relative;
-  background: rgba(57, 119, 123, .92) !important;
-  box-shadow: inset 0 0 0 1px rgba(168, 221, 208, .18);
+.google-nav-pill {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--im-text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.sider :deep(.navigation-menu .ant-menu-item-selected::after) {
-  position: absolute;
-  top: 10px;
-  right: 0;
-  width: 3px;
-  height: 20px;
-  border: 0;
-  border-radius: 3px 0 0 3px;
-  background: #a8ddd0;
-  content: '';
-  opacity: 1;
-  transform: none;
+.drawer-collapsed .google-nav-pill {
+  justify-content: center;
+  padding: 0;
+}
+
+.google-nav-pill:hover {
+  background: rgba(68, 71, 70, 0.08);
+}
+
+.google-nav-pill.active {
+  background: #C2E7FF;
+  color: #001D35;
+  font-weight: 600;
+}
+
+.google-nav-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.google-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.google-drawer-foot {
+  padding: 14px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.google-foot-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--im-text-secondary);
+}
+
+.google-foot-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #DDE3EA;
+  overflow: hidden;
+}
+
+.google-foot-bar-fill {
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: #0B57D0;
+}
+
+.google-foot-desc {
+  font-size: 11px;
+  color: var(--im-text-muted);
+}
+
+.google-apps-panel {
+  width: 260px;
+  background: #FFFFFF;
+  border: 1px solid #E1E3E1;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+.google-apps-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--im-text-muted);
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.google-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.google-app-tile {
+  padding: 10px 6px;
+  border: none;
+  border-radius: 14px;
+  background: #F8FAFD;
+  color: var(--im-text-primary);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.google-app-tile:hover {
+  background: #E8F0FE;
+  color: #0B57D0;
+}
+
+.google-app-icon {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   主内容视口（两套主题截然不同的容器语言）
+   ========================================================================== */
+.im-main-content {
+  min-width: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.im-main--swiss {
+  background: var(--im-bg-canvas);
+}
+
+.im-main--swiss .im-route-viewport {
+  flex: 1;
+  padding: 20px 24px 28px;
+}
+
+.im-main--google {
+  background: #FFFFFF;
+  border-radius: 24px;
+  margin: 0 16px 16px 0;
+  padding: 20px 26px 26px;
+}
+
+.im-main--google .im-route-viewport {
+  flex: 1;
+}
+
+/* ==========================================================================
+   用户弹出菜单 & ⌘K 命令面板
+   ========================================================================== */
+.user-popover {
+  width: 210px;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border-strong);
+  border-radius: var(--im-radius-md);
+  box-shadow: var(--im-shadow-md);
+  overflow: hidden;
+}
+
+.user-popover-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-subtle);
+}
+
+.user-popover-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+}
+
+.user-popover-sub {
+  font-size: 11.5px;
+  color: var(--im-text-muted);
+  margin-top: 2px;
+}
+
+.user-popover-item {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--im-text-primary);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.user-popover-item:hover {
+  background: var(--im-bg-hover);
+}
+
+.user-popover-danger {
+  color: var(--im-danger);
+  border-top: 1px solid var(--im-border);
+}
+
+.cmd-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--im-border);
+}
+
+.cmd-search-icon {
+  color: var(--im-text-muted);
+  font-size: 16px;
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--im-text-primary);
+  font-size: 14px;
+}
+
+.cmd-esc {
+  padding: 2px 7px;
+  border: 1px solid var(--im-border-strong);
+  border-radius: var(--im-radius-xs);
+  background: var(--im-bg-subtle);
+  color: var(--im-text-secondary);
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cmd-list {
+  margin-top: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--im-text-muted);
+  font-size: 13px;
+}
+
+.cmd-item {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--im-radius-sm);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cmd-item:hover {
+  background: var(--im-bg-subtle);
+  border-color: var(--im-border);
+}
+
+.cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmd-item-icon {
+  font-size: 15px;
+  color: var(--im-accent);
+}
+
+.cmd-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--im-text-primary);
+}
+
+.cmd-item-sub {
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: var(--im-text-muted);
+}
+
+.cmd-item-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--im-radius-pill);
+  background: var(--im-bg-subtle);
+  color: var(--im-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .swiss-cmd-trigger,
+  .swiss-brand-tag,
+  .google-search-pill {
+    display: none;
+  }
+
+  .im-shell--google {
+    grid-template-columns: 76px 1fr;
+  }
+
+  .im-main--google {
+    margin: 0 8px 8px 0;
+    border-radius: 16px;
+    padding: 14px;
+  }
 }
 </style>

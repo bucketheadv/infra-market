@@ -1,106 +1,121 @@
 <template>
-  <main class="sign-in-page">
-    <div class="page-orb page-orb-one" aria-hidden="true"></div>
-    <div class="page-orb page-orb-two" aria-hidden="true"></div>
+  <main class="auth-page" :class="themeStore.isSwiss ? 'auth-page--swiss' : 'auth-page--google'">
+    <div class="auth-top-bar">
+      <div class="auth-top-brand">
+        <template v-if="themeStore.isSwiss">
+          <span class="swiss-mini-mark">IM</span>
+          <span class="swiss-mini-title">INFRA MARKET · ACCESS GATE</span>
+        </template>
+        <template v-else>
+          <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="2" y="2" width="11" height="11" rx="3.5" fill="#4285F4" />
+            <rect x="15" y="2" width="11" height="11" rx="3.5" fill="#EA4335" />
+            <rect x="2" y="15" width="11" height="11" rx="3.5" fill="#FBBC04" />
+            <rect x="15" y="15" width="11" height="11" rx="5.5" fill="#34A853" />
+          </svg>
+          <span class="google-mini-title"><strong>INFRA</strong> MARKET</span>
+        </template>
+      </div>
+      <ThemeSelector />
+    </div>
 
-    <section class="sign-in-shell">
-      <aside class="brand-panel" aria-label="运营控制台">
-        <div class="brand-lockup">
-          <div class="brand-logo" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
+    <section class="auth-card">
+      <!-- 左侧品牌与说明面板 -->
+      <aside class="auth-aside">
+        <template v-if="themeStore.isSwiss">
+          <div class="aside-head">
+            <span class="aside-index">00 / AUTHENTICATION</span>
+            <span class="aside-status"><i class="live-dot"></i>ONLINE</span>
           </div>
-          <div>
-            <p>运营控制台</p>
-            <small>INFRA CONSOLE</small>
+          <div class="aside-body">
+            <h1>基础设施<br />管理控制台</h1>
+            <p>统一治理接口资产、在线调试执行、图片处理工坊与 RBAC 细粒度权限矩阵。</p>
           </div>
-        </div>
+          <div class="aside-specs">
+            <div class="spec-row"><span>DESIGN</span><strong>SWISS GRID</strong></div>
+            <div class="spec-row"><span>ACCESS</span><strong>RBAC / TOKEN</strong></div>
+            <div class="spec-row"><span>CONSOLE</span><strong>INFRA MARKET</strong></div>
+          </div>
+        </template>
 
-        <div class="brand-panel-copy">
-          <span class="copy-label">ADMIN PORTAL</span>
-          <h1>运营控制台</h1>
-          <p>账户登录</p>
-        </div>
-
-        <div class="system-diagram" aria-hidden="true">
-          <i class="diagram-line line-a"></i>
-          <i class="diagram-line line-b"></i>
-          <i class="diagram-line line-c"></i>
-          <i class="diagram-node node-a"></i>
-          <i class="diagram-node node-b"></i>
-          <i class="diagram-node node-c"></i>
-          <i class="diagram-node node-d"></i>
-        </div>
-
-        <p class="brand-panel-footer">SECURE ACCESS</p>
+        <template v-else>
+          <div class="google-aside-mark">
+            <svg width="42" height="42" viewBox="0 0 28 28" aria-hidden="true">
+              <rect x="2" y="2" width="11" height="11" rx="3.5" fill="#4285F4" />
+              <rect x="15" y="2" width="11" height="11" rx="3.5" fill="#EA4335" />
+              <rect x="2" y="15" width="11" height="11" rx="3.5" fill="#FBBC04" />
+              <rect x="15" y="15" width="11" height="11" rx="5.5" fill="#34A853" />
+            </svg>
+          </div>
+          <h1 class="google-aside-title">登录</h1>
+          <p class="google-aside-sub">使用您的 INFRA MARKET 管理员账号继续访问工作区</p>
+          <div class="google-aside-chips">
+            <span class="g-pill">接口管理与执行</span>
+            <span class="g-pill">图片工坊</span>
+            <span class="g-pill">RBAC 权限树</span>
+          </div>
+        </template>
       </aside>
 
-      <section class="form-panel">
-        <div class="form-panel-content">
-          <div class="mobile-brand brand-lockup">
-            <div class="brand-logo" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div>
-              <p>运营控制台</p>
-              <small>INFRA CONSOLE</small>
-            </div>
-          </div>
+      <!-- 右侧登录表单 -->
+      <section class="auth-form-pane">
+        <header class="form-header">
+          <span class="form-eyebrow">{{ themeStore.isSwiss ? 'CREDENTIALS' : '账户验证' }}</span>
+          <h2>登录您的账户</h2>
+          <p>请输入用户名与密码以进入管理工作台</p>
+        </header>
 
-          <header class="form-heading">
-            <span>欢迎回来</span>
-            <h2>登录您的账户</h2>
-            <p>请输入您的用户名和密码</p>
-          </header>
+        <a-form
+          :model="form"
+          :rules="rules"
+          layout="vertical"
+          class="auth-form"
+          @finish="handleLogin"
+        >
+          <a-form-item name="username" label="用户名">
+            <a-input
+              v-model:value="form.username"
+              autocomplete="username"
+              placeholder="请输入用户名"
+              size="large"
+            >
+              <template #prefix>
+                <UserOutlined class="input-icon" />
+              </template>
+            </a-input>
+          </a-form-item>
 
-          <a-form
-            :model="form"
-            :rules="rules"
-            class="sign-in-form"
-            layout="vertical"
-            @finish="handleLogin"
-          >
-            <a-form-item name="username" label="用户名">
-              <a-input
-                v-model:value="form.username"
-                autocomplete="username"
-                placeholder="请输入用户名"
-                size="large"
-              >
-                <template #prefix>
-                  <UserOutlined />
-                </template>
-              </a-input>
-            </a-form-item>
+          <a-form-item name="password" label="密码">
+            <a-input-password
+              v-model:value="form.password"
+              autocomplete="current-password"
+              placeholder="请输入密码"
+              size="large"
+            >
+              <template #prefix>
+                <LockOutlined class="input-icon" />
+              </template>
+            </a-input-password>
+          </a-form-item>
 
-            <a-form-item name="password" label="密码">
-              <a-input-password
-                v-model:value="form.password"
-                autocomplete="current-password"
-                placeholder="请输入密码"
-                size="large"
-              >
-                <template #prefix>
-                  <LockOutlined />
-                </template>
-              </a-input-password>
-            </a-form-item>
+          <a-form-item class="submit-row">
+            <a-button
+              type="primary"
+              html-type="submit"
+              size="large"
+              :loading="loading"
+              class="submit-btn"
+            >
+              <span>登录工作台</span>
+              <ArrowRightOutlined v-if="!loading" />
+            </a-button>
+          </a-form-item>
+        </a-form>
 
-            <a-form-item class="submit-item">
-              <a-button
-                type="primary"
-                html-type="submit"
-                class="sign-in-button"
-                size="large"
-                :loading="loading"
-              >
-                登录
-                <ArrowRightOutlined v-if="!loading" />
-              </a-button>
-            </a-form-item>
-          </a-form>
-        </div>
-
-        <p class="form-panel-footer">© {{ new Date().getFullYear() }} INFRA CONSOLE</p>
+        <footer class="form-footer">
+          <span>© {{ new Date().getFullYear() }} INFRA MARKET</span>
+          <span>{{ themeStore.currentThemeConfig.label }}</span>
+        </footer>
       </section>
     </section>
   </main>
@@ -112,10 +127,14 @@ import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import { ArrowRightOutlined, LockOutlined, UserOutlined } from '@ant-design/icons-vue'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
+import ThemeSelector from '@/components/ThemeSelector.vue'
 import type { LoginForm } from '@/types'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const themeStore = useThemeStore()
+
 const loading = ref(false)
 const form = reactive<LoginForm>({
   username: '',
@@ -132,7 +151,6 @@ const rules = {
 
 const handleLogin = async () => {
   loading.value = true
-
   try {
     await authStore.login(form)
     message.success('登录成功')
@@ -146,516 +164,285 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
-.sign-in-page {
+.auth-page {
   min-height: 100vh;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 32px;
-  background: #f5f7fb;
-}
-
-.page-orb {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.page-orb-one {
-  top: -310px;
-  right: -150px;
-  border: 84px solid #e6f0ff;
-}
-
-.page-orb-two {
-  bottom: -390px;
-  left: -215px;
-  border: 96px solid #eef3fa;
-}
-
-.sign-in-shell {
-  width: min(100%, 1050px);
-  min-height: min(680px, calc(100vh - 64px));
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 0.93fr 1.07fr;
-  overflow: hidden;
-  border: 1px solid #e0e6ef;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 24px 70px rgba(34, 64, 108, 0.12);
-}
-
-.brand-panel {
-  position: relative;
-  overflow: hidden;
-  padding: 46px 50px;
   display: flex;
   flex-direction: column;
-  color: #fff;
-  background: #1e3e70;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 32px;
+  position: relative;
+  background: var(--im-bg-outer);
 }
 
-.brand-panel::before,
-.brand-panel::after {
-  content: '';
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
-  pointer-events: none;
+/* 方案一：瑞士微网格底纹 */
+.auth-page--swiss {
+  background-color: #F5F5F2;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.brand-panel::before {
-  width: 410px;
-  height: 410px;
-  right: -230px;
-  bottom: -136px;
+/* 方案四：谷歌纯正雾蓝基底 */
+.auth-page--google {
+  background: #F0F4F9;
 }
 
-.brand-panel::after {
-  width: 274px;
-  height: 274px;
-  right: -126px;
-  bottom: -67px;
+.auth-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
 }
 
-.brand-lockup {
+.auth-page--swiss .auth-top-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--im-border);
+}
+
+.auth-top-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  padding: 5px;
+.swiss-mini-mark {
+  width: 28px;
+  height: 28px;
+  background: #141413;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiss-mini-title {
+  font-family: var(--im-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--im-text-primary);
+}
+
+.google-mini-title {
+  font-size: 18px;
+  color: #444746;
+}
+
+.google-mini-title strong {
+  color: #1F1F1F;
+}
+
+/* 核心登录卡片容器 */
+.auth-card {
+  width: min(100%, 920px);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3px;
-  border-radius: 9px;
-  background: #4d8fe8;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: #FFFFFF;
+  border: 1px solid var(--im-border);
+  overflow: hidden;
 }
 
-.brand-logo span {
-  display: block;
+.auth-page--swiss .auth-card {
   border-radius: 2px;
-  background: #fff;
+  border-color: var(--im-border-strong);
 }
 
-.brand-logo span:nth-child(2),
-.brand-logo span:nth-child(3) {
-  opacity: 0.38;
+.auth-page--google .auth-card {
+  border-radius: 28px;
+  border-color: #E1E3E1;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
-.brand-lockup p,
-.brand-lockup small {
-  margin: 0;
-  display: block;
-}
-
-.brand-lockup p {
-  font-size: 15px;
-  line-height: 1.1;
-  font-weight: 650;
-}
-
-.brand-lockup small {
-  margin-top: 4px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.35px;
-}
-
-.brand-panel .brand-lockup small {
-  color: rgba(255, 255, 255, 0.52);
-}
-
-.brand-panel-copy {
-  position: relative;
-  z-index: 1;
-  margin-top: auto;
-  padding-bottom: 112px;
-}
-
-.copy-label {
-  color: #93d4ff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.55px;
-}
-
-.brand-panel-copy h1 {
-  margin: 17px 0 10px;
-  color: #fff;
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-}
-
-.brand-panel-copy p {
-  margin: 0;
-  color: rgba(232, 242, 255, 0.63);
-  font-size: 14px;
-  letter-spacing: 2px;
-}
-
-.system-diagram {
-  position: absolute;
-  z-index: 1;
-  width: 298px;
-  height: 180px;
-  right: -36px;
-  bottom: 55px;
-  opacity: 0.88;
-}
-
-.diagram-line {
-  position: absolute;
-  height: 1px;
-  display: block;
-  transform-origin: left center;
-  background: rgba(147, 212, 255, 0.68);
-}
-
-.line-a { top: 118px; left: 0; width: 170px; transform: rotate(-33deg); }
-.line-b { top: 44px; left: 133px; width: 124px; transform: rotate(37deg); }
-.line-c { top: 123px; left: 152px; width: 121px; transform: rotate(-52deg); }
-
-.diagram-node {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  display: block;
-  border: 2px solid #a1ddff;
-  border-radius: 50%;
-  background: #1e3e70;
-  box-shadow: 0 0 0 4px rgba(147, 212, 255, 0.11);
-}
-
-.node-a { top: 113px; left: 0; }
-.node-b { top: 18px; left: 155px; }
-.node-c { top: 114px; left: 261px; }
-.node-d { top: 165px; left: 218px; }
-
-.brand-panel-footer {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.43);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.35px;
-}
-
-.form-panel {
-  min-height: 100%;
-  padding: 46px clamp(46px, 7vw, 82px) 34px;
+/* 左侧面板：瑞士黑 vs 谷歌留白 Tonal */
+.auth-aside {
+  padding: 44px 40px;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  justify-content: space-between;
 }
 
-.form-panel-content {
-  width: min(100%, 360px);
-  margin: auto;
+.auth-page--swiss .auth-aside {
+  background: #141413;
+  color: #FFFFFF;
+  border-right: 1px solid var(--im-border-strong);
 }
 
-.mobile-brand {
-  display: none;
+.auth-page--google .auth-aside {
+  background: #F8FAFD;
+  color: #1F1F1F;
+  border-right: 1px solid #EAEFF5;
+  justify-content: flex-start;
+  gap: 18px;
 }
 
-.form-heading {
-  margin-bottom: 35px;
+.aside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.form-heading > span {
-  color: #397ed7;
+.aside-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #34D399;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+}
+
+.aside-body h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+
+.aside-body p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.aside-specs {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.spec-row strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.google-aside-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #1F1F1F;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.google-aside-sub {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #444746;
+}
+
+.google-aside-chips {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.g-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #E8F0FE;
+  color: #0B57D0;
   font-size: 12px;
   font-weight: 600;
 }
 
-.form-heading h2 {
-  margin: 11px 0 9px;
-  color: #1c2b42;
-  font-size: 30px;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-
-.form-heading p {
-  margin: 0;
-  color: #8190a5;
-  font-size: 14px;
-}
-
-.sign-in-form {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.sign-in-form :deep(.ant-form-item) {
-  margin-bottom: 23px;
-}
-
-.sign-in-form :deep(.ant-form-item-label) {
-  padding-bottom: 8px;
-}
-
-.sign-in-form :deep(.ant-form-item-label > label) {
-  color: #46566d;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.sign-in-form :deep(.ant-form-item-explain) {
-  min-height: 15px;
-  margin-top: 4px;
-  text-align: left;
-}
-
-.sign-in-form :deep(.ant-form-item-explain-error) {
+/* 右侧表单面板 */
+.auth-form-pane {
+  padding: 44px 42px 32px;
   display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #d86464;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 15px;
-}
-
-.sign-in-form :deep(.ant-form-item-explain-error::before) {
-  content: '!';
-  width: 13px;
-  height: 13px;
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #fff0f0;
-  color: #d86464;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.sign-in-form :deep(.ant-form-item-has-error .ant-input-affix-wrapper),
-.sign-in-form :deep(.ant-form-item-has-error .ant-input) {
-  border-color: #e7a3a3 !important;
-  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
-}
-
-.sign-in-form :deep(.ant-input) {
-  height: 36px;
-  min-height: 36px;
-  border-color: #dce4ef;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: none;
-  font-size: 13px;
-}
-
-.sign-in-form :deep(.ant-input-affix-wrapper) {
-  height: 36px;
-  min-height: 36px;
-  padding: 0 9px;
-  display: flex;
-  align-items: center;
-  border-color: #dce4ef;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: none;
-}
-
-.sign-in-form :deep(.ant-input-affix-wrapper .ant-input) {
-  height: auto;
-  min-height: 0;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.sign-in-form :deep(.ant-input-prefix),
-.sign-in-form :deep(.ant-input-password-icon) {
-  color: #8898ac;
-}
-
-.sign-in-form :deep(.ant-input-affix-wrapper:hover),
-.sign-in-form :deep(.ant-input:hover) {
-  border-color: #8ab7f1;
-}
-
-.sign-in-form :deep(.ant-input-affix-wrapper-focused),
-.sign-in-form :deep(.ant-input:focus) {
-  border-color: #397ed7;
-  box-shadow: 0 0 0 3px rgba(57, 126, 215, 0.1);
-}
-
-.submit-item {
-  margin-top: 11px;
-  margin-bottom: 0 !important;
-}
-
-.sign-in-button {
-  width: 100%;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  padding: 0 18px 0 20px;
-  border: 0;
-  border-radius: 8px;
-  background: #397ed7;
-  box-shadow: 0 9px 18px rgba(57, 126, 215, 0.22);
+}
+
+.form-eyebrow {
+  display: inline-block;
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--im-accent);
+  margin-bottom: 6px;
+}
+
+.form-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  margin-bottom: 6px;
+}
+
+.form-header p {
+  font-size: 13px;
+  color: var(--im-text-secondary);
+  margin-bottom: 24px;
+}
+
+.input-icon {
+  color: var(--im-text-muted);
+}
+
+.submit-row {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 44px;
   font-size: 14px;
   font-weight: 600;
+  border-radius: var(--im-radius-pill) !important;
 }
 
-.sign-in-button:hover,
-.sign-in-button:focus {
-  background: #246bc7 !important;
-  box-shadow: 0 11px 22px rgba(57, 126, 215, 0.26);
+.form-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--im-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--im-text-muted);
+  font-family: var(--im-font-mono);
 }
 
-.sign-in-button :deep(.anticon) {
-  font-size: 16px;
-}
-
-.form-panel-footer {
-  width: min(100%, 360px);
-  margin: 0 auto;
-  color: #a1aab5;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-}
-
-@media (max-width: 760px) {
-  .sign-in-page {
-    display: block;
-    padding: 0;
+@media (max-width: 780px) {
+  .auth-card {
+    grid-template-columns: 1fr;
   }
 
-  .page-orb {
-    display: none;
+  .auth-aside {
+    padding: 28px 24px;
   }
 
-  .sign-in-shell {
-    width: 100%;
-    min-height: 100vh;
-    display: block;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
+  .auth-form-pane {
+    padding: 28px 24px;
   }
-
-  .brand-panel {
-    display: none;
-  }
-
-  .form-panel {
-    min-height: 100vh;
-    padding: 40px 30px 28px;
-  }
-
-  .mobile-brand {
-    display: inline-flex;
-    margin-bottom: 63px;
-    color: #1c2b42;
-  }
-
-  .mobile-brand small {
-    color: #8b98a8;
-  }
-}
-
-@media (max-width: 420px) {
-  .form-panel {
-    padding: 30px 22px 24px;
-  }
-
-  .mobile-brand {
-    margin-bottom: 50px;
-  }
-
-  .form-heading h2 {
-    font-size: 28px;
-  }
-}
-
-/* Login shares the same schedule-console surface language as the workspace. */
-.sign-in-page {
-  background:
-    radial-gradient(1100px 420px at 8% -10%, rgba(168, 221, 208, 0.28), transparent 58%),
-    radial-gradient(900px 380px at 92% 0%, rgba(31, 102, 211, 0.08), transparent 55%),
-    linear-gradient(180deg, #f5f7fa 0%, #eef2f6 100%);
-}
-
-.page-orb { border-color: rgba(31, 102, 211, 0.1); }
-
-.sign-in-shell {
-  border: 1px solid #dce3ee;
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(20, 32, 48, 0.12);
-}
-
-.brand-panel {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
-    linear-gradient(135deg, #12363b, #174247 58%, #1a4d53);
-}
-
-.brand-logo {
-  background: linear-gradient(145deg, #c9f0e5, #a8ddd0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-.brand-logo span,
-.brand-logo span:nth-child(2),
-.brand-logo span:nth-child(3) { background: #174247; }
-
-.brand-panel-copy .copy-label { color: #a8ddd0; }
-.brand-panel-copy h1 { color: #ffffff; }
-.brand-panel-copy p,
-.brand-panel-footer { color: #b8d0d0; }
-
-.form-panel { background: #ffffff; }
-.form-heading > span { color: #1f6f78; font-weight: 700; letter-spacing: 0.08em; }
-.form-heading h2 { color: #142033; font-weight: 700; }
-.form-heading p { color: #667789; }
-
-.sign-in-form :deep(.ant-form-item-label > label) { color: #4e6178; }
-.sign-in-form :deep(.ant-input),
-.sign-in-form :deep(.ant-input-affix-wrapper) {
-  border-color: #dbe1ea;
-  border-radius: 9px;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04);
-}
-
-.sign-in-form :deep(.ant-input-affix-wrapper-focused),
-.sign-in-form :deep(.ant-input:focus) {
-  border-color: #1f66d3;
-  box-shadow: 0 0 0 3px rgba(31, 102, 211, 0.12);
-}
-
-.sign-in-button {
-  background: linear-gradient(180deg, #2a74df, #1f66d3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(31, 102, 211, 0.22);
-}
-
-.sign-in-button:hover,
-.sign-in-button:focus {
-  background: linear-gradient(180deg, #2468cb, #164fa8) !important;
 }
 </style>

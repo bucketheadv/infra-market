@@ -1,213 +1,269 @@
 <template>
-  <div class="dashboard">
-    <!-- 欢迎横幅 -->
-    <div class="welcome-banner">
-      <div class="banner-content">
-        <p class="banner-eyebrow">运营控制台</p>
-        <h1 class="banner-title">管理概览</h1>
-        <p class="banner-subtitle">查看系统资源、用户权限与接口服务的当前状态</p>
+  <div class="dashboard" :class="themeStore.isSwiss ? 'dashboard--swiss' : 'dashboard--google'">
+    <!-- 顶部标题与动作区 -->
+    <section class="dash-header">
+      <div class="dash-header-left">
+        <div v-if="themeStore.isSwiss" class="dash-eyebrow">01 / SYSTEM TELEMETRY &amp; ASSET INDEX</div>
+        <h1 class="dash-title">
+          {{ themeStore.isSwiss ? '基础设施运行总览' : '欢迎回到 INFRA MARKET' }}
+        </h1>
+        <p v-if="themeStore.isSwiss" class="dash-subtitle">
+          实时汇聚接口资产、系统成员与 RBAC 权限治理运行状态
+        </p>
+        <div v-else class="google-chips">
+          <button type="button" class="md-chip selected" @click="fetchDashboardData">✓ 全部资产</button>
+          <button type="button" class="md-chip" @click="navigate('/tools/interface')">接口管理</button>
+          <button type="button" class="md-chip" @click="navigate('/tools/image')">图片工坊</button>
+          <button type="button" class="md-chip" @click="navigate('/system/permissions')">RBAC 权限</button>
+        </div>
       </div>
-      <div class="banner-decoration">
-        <div class="decoration-circle"></div>
-        <div class="decoration-circle"></div>
-        <div class="decoration-circle"></div>
-      </div>
-    </div>
 
-    <!-- 统计卡片 -->
-    <div class="stats-grid">
-      <div class="stat-card stat-card-users">
-        <div class="stat-icon">
-          <UserOutlined />
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ dashboardData.statistics.userCount }}</div>
-          <div class="stat-label">用户总数</div>
-          <div class="stat-trend">
-            <span class="trend-text">较昨日</span>
-            <span class="trend-value" :class="getTrendClass(dashboardData.statistics.userCountChangePercent)">
-              {{ formatChangePercent(dashboardData.statistics.userCountChangePercent) }}
-            </span>
-          </div>
-        </div>
+      <div class="dash-header-actions">
+        <a-button @click="fetchDashboardData" :loading="loading">
+          <template #icon><ReloadOutlined /></template>
+          刷新数据
+        </a-button>
+        <a-button @click="navigate('/tools/interface')">
+          <template #icon><ApiOutlined /></template>
+          接口市场
+        </a-button>
+        <a-button type="primary" @click="handleQuickAction('createInterface')">
+          <template #icon><PlusOutlined /></template>
+          新建接口
+        </a-button>
       </div>
-      
-      <div class="stat-card stat-card-roles">
-        <div class="stat-icon">
-          <TeamOutlined />
+    </section>
+
+    <!-- 四列核心 KPI 指标矩阵 -->
+    <section class="kpi-strip">
+      <article
+        v-for="(item, index) in kpiItems"
+        :key="item.key"
+        class="kpi-card"
+        :class="{ 'kpi-card--highlight': !themeStore.isSwiss && index === 0 }"
+        @click="navigate(item.path)"
+      >
+        <div class="kpi-top">
+          <span class="kpi-label">{{ item.label }}</span>
+          <span v-if="themeStore.isSwiss" class="kpi-index">{{ item.code }}</span>
+          <span v-else class="kpi-delta-pill" :class="getTrendClass(item.percent)">
+            {{ formatChangePercent(item.percent) }}
+          </span>
         </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ dashboardData.statistics.roleCount }}</div>
-          <div class="stat-label">角色总数</div>
-          <div class="stat-trend">
-            <span class="trend-text">较昨日</span>
-            <span class="trend-value" :class="getTrendClass(dashboardData.statistics.roleCountChangePercent)">
-              {{ formatChangePercent(dashboardData.statistics.roleCountChangePercent) }}
-            </span>
-          </div>
+
+        <div class="kpi-main">
+          <span class="kpi-value">{{ item.value }}</span>
+          <span v-if="themeStore.isSwiss" class="kpi-delta-pill" :class="getTrendClass(item.percent)">
+            {{ formatChangePercent(item.percent) }}
+          </span>
         </div>
-      </div>
-      
-      <div class="stat-card stat-card-permissions">
-        <div class="stat-icon">
-          <SafetyOutlined />
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ dashboardData.statistics.permissionCount }}</div>
-          <div class="stat-label">权限总数</div>
-          <div class="stat-trend">
-            <span class="trend-text">较昨日</span>
-            <span class="trend-value" :class="getTrendClass(dashboardData.statistics.permissionCountChangePercent)">
-              {{ formatChangePercent(dashboardData.statistics.permissionCountChangePercent) }}
-            </span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-card stat-card-online">
-        <div class="stat-icon">
-          <ApiOutlined />
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ dashboardData.statistics.interfaceCount }}</div>
-          <div class="stat-label">接口总数</div>
-          <div class="stat-trend">
-            <span class="trend-text">较昨日</span>
-            <span class="trend-value" :class="getTrendClass(dashboardData.statistics.interfaceCountChangePercent)">
-              {{ formatChangePercent(dashboardData.statistics.interfaceCountChangePercent) }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- 内容区域 -->
-    <div class="content-grid">
-      <!-- 最近登录用户 -->
-      <div class="content-card">
-        <div class="card-header">
-          <h3 class="card-title">
-            <ClockCircleOutlined class="card-title-icon" />
-            最近登录用户
-          </h3>
-        </div>
-        <div class="card-content">
-          <a-list
-            :data-source="dashboardData.recentUsers"
-            :loading="loading"
-            class="user-list"
+
+        <div class="kpi-foot">
+          <span class="kpi-hint">{{ item.hint }}</span>
+          <svg
+            v-if="themeStore.isSwiss"
+            width="64"
+            height="16"
+            viewBox="0 0 64 16"
+            aria-hidden="true"
           >
-            <template #renderItem="{ item }">
-              <a-list-item class="user-list-item">
-                <a-list-item-meta>
-                  <template #avatar>
-                    <div class="user-avatar">
-                      {{ item.username.charAt(0).toUpperCase() }}
-                    </div>
-                  </template>
-                  <template #title>
-                    <span class="username">{{ item.username }}</span>
-                  </template>
-                  <template #description>
-                    <span class="login-time">{{ item.lastLoginTime }}</span>
-                  </template>
-                </a-list-item-meta>
-                <div class="user-status">
-                  <span class="status-dot online"></span>
-                  <span class="status-text">在线</span>
+            <polyline
+              fill="none"
+              :stroke="item.stroke"
+              stroke-width="1.6"
+              :points="item.spark"
+            />
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- 双栏主体工作区 -->
+    <section class="workspace-grid">
+      <!-- 左侧：近期活跃成员 + 快速工作流 -->
+      <div class="workspace-left">
+        <div class="panel-card">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">近期登录成员</h2>
+              <span class="panel-tag">LAST LOGIN</span>
+            </div>
+            <button type="button" class="panel-link" @click="navigate('/system/users')">
+              管理全部用户 →
+            </button>
+          </div>
+
+          <a-spin :spinning="loading">
+            <div v-if="dashboardData.recentUsers.length === 0" class="empty-state">
+              暂无近期登录记录
+            </div>
+            <div v-else class="user-table-list">
+              <div
+                v-for="(item, idx) in dashboardData.recentUsers"
+                :key="item.id"
+                class="user-row"
+              >
+                <div class="user-row-left">
+                  <span
+                    class="user-badge"
+                    :style="!themeStore.isSwiss ? { backgroundColor: googleAvatarColor(idx) } : undefined"
+                  >
+                    {{ (item.username?.charAt(0) || 'U').toUpperCase() }}
+                  </span>
+                  <div class="user-meta">
+                    <div class="user-name">{{ item.username }}</div>
+                    <div class="user-email">{{ item.email || '未绑定邮箱' }}</div>
+                  </div>
                 </div>
-              </a-list-item>
-            </template>
-          </a-list>
+                <div class="user-row-right">
+                  <span class="user-time">{{ item.lastLoginTime || '-' }}</span>
+                  <span class="user-online">
+                    <i class="online-dot"></i>
+                    在线
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a-spin>
         </div>
-      </div>
-      
-      <!-- 系统信息 -->
-      <div class="content-card">
-        <div class="card-header">
-          <h3 class="card-title">
-            <InfoCircleOutlined class="card-title-icon" />
-            系统信息
-          </h3>
-        </div>
-        <div class="card-content">
-          <div class="system-info">
-            <div class="info-item">
-              <span class="info-label">系统版本</span>
-              <span class="info-value">{{ dashboardData.systemInfo.systemVersion }}</span>
+
+        <div class="panel-card">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">常用操作与工具入口</h2>
+              <span class="panel-tag">QUICK WORKFLOWS</span>
             </div>
-            <div class="info-item">
-              <span class="info-label">Java版本</span>
-              <span class="info-value">{{ dashboardData.systemInfo.javaVersion }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Spring Boot版本</span>
-              <span class="info-value">{{ dashboardData.systemInfo.springBootVersion }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Kotlin版本</span>
-              <span class="info-value">{{ dashboardData.systemInfo.kotlinVersion }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">最后更新</span>
-              <span class="info-value">{{ dashboardData.systemInfo.lastUpdate }}</span>
-            </div>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="quick-tile" @click="handleQuickAction('addUser')">
+              <div class="quick-tile-top">
+                <span class="quick-code">01 / USER</span>
+                <UserAddOutlined class="quick-icon" />
+              </div>
+              <div class="quick-name">添加系统用户</div>
+              <div class="quick-desc">创建账号并分配对应角色</div>
+            </button>
+
+            <button type="button" class="quick-tile" @click="handleQuickAction('createRole')">
+              <div class="quick-tile-top">
+                <span class="quick-code">02 / ROLE</span>
+                <TeamOutlined class="quick-icon" />
+              </div>
+              <div class="quick-name">创建管理角色</div>
+              <div class="quick-desc">定义角色与批量绑定权限节点</div>
+            </button>
+
+            <button type="button" class="quick-tile" @click="handleQuickAction('configPermission')">
+              <div class="quick-tile-top">
+                <span class="quick-code">03 / RBAC</span>
+                <SafetyOutlined class="quick-icon" />
+              </div>
+              <div class="quick-name">权限树治理</div>
+              <div class="quick-desc">按 模块:操作 维护菜单与按钮权限</div>
+            </button>
+
+            <button type="button" class="quick-tile" @click="navigate('/tools/image')">
+              <div class="quick-tile-top">
+                <span class="quick-code">04 / TOOL</span>
+                <PictureOutlined class="quick-icon" />
+              </div>
+              <div class="quick-name">图片处理工坊</div>
+              <div class="quick-desc">压缩裁剪与多格式高效转换</div>
+            </button>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 快速操作 -->
-    <div class="quick-actions">
-      <h3 class="section-title">快速操作</h3>
-      <div class="actions-grid">
-        <div class="action-item">
-          <a-button type="primary" size="large" class="action-button" @click="handleQuickAction('addUser')">
-            <UserAddOutlined />
-            添加用户
-          </a-button>
+      <!-- 右侧：系统运行内核规格与执行日志直达 -->
+      <div class="workspace-right">
+        <div class="panel-card">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">运行内核规格</h2>
+              <span class="panel-tag">RUNTIME SPEC</span>
+            </div>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-k">系统版本</span>
+              <strong class="spec-v">{{ dashboardData.systemInfo.systemVersion || '-' }}</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Java 运行时</span>
+              <strong class="spec-v">{{ dashboardData.systemInfo.javaVersion || '-' }}</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Spring Boot</span>
+              <strong class="spec-v">{{ dashboardData.systemInfo.springBootVersion || '-' }}</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">Kotlin 版本</span>
+              <strong class="spec-v">{{ dashboardData.systemInfo.kotlinVersion || '-' }}</strong>
+            </div>
+            <div class="spec-item spec-item--full">
+              <span class="spec-k">最后更新时间</span>
+              <strong class="spec-v">{{ dashboardData.systemInfo.lastUpdate || '-' }}</strong>
+            </div>
+          </div>
         </div>
-        <div class="action-item">
-          <a-button type="primary" size="large" class="action-button" @click="handleQuickAction('createRole')">
-            <TeamOutlined />
-            创建角色
-          </a-button>
-        </div>
-        <div class="action-item">
-          <a-button type="primary" size="large" class="action-button" @click="handleQuickAction('configPermission')">
-            <SafetyOutlined />
-            权限管理
-          </a-button>
-        </div>
-        <div class="action-item">
-          <a-button type="primary" size="large" class="action-button" @click="handleQuickAction('systemSettings')">
-            <SettingOutlined />
-            用户管理
-          </a-button>
+
+        <div class="panel-card">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">接口治理与审计</h2>
+              <span class="panel-tag">API OPERATIONS</span>
+            </div>
+          </div>
+          <div class="ops-list">
+            <button type="button" class="ops-row" @click="navigate('/tools/interface')">
+              <div>
+                <div class="ops-title">接口目录与在线调试</div>
+                <div class="ops-sub">共 {{ dashboardData.statistics.interfaceCount }} 个接口支持结构化参数执行</div>
+              </div>
+              <span class="ops-arrow">进入 →</span>
+            </button>
+            <button type="button" class="ops-row" @click="navigate('/tools/interface/execution/record')">
+              <div>
+                <div class="ops-title">接口执行记录审计</div>
+                <div class="ops-sub">追溯历史请求入参、响应快照与执行耗时</div>
+              </div>
+              <span class="ops-arrow">查看 →</span>
+            </button>
+            <button type="button" class="ops-row" @click="handleQuickAction('systemSettings')">
+              <div>
+                <div class="ops-title">成员与权限目录</div>
+                <div class="ops-sub">管理 {{ dashboardData.statistics.userCount }} 位用户与 {{ dashboardData.statistics.roleCount }} 个角色</div>
+              </div>
+              <span class="ops-arrow">配置 →</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import {
-  UserOutlined,
-  TeamOutlined,
-  SafetyOutlined,
   ApiOutlined,
-  ClockCircleOutlined,
-  InfoCircleOutlined,
+  PictureOutlined,
+  PlusOutlined,
+  ReloadOutlined,
+  SafetyOutlined,
+  TeamOutlined,
   UserAddOutlined,
-  SettingOutlined,
 } from '@ant-design/icons-vue'
 import { dashboardApi, type DashboardData } from '@/api/dashboard'
+import { useThemeStore } from '@/stores/theme'
 
 const router = useRouter()
+const themeStore = useThemeStore()
 const loading = ref(false)
+
 const dashboardData = ref<DashboardData>({
   statistics: {
     userCount: 0,
@@ -229,6 +285,59 @@ const dashboardData = ref<DashboardData>({
   },
 })
 
+const kpiItems = computed(() => [
+  {
+    key: 'interfaces',
+    code: 'IDX-01',
+    label: '接口总数',
+    value: dashboardData.value.statistics.interfaceCount,
+    percent: dashboardData.value.statistics.interfaceCountChangePercent,
+    hint: '较昨日变化 · 点击进入接口管理',
+    path: '/tools/interface',
+    stroke: '#141413',
+    spark: '0,14 12,11 24,12 36,6 48,8 64,3',
+  },
+  {
+    key: 'users',
+    code: 'IDX-02',
+    label: '用户总数',
+    value: dashboardData.value.statistics.userCount,
+    percent: dashboardData.value.statistics.userCountChangePercent,
+    hint: '较昨日变化 · 点击管理成员',
+    path: '/system/users',
+    stroke: '#0D8A5E',
+    spark: '0,13 14,12 28,9 42,10 54,5 64,3',
+  },
+  {
+    key: 'roles',
+    code: 'IDX-03',
+    label: '角色总数',
+    value: dashboardData.value.statistics.roleCount,
+    percent: dashboardData.value.statistics.roleCountChangePercent,
+    hint: '较昨日变化 · 点击维护角色',
+    path: '/system/roles',
+    stroke: '#1D4ED8',
+    spark: '0,11 16,11 32,8 48,8 64,5',
+  },
+  {
+    key: 'permissions',
+    code: 'IDX-04',
+    label: '权限总数',
+    value: dashboardData.value.statistics.permissionCount,
+    percent: dashboardData.value.statistics.permissionCountChangePercent,
+    hint: '较昨日变化 · 点击查看权限树',
+    path: '/system/permissions',
+    stroke: '#D9381E',
+    spark: '0,12 14,10 28,11 42,6 54,7 64,4',
+  },
+])
+
+const GOOGLE_AVATAR_PALETTE = ['#1A73E8', '#188038', '#EA4335', '#E37400', '#9334E6']
+
+const googleAvatarColor = (index: number) => {
+  return GOOGLE_AVATAR_PALETTE[index % GOOGLE_AVATAR_PALETTE.length]
+}
+
 const fetchDashboardData = async () => {
   try {
     loading.value = true
@@ -241,8 +350,15 @@ const fetchDashboardData = async () => {
   }
 }
 
+const navigate = (path: string) => {
+  router.push(path)
+}
+
 const handleQuickAction = (action: string) => {
   switch (action) {
+    case 'createInterface':
+      router.push('/tools/interface/create')
+      break
     case 'addUser':
       router.push('/system/users/create')
       break
@@ -253,7 +369,6 @@ const handleQuickAction = (action: string) => {
       router.push('/system/permissions')
       break
     case 'systemSettings':
-      // 系统设置页面暂时跳转到用户管理页面
       router.push('/system/users')
       break
     default:
@@ -261,26 +376,16 @@ const handleQuickAction = (action: string) => {
   }
 }
 
-// 格式化变化百分比
 const formatChangePercent = (percent: number): string => {
-  if (percent > 0) {
-    return `+${percent.toFixed(1)}%`
-  } else if (percent < 0) {
-    return `${percent.toFixed(1)}%`
-  } else {
-    return '0%'
-  }
+  if (percent > 0) return `+${percent.toFixed(1)}%`
+  if (percent < 0) return `${percent.toFixed(1)}%`
+  return '0%'
 }
 
-// 获取趋势样式类名
 const getTrendClass = (percent: number): string => {
-  if (percent > 0) {
-    return 'positive'
-  } else if (percent < 0) {
-    return 'negative'
-  } else {
-    return 'neutral'
-  }
+  if (percent > 0) return 'positive'
+  if (percent < 0) return 'negative'
+  return 'neutral'
 }
 
 onMounted(() => {
@@ -290,815 +395,572 @@ onMounted(() => {
 
 <style scoped>
 .dashboard {
-  min-height: 100%;
-  background: var(--background-color);
-  padding: 16px;
-}
-
-/* 欢迎横幅 */
-.welcome-banner {
-  position: relative;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
-  color: white;
-  overflow: hidden;
-  box-shadow: 0 8px 32px var(--shadow-color);
-}
-
-.banner-content {
-  position: relative;
-  z-index: 2;
-}
-
-.banner-title {
-  font-size: 22px;
-  font-weight: 700;
-  margin: 0 0 6px 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.banner-subtitle {
-  font-size: 13px;
-  margin: 0;
-  opacity: 0.9;
-  font-weight: 400;
-}
-
-.banner-decoration {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 200px;
-  height: 100%;
-}
-
-.decoration-circle {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.decoration-circle:nth-child(1) {
-  width: 80px;
-  height: 80px;
-  top: 20px;
-  right: 20px;
-}
-
-.decoration-circle:nth-child(2) {
-  width: 120px;
-  height: 120px;
-  top: 60px;
-  right: 80px;
-}
-
-.decoration-circle:nth-child(3) {
-  width: 60px;
-  height: 60px;
-  top: 100px;
-  right: 40px;
-}
-
-/* 统计卡片网格 */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.stat-card {
-  background: var(--light-color);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-color);
-}
-
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-}
-
-.stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: white;
-  flex-shrink: 0;
-}
-
-.stat-card-users .stat-icon {
-  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
-}
-
-.stat-card-roles .stat-icon {
-  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
-}
-
-.stat-card-permissions .stat-icon {
-  background: linear-gradient(135deg, #722ed1 0%, #9254de 100%);
-}
-
-.stat-card-online .stat-icon {
-  background: linear-gradient(135deg, #fa8c16 0%, #ffa940 100%);
-}
-
-.stat-content {
-  flex: 1;
-}
-
-.stat-value {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-color);
-  line-height: 1;
-  margin-bottom: 3px;
-}
-
-.stat-label {
-  font-size: 11px;
-  color: var(--text-color);
-  opacity: 0.7;
-  margin-bottom: 6px;
-}
-
-.stat-trend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.trend-text {
-  font-size: 12px;
-  color: var(--text-color);
-  opacity: 0.6;
-}
-
-.trend-value {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.trend-value.positive {
-  color: #52c41a;
-}
-
-.trend-value.negative {
-  color: #f5222d;
-}
-
-.trend-value.neutral {
-  color: var(--text-color);
-  opacity: 0.6;
-}
-
-.trend-indicator.online {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #52c41a;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.5; }
-  100% { opacity: 1; }
-}
-
-/* 内容网格 */
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.content-card {
-  background: var(--light-color);
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-}
-
-.card-header {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--light-accent-color);
-}
-
-.card-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-color);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card-title-icon {
-  color: var(--primary-color);
-}
-
-.card-content {
-  padding: 16px;
-}
-
-/* 用户列表样式 */
-.user-list {
-  background: transparent;
-}
-
-.user-list-item {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.user-list-item:last-child {
-  border-bottom: none;
-}
-
-.user-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.username {
-  font-weight: 600;
-  color: var(--text-color);
-  font-size: 13px;
-}
-
-.login-time {
-  color: var(--text-color);
-  opacity: 0.7;
-  font-size: 10px;
-}
-
-.user-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.status-dot.online {
-  background: #52c41a;
-}
-
-.status-text {
-  font-size: 12px;
-  color: var(--text-color);
-  opacity: 0.7;
-}
-
-/* 系统信息样式 */
-.system-info {
   display: flex;
   flex-direction: column;
+  gap: 18px;
+}
+
+.dashboard--swiss {
   gap: 16px;
 }
 
-.info-item {
+/* 顶部栏 */
+.dash-header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.info-item:last-child {
-  border-bottom: none;
-}
-
-.info-label {
-  font-weight: 500;
-  color: var(--text-color);
-  opacity: 0.8;
-  font-size: 12px;
-}
-
-.info-value {
-  font-weight: 600;
-  color: var(--text-color);
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-  font-size: 11px;
-}
-
-/* 快速操作 */
-.quick-actions {
-  margin-top: 20px;
-}
-
-.section-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-color);
-  margin: 0 0 16px 0;
-}
-
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 14px;
 }
 
-.action-button {
-  width: 100%;
-  height: 44px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  border: none;
-  box-shadow: 0 4px 16px var(--shadow-color);
-  transition: all 0.3s ease;
+.dashboard--swiss .dash-header {
+  padding: 20px 24px;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
 }
 
-.action-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--shadow-color);
+.dash-eyebrow {
+  font-family: var(--im-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--im-text-muted);
+  margin-bottom: 4px;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .dashboard {
-    padding: 12px;
-  }
-  
-  .welcome-banner {
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  
-  .banner-title {
-    font-size: 18px;
-  }
-  
-  .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  
-  .content-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 紫色主题适配 */
-.theme-purple .stat-card {
-  background: var(--light-color);
-  border-color: var(--border-color);
-}
-
-.theme-purple .content-card {
-  background: var(--light-color);
-  border-color: var(--border-color);
-}
-
-.theme-purple .card-header {
-  background: var(--light-accent-color);
-  border-color: var(--border-color);
-}
-
-.theme-purple .info-item {
-  border-color: var(--border-color);
-}
-
-.theme-purple .user-list-item {
-  border-color: var(--border-color);
-}
-
-/* Dashboard visual language aligned to the refreshed sign-in page. */
-.dashboard {
-  padding: 20px 0 0;
-  background: transparent;
-}
-
-.welcome-banner {
-  margin-bottom: 16px;
-  padding: 24px 26px;
-  color: #1c2b42;
-  border: 1px solid #e1e8f2;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.banner-title {
-  margin-bottom: 7px;
-  color: #1c2b42;
-  font-size: 22px;
-  font-weight: 650;
-  text-shadow: none;
-}
-
-.banner-subtitle {
-  color: #8491a2;
-  font-size: 13px;
-  opacity: 1;
-}
-
-.banner-decoration {
-  right: 26px;
-  width: 178px;
-}
-
-.decoration-circle {
-  border: 1px solid #cddcf0;
-  background: transparent;
-}
-
-.decoration-circle:nth-child(1) {
-  width: 74px;
-  height: 74px;
-  top: 18px;
-  right: 8px;
-}
-
-.decoration-circle:nth-child(2) {
-  width: 114px;
-  height: 114px;
-  top: 44px;
-  right: 58px;
-  border-color: #e1eaf7;
-}
-
-.decoration-circle:nth-child(3) {
-  width: 13px;
-  height: 13px;
-  top: 37px;
-  right: 76px;
-  border: 0;
-  background: #397ed7;
-}
-
-.stats-grid {
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.stat-card {
-  min-height: 118px;
-  padding: 18px;
-  gap: 13px;
-  border: 1px solid #e1e8f2;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.stat-card:hover {
-  transform: none;
-  border-color: #c4d8f3;
-  box-shadow: 0 8px 18px rgba(45, 78, 124, 0.06);
-}
-
-.stat-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  background: #eaf2ff !important;
-  color: #397ed7;
-  font-size: 18px;
-}
-
-.stat-card-roles .stat-icon { background: #eef3fb !important; color: #5d7599; }
-.stat-card-permissions .stat-icon { background: #edf5ff !important; color: #4a85ce; }
-.stat-card-online .stat-icon { background: #f1f5f9 !important; color: #64748b; }
-
-.stat-value {
-  margin-bottom: 5px;
-  color: #1c2b42;
+.dash-title {
   font-size: 23px;
-  font-weight: 650;
-}
-
-.stat-label,
-.trend-text {
-  color: #8491a2;
-  opacity: 1;
-}
-
-.trend-value.positive { color: #2e9b65; }
-.trend-value.negative { color: #d86464; }
-
-.content-grid {
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.content-card {
-  border: 1px solid #e1e8f2;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.card-header {
-  padding: 15px 18px;
-  border-color: #edf1f6;
-  background: #ffffff;
-}
-
-.card-title {
-  color: #34445a;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.card-title-icon { color: #397ed7; }
-
-.card-content { padding: 12px 18px 16px; }
-
-.user-list-item,
-.info-item {
-  border-color: #edf1f6;
-}
-
-.user-avatar {
-  border-radius: 7px;
-  background: #eaf2ff;
-  color: #397ed7;
-}
-
-.username,
-.info-value { color: #34445a; }
-.login-time,
-.status-text,
-.info-label { color: #8491a2; opacity: 1; }
-.status-dot.online { background: #2e9b65; }
-
-.quick-actions { margin-top: 18px; }
-
-.section-title {
-  margin-bottom: 12px;
-  color: #34445a;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.actions-grid { gap: 12px; }
-
-.action-button {
-  height: 40px;
-  border-radius: 7px;
-  background: #397ed7;
-  box-shadow: none;
-}
-
-.action-button:hover {
-  transform: none;
-  background: #286bc5;
-  box-shadow: none;
-}
-
-/* Use the active theme across dashboard hierarchy and action surfaces. */
-.dashboard {
-  --dashboard-tint: color-mix(in srgb, var(--primary-color) 10%, white);
-  --dashboard-tint-strong: color-mix(in srgb, var(--primary-color) 16%, white);
-}
-
-.welcome-banner {
-  border-color: color-mix(in srgb, var(--primary-color) 17%, #dfe7f2);
-}
-
-.decoration-circle:nth-child(1),
-.decoration-circle:nth-child(2) {
-  border-color: color-mix(in srgb, var(--primary-color) 28%, white);
-}
-
-.decoration-circle:nth-child(3) {
-  background: var(--primary-color);
-}
-
-.stat-card:hover,
-.content-card:hover {
-  border-color: color-mix(in srgb, var(--primary-color) 30%, #dfe7f2);
-}
-
-.stat-icon,
-.stat-card-roles .stat-icon,
-.stat-card-permissions .stat-icon,
-.stat-card-online .stat-icon {
-  background: var(--dashboard-tint) !important;
-  color: var(--primary-color);
-}
-
-.card-title-icon {
-  color: var(--primary-color);
-}
-
-.user-avatar {
-  background: var(--dashboard-tint);
-  color: var(--primary-color);
-}
-
-.action-button,
-.action-button:hover {
-  background: var(--primary-color);
-}
-
-.action-button:hover {
-  background: var(--secondary-color);
-}
-
-/* Dashboard hierarchy and metric cards follow the schedule console language. */
-.dashboard {
-  padding: 30px 0 0;
-  background: transparent;
-}
-
-.welcome-banner {
-  min-height: 96px;
-  margin-bottom: 22px;
-  padding: 4px 2px 20px;
-  border: 0;
-  border-bottom: 1px solid rgba(220, 227, 238, 0.9);
-  border-radius: 0;
-  color: #142033;
-  background: transparent;
-  box-shadow: none;
-}
-
-.banner-title {
-  margin-bottom: 6px;
-  color: #142033;
-  font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.4px;
-  text-shadow: none;
+  letter-spacing: -0.025em;
+  color: var(--im-text-primary);
+  margin: 0;
+  line-height: 1.25;
 }
 
-.banner-eyebrow {
-  margin: 0 0 6px;
-  color: #1f6f78;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.banner-subtitle {
-  color: #667789;
-  font-size: 13px;
+.dashboard--google .dash-title {
   font-weight: 500;
-  opacity: 1;
+  font-size: 24px;
 }
 
-.banner-decoration {
-  display: none;
+.dash-subtitle {
+  font-size: 12.5px;
+  color: var(--im-text-secondary);
+  margin-top: 4px;
 }
 
-.stats-grid {
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.stat-card {
-  position: relative;
-  min-height: 146px;
-  overflow: hidden;
-  padding: 18px;
-  border: 1px solid rgba(220, 227, 238, 0.95);
-  border-radius: 12px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--metric-color) 5%, #ffffff), #ffffff 47%, #fbfcfe 100%);
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
-}
-
-.stat-card::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  content: '';
-  background: var(--metric-color);
-}
-
-.stat-card::after {
-  position: absolute;
-  right: -24px;
-  bottom: -46px;
-  width: 138px;
-  height: 138px;
-  border: 22px solid color-mix(in srgb, var(--metric-color) 11%, transparent);
-  border-radius: 50%;
-  content: '';
-}
-
-.stat-card-users { --metric-color: #377ee9; }
-.stat-card-roles { --metric-color: #159b68; }
-.stat-card-permissions { --metric-color: #c88720; }
-.stat-card-online { --metric-color: #167f90; }
-
-.stat-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--metric-color) 32%, #dce3ee);
-  box-shadow: 0 14px 30px color-mix(in srgb, var(--metric-color) 13%, rgba(20, 32, 48, 0.1));
-}
-
-.stat-icon,
-.stat-card-roles .stat-icon,
-.stat-card-permissions .stat-icon,
-.stat-card-online .stat-icon {
-  width: 40px;
-  height: 40px;
-  border: 1px solid color-mix(in srgb, var(--metric-color) 20%, transparent);
-  border-radius: 9px;
-  color: var(--metric-color);
-  background: color-mix(in srgb, var(--metric-color) 11%, #ffffff) !important;
-  font-size: 18px;
-}
-
-.stat-value {
-  margin-top: 16px;
-  color: #14243b;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -1px;
-}
-
-.stat-label {
-  position: absolute;
-  top: 28px;
-  left: 70px;
-  color: #4e6178;
-  font-size: 12px;
-  font-weight: 700;
-  opacity: 1;
-}
-
-.stat-trend {
+.google-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 10px;
 }
 
-.trend-text { color: #75859a; opacity: 1; }
-.trend-value.positive { color: #178a58; }
-.trend-value.negative { color: #c9372c; }
-
-.content-grid { gap: 14px; margin-bottom: 20px; }
-
-.content-card {
-  border: 1px solid rgba(220, 227, 238, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 1px 1px rgba(20, 32, 48, 0.03);
+.md-chip {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--im-border-strong);
+  background: #FFFFFF;
+  color: var(--im-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.card-header {
-  padding: 18px 20px 14px;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+.md-chip:hover {
+  background: #F3F7FE;
 }
 
-.card-title,
-.section-title { color: #142033; font-weight: 700; }
-.card-title-icon { color: #1f66d3; }
-.card-content { padding: 14px 20px 18px; }
-.user-avatar { background: #eaf2ff; color: #1f66d3; }
-.username,
-.info-value { color: #142033; }
-.login-time,
-.status-text,
-.info-label { color: #667789; opacity: 1; }
-.status-dot.online { background: #178a58; }
-.action-button { border-radius: 9px; }
+.md-chip.selected {
+  background: #D3E3FD;
+  border-color: transparent;
+  color: #041E49;
+  font-weight: 600;
+}
+
+.dash-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 四列 KPI 矩阵 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dashboard--swiss .kpi-strip {
+  gap: 0;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+}
+
+.kpi-card {
+  padding: 18px 20px;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.dashboard--swiss .kpi-card {
+  border: none;
+  border-right: 1px solid var(--im-border);
+  border-radius: 0;
+}
+
+.dashboard--swiss .kpi-card:last-child {
+  border-right: none;
+}
+
+.dashboard--swiss .kpi-card:hover {
+  background: var(--im-bg-hover);
+}
+
+.dashboard--google .kpi-card {
+  background: #F8FAFD;
+  border-color: #E6ECF2;
+}
+
+.dashboard--google .kpi-card--highlight {
+  background: #EDF4FE;
+  border-color: #D3E3FD;
+}
+
+.dashboard--google .kpi-card:hover {
+  border-color: #A8C7FA;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--im-text-secondary);
+}
+
+.kpi-index {
+  font-family: var(--im-font-mono);
+  font-size: 10.5px;
+  color: var(--im-text-muted);
+}
+
+.kpi-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.kpi-value {
+  font-family: var(--im-font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--im-text-primary);
+}
+
+.dashboard--google .kpi-value {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.kpi-delta-pill {
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--im-radius-pill);
+}
+
+.kpi-delta-pill.positive {
+  background: var(--im-ok-soft);
+  color: var(--im-ok);
+}
+
+.kpi-delta-pill.negative {
+  background: var(--im-danger-soft);
+  color: var(--im-danger);
+}
+
+.kpi-delta-pill.neutral {
+  background: var(--im-bg-subtle);
+  color: var(--im-text-secondary);
+}
+
+.kpi-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-hint {
+  font-size: 11.5px;
+  color: var(--im-text-muted);
+}
+
+/* 主体双栏 */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+.workspace-left,
+.workspace-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel-card {
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-lg);
+  overflow: hidden;
+}
+
+.dashboard--google .panel-card {
+  background: #F8FAFD;
+  border-color: #E6ECF2;
+}
+
+.panel-bar {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  margin: 0;
+}
+
+.panel-tag {
+  font-family: var(--im-font-mono);
+  font-size: 10px;
+  color: var(--im-text-muted);
+}
+
+.panel-link {
+  border: none;
+  background: transparent;
+  color: var(--im-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-link:hover {
+  text-decoration: underline;
+}
+
+/* 近期登录成员 */
+.empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--im-text-muted);
+  background: var(--im-bg-surface);
+}
+
+.user-table-list {
+  padding: 6px 20px 10px;
+  background: var(--im-bg-surface);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--im-border);
+}
+
+.dashboard--swiss .user-row {
+  border-bottom-style: dashed;
+}
+
+.user-row:last-child {
+  border-bottom: none;
+}
+
+.user-row-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.user-badge {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--im-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--im-border-strong);
+  background: var(--im-bg-canvas);
+  color: var(--im-text-primary);
+}
+
+.dashboard--google .user-badge {
+  border: none;
+  border-radius: 50%;
+  color: #FFFFFF;
+}
+
+.user-meta {
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--im-text-primary);
+}
+
+.user-email {
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: var(--im-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-row-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.user-time {
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  color: var(--im-text-secondary);
+}
+
+.user-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--im-ok);
+}
+
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--im-ok);
+}
+
+/* 常用工具四格 */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--im-bg-surface);
+}
+
+.dashboard--google .quick-grid {
+  padding: 14px;
+  gap: 12px;
+  background: transparent;
+}
+
+.quick-tile {
+  padding: 16px 18px;
+  border: none;
+  border-right: 1px solid var(--im-border);
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-tile:nth-child(2n) {
+  border-right: none;
+}
+
+.quick-tile:nth-child(n + 3) {
+  border-bottom: none;
+}
+
+.quick-tile:hover {
+  background: var(--im-bg-hover);
+}
+
+.dashboard--google .quick-tile {
+  border: 1px solid #E6ECF2;
+  border-radius: 14px;
+}
+
+.dashboard--google .quick-tile:hover {
+  border-color: #A8C7FA;
+  background: #FFFFFF;
+}
+
+.quick-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quick-code {
+  font-family: var(--im-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--im-accent);
+}
+
+.quick-icon {
+  font-size: 15px;
+  color: var(--im-text-secondary);
+}
+
+.quick-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+}
+
+.quick-desc {
+  font-size: 12px;
+  color: var(--im-text-secondary);
+}
+
+/* 系统内核规格 */
+.spec-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spec-item {
+  padding: 11px 13px;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-item--full {
+  grid-column: 1 / -1;
+}
+
+.spec-k {
+  font-family: var(--im-font-mono);
+  font-size: 10.5px;
+  color: var(--im-text-muted);
+}
+
+.spec-v {
+  font-family: var(--im-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+}
+
+/* 右下接口与权限直达 */
+.ops-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--im-bg-surface);
+}
+
+.ops-row {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-bottom: 1px solid var(--im-border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ops-row:last-child {
+  border-bottom: none;
+}
+
+.ops-row:hover {
+  background: var(--im-bg-hover);
+}
+
+.ops-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--im-text-primary);
+}
+
+.ops-sub {
+  font-size: 12px;
+  color: var(--im-text-muted);
+  margin-top: 2px;
+}
+
+.ops-arrow {
+  font-family: var(--im-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--im-accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-strip,
+  .quick-grid,
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

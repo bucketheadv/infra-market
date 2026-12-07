@@ -3,7 +3,7 @@
     <!-- 基本信息区域 -->
     <div class="form-section">
       <div class="section-title">
-        <span class="title-icon">📝</span>
+        <span class="title-accent" />
         基本信息
       </div>
       <a-row :gutter="[16, 12]">
@@ -82,17 +82,15 @@
                 @click="!disabled && openCodeEditor()"
               >
                 <template #suffix>
-                  <ThemeButton
+                  <button
                     v-if="!disabled"
-                    variant="secondary"
-                    size="small"
+                    type="button"
+                    class="code-edit-trigger"
                     @click.stop="openCodeEditor"
                   >
-                    <template #icon>
-                      <span>📝</span>
-                    </template>
-                    编辑
-                  </ThemeButton>
+                    <CodeOutlined />
+                    <span>编辑代码</span>
+                  </button>
                 </template>
               </a-input>
             </div>
@@ -113,7 +111,7 @@
     <!-- 配置选项区域 -->
     <div class="form-section">
       <div class="section-title">
-        <span class="title-icon">⚙️</span>
+        <span class="title-accent" />
         配置选项
       </div>
       <a-row :gutter="[16, 12]">
@@ -124,10 +122,7 @@
               :disabled="disabled"
               class="modern-checkbox"
             >
-              <span class="checkbox-label">
-                <span class="checkbox-icon">✅</span>
-                必填
-              </span>
+              <span class="checkbox-label">必填</span>
             </a-checkbox>
           </div>
         </a-col>
@@ -138,10 +133,7 @@
               :disabled="disabled"
               class="modern-checkbox"
             >
-              <span class="checkbox-label">
-                <span class="checkbox-icon">🔄</span>
-                可变更
-              </span>
+              <span class="checkbox-label">可变更</span>
             </a-checkbox>
           </div>
         </a-col>
@@ -165,7 +157,7 @@
     <!-- 下拉选项区域 -->
     <div v-if="param.inputType === 'SELECT' || param.inputType === 'MULTI_SELECT'" class="form-section">
       <div class="section-title">
-        <span class="title-icon">📋</span>
+        <span class="title-accent" />
         下拉选项
       </div>
       <div class="options-container">
@@ -204,10 +196,11 @@
           v-if="!disabled"
           variant="secondary"
           size="small"
+          :icon="PlusOutlined"
           class="add-option-btn"
           @click="handleAddOption"
         >
-          ➕ 添加选项
+          添加选项
         </ThemeButton>
       </div>
     </div>
@@ -215,7 +208,7 @@
     <!-- 描述区域 -->
     <div class="form-section">
       <div class="section-title">
-        <span class="title-icon">📄</span>
+        <span class="title-accent" />
         参数描述
       </div>
       <a-form-item class="form-item-modern">
@@ -244,7 +237,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DeleteOutlined } from '@ant-design/icons-vue'
+import { DeleteOutlined, CodeOutlined, PlusOutlined } from '@ant-design/icons-vue'
 import { INPUT_TYPES, DATA_TYPES, CODE_EDITOR_LANGUAGES, type ApiParam } from '@/api/interface'
 import ThemeButton from '@/components/ThemeButton.vue'
 import CodeEditorModal from '@/components/CodeEditorModal.vue'
@@ -718,18 +711,10 @@ const handleCodeCancel = () => {
 }
 
 .form-section {
-  margin-bottom: 4px;
-  padding: 4px;
+  margin-bottom: 12px;
+  padding: 0;
   background: transparent;
-  border-radius: 0;
   border: none;
-  box-shadow: none;
-  transition: none;
-}
-
-.form-section:hover {
-  box-shadow: none;
-  border-color: transparent;
 }
 
 .form-section:last-child {
@@ -739,21 +724,27 @@ const handleCodeCancel = () => {
 .section-title {
   display: flex;
   align-items: center;
+  gap: 7px;
+  font-family: var(--im-font-display);
   font-size: 12px;
-  font-weight: 600;
-  color: #24292f;
-  margin-bottom: 4px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid #e1e4e8;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--im-border);
 }
 
-.title-icon {
-  margin-right: 3px;
-  font-size: 11px;
+.title-accent {
+  width: 3px;
+  height: 11px;
+  border-radius: var(--im-radius-xs);
+  background: var(--im-accent);
+  flex-shrink: 0;
 }
 
 .form-item-modern {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .form-item-modern :deep(.ant-form-item-explain),
@@ -767,7 +758,7 @@ const handleCodeCancel = () => {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #d86464;
+  color: var(--im-danger);
   font-size: 11px;
   font-weight: 500;
   line-height: 15px;
@@ -781,76 +772,81 @@ const handleCodeCancel = () => {
   place-items: center;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #fff0f0;
-  color: #d86464;
+  background: var(--im-danger-soft);
+  color: var(--im-danger);
   font-size: 9px;
   font-weight: 700;
 }
 
 .form-item-modern :deep(.ant-form-item-has-error .ant-input),
 .form-item-modern :deep(.ant-form-item-has-error .ant-select-selector) {
-  border-color: #e7a3a3 !important;
-  box-shadow: 0 0 0 2px rgba(216, 100, 100, 0.08) !important;
+  border-color: var(--im-danger) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-danger) 14%, transparent) !important;
 }
 
 .form-item-modern :deep(.ant-form-item-label) {
-  font-weight: 500;
-  color: #24292f;
+  font-weight: 600;
+  color: var(--im-text-secondary);
   font-size: 12px;
 }
 
 .form-item-modern :deep(.ant-form-item-label > label) {
   font-size: 12px;
+  color: var(--im-text-secondary);
 }
 
 .form-item-modern :deep(.ant-input) {
-  font-size: 12px;
-  border-radius: 6px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.2s ease;
-  padding: 6px 11px;
+  font-size: 12.5px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
+  color: var(--im-text-primary);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  padding: 5px 10px;
   height: 32px;
 }
 
 .form-item-modern :deep(.ant-input:hover) {
-  border-color: #40a9ff;
+  border-color: var(--im-border-strong);
 }
 
 .form-item-modern :deep(.ant-input:focus) {
-  border-color: #1890ff;
-  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
 }
 
 .form-item-modern :deep(.ant-select-selector) {
-  font-size: 12px;
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: border-color 0.2s ease;
-  padding: 4px 8px;
-  height: 32px;
-  background-color: #fafafa;
+  font-size: 12.5px;
+  border-radius: var(--im-radius-sm) !important;
+  border: 1px solid var(--im-border);
+  background-color: var(--im-bg-surface);
+  transition: border-color 0.16s ease;
+  padding: 0 10px;
+  height: 32px !important;
+  display: flex;
+  align-items: center;
 }
 
 .form-item-modern :deep(.ant-select-selector:hover) {
-  border-color: #40a9ff;
+  border-color: var(--im-border-strong);
 }
 
 .form-item-modern :deep(.ant-select-focused .ant-select-selector) {
-  border-color: #40a9ff;
-  box-shadow: none;
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
   outline: none;
 }
 
 .form-item-modern :deep(.ant-select-selection-item) {
-  font-size: 12px;
-  line-height: 24px;
+  font-size: 12.5px;
+  line-height: 30px;
 }
 
-/* 多选下拉框样式调整 */
+/* 多选下拉框 */
 .form-item-modern :deep(.ant-select-multiple .ant-select-selector) {
   min-height: 32px;
-  height: auto;
-  padding: 2px 11px;
+  height: auto !important;
+  padding: 2px 8px;
 }
 
 .form-item-modern :deep(.ant-select-multiple .ant-select-selection-overflow) {
@@ -867,239 +863,118 @@ const handleCodeCancel = () => {
   font-size: 12px;
 }
 
-.form-item-modern :deep(.ant-checkbox-wrapper) {
-  font-size: 12px;
-}
-
+.form-item-modern :deep(.ant-checkbox-wrapper),
 .form-item-modern :deep(.ant-checkbox-wrapper span) {
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .modern-input,
-.modern-select,
 .modern-textarea {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: border-color 0.2s ease;
-  background-color: #fafafa;
-  font-size: 12px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  background-color: var(--im-bg-surface);
+  color: var(--im-text-primary);
+  font-size: 12.5px;
 }
 
-/* Ant Select renders its own selector: keep the border on that inner element only. */
 .modern-select {
   border: 0 !important;
   border-radius: 0;
   background: transparent;
 }
 
-.modern-input:focus,
-.modern-select:focus,
-.modern-textarea:focus {
-  border-color: #40a9ff;
-  box-shadow: none;
-  outline: none;
+.modern-input {
+  height: 32px;
+  padding: 4px 10px;
 }
 
 .modern-input:hover,
-.modern-select:hover,
 .modern-textarea:hover {
-  border-color: #40a9ff;
+  border-color: var(--im-border-strong);
 }
 
-/* 普通输入框样式 */
-.modern-input {
-  height: 32px;
-  padding: 4px 8px;
-}
-
-.modern-input :deep(.ant-input) {
-  height: 32px;
-  background-color: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 12px;
-  color: #666;
-}
-
-.modern-input :deep(.ant-input):hover {
-  border-color: #40a9ff;
-}
-
-.modern-input :deep(.ant-input):focus {
-  border-color: #40a9ff;
-  box-shadow: none;
+.modern-input:focus,
+.modern-textarea:focus {
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
   outline: none;
 }
 
-/* 专门针对下拉框的样式 */
-.modern-select :deep(.ant-select-selector) {
-  height: 32px !important;
-  background-color: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 6px !important;
-  padding: 4px 8px;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-}
-
-.modern-select :deep(.ant-select-selector:hover) {
-  border-color: #40a9ff;
-}
-
-.modern-select :deep(.ant-select-focused .ant-select-selector) {
-  border-color: #40a9ff;
-  box-shadow: none;
-  outline: none;
-}
-
-.modern-select :deep(.ant-select-selection-item) {
-  font-size: 12px;
-  line-height: 24px;
-  display: flex;
-  align-items: center;
-  height: 100%;
-}
-
-/* 数字输入框样式 - 与主题保持一致 */
+/* 数字输入框 */
 .modern-input-number {
   width: 100%;
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: border-color 0.2s ease;
-  font-size: 12px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  transition: border-color 0.16s ease;
+  font-size: 12.5px;
   height: 32px;
-  background-color: #fafafa;
+  background-color: var(--im-bg-surface);
   display: flex;
   align-items: center;
 }
 
 .modern-input-number:hover {
-  border-color: #40a9ff;
+  border-color: var(--im-border-strong);
 }
 
-.modern-input-number:focus {
-  border-color: #40a9ff;
-  box-shadow: none;
-  outline: none;
+.modern-input-number:focus,
+.modern-input-number.ant-input-number-focused {
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
 }
 
-/* 数字输入框内部样式 */
-.form-item-modern :deep(.modern-input-number .ant-input-number) {
-  width: 100%;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  height: 32px;
-  display: flex;
-  align-items: center;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number .ant-input-number-input) {
-  height: 32px !important;
-  font-size: 12px;
-  border: none;
-  background: transparent;
-  padding: 0 8px !important;
-  color: #666;
-  line-height: 32px !important;
-  box-sizing: border-box;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number .ant-input-number-input::placeholder) {
-  color: #999;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number:hover) {
-  border: none;
-  box-shadow: none;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number-focused) {
-  border: none;
-  box-shadow: none;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number-disabled) {
-  background-color: #f5f5f5;
-  border-color: #d9d9d9;
-  color: #999;
-}
-
-.form-item-modern :deep(.modern-input-number .ant-input-number-disabled .ant-input-number-input) {
-  color: #999;
-  background: transparent;
-}
-
-/* 强制数字输入框文字居中 */
 .modern-input-number :deep(.ant-input-number-input-wrap) {
-  height: 32px !important;
+  height: 30px !important;
   display: flex !important;
   align-items: center !important;
 }
 
 .modern-input-number :deep(.ant-input-number-input) {
-  height: 32px !important;
-  line-height: 32px !important;
-  padding: 0 8px !important;
-  display: flex !important;
-  align-items: center !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  padding: 0 10px !important;
+  font-family: var(--im-font-mono);
+  font-size: 12.5px;
+  color: var(--im-text-primary);
   border: none !important;
   background: transparent !important;
   box-shadow: none !important;
 }
 
-/* 日期选择器样式 */
+/* 日期选择器 */
 .modern-date-picker {
   width: 100%;
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: border-color 0.2s ease;
-  font-size: 12px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  transition: border-color 0.16s ease;
+  font-size: 12.5px;
   height: 32px;
-  background-color: #fafafa;
+  background-color: var(--im-bg-surface);
 }
 
 .modern-date-picker:hover {
-  border-color: #40a9ff;
-}
-
-.modern-date-picker:focus {
-  border-color: #40a9ff;
-  box-shadow: none;
-  outline: none;
+  border-color: var(--im-border-strong);
 }
 
 .modern-date-picker :deep(.ant-picker) {
   width: 100%;
-  height: 32px;
+  height: 30px;
   border: none;
   background: transparent;
   box-shadow: none;
-  padding: 4px 8px;
-}
-
-.modern-date-picker :deep(.ant-picker-input) {
-  height: 24px;
-  font-size: 12px;
+  padding: 0 10px;
 }
 
 .modern-date-picker :deep(.ant-picker-input input) {
-  font-size: 12px;
-  color: #666;
+  font-size: 12.5px;
+  color: var(--im-text-primary);
   background: transparent;
   border: none;
   padding: 0;
 }
 
-.modern-date-picker :deep(.ant-picker-input input::placeholder) {
-  color: #999;
-}
-
+/* 复选框 */
 .checkbox-group {
   display: flex;
   align-items: center;
@@ -1111,53 +986,47 @@ const handleCodeCancel = () => {
 }
 
 .modern-checkbox :deep(.ant-checkbox-inner) {
-  border-radius: 4px;
-  border-color: #d0d7de;
-  transition: all 0.2s ease;
+  border-radius: var(--im-radius-xs);
+  border-color: var(--im-border-strong);
+  transition: all 0.16s ease;
 }
 
 .modern-checkbox :deep(.ant-checkbox-checked .ant-checkbox-inner) {
-  background-color: #0969da;
-  border-color: #0969da;
+  background-color: var(--im-accent);
+  border-color: var(--im-accent);
 }
 
 .checkbox-label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   font-weight: 500;
-  color: #24292f;
-  font-size: 12px;
+  color: var(--im-text-primary);
+  font-size: 12.5px;
 }
 
-.checkbox-icon {
-  margin-right: 6px;
-  font-size: 11px;
-}
-
+/* 下拉选项列表 */
 .options-container {
-  border: 1px solid #e8e8e8;
-  border-radius: 6px;
-  padding: 8px;
-  background: #fafafa;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
+  padding: 10px;
+  background: var(--im-bg-subtle);
   margin-top: 4px;
 }
 
 .option-item {
   display: flex;
   align-items: center;
-  margin-bottom: 6px;
-  padding: 6px;
-  background: #ffffff;
-  border-radius: 6px;
-  border: 1px solid #e8e8e8;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  background: var(--im-bg-surface);
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  transition: border-color 0.15s ease;
 }
 
 .option-item:hover {
-  border-color: #1890ff;
-  box-shadow: 0 2px 4px rgba(24, 144, 255, 0.1);
-  transform: translateY(-1px);
+  border-color: var(--im-border-strong);
 }
 
 .option-item:last-child {
@@ -1165,242 +1034,134 @@ const handleCodeCancel = () => {
 }
 
 .option-number {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: linear-gradient(135deg, #0969da, #1f883d);
-  color: white;
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 600;
-  margin-right: 12px;
+  width: 22px;
+  height: 22px;
+  background: var(--im-bg-subtle);
+  border: 1px solid var(--im-border);
+  color: var(--im-text-secondary);
+  border-radius: var(--im-radius-xs);
+  font-family: var(--im-font-mono);
+  font-size: 11px;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .option-inputs {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   flex: 1;
-  margin-right: 12px;
 }
 
 .option-value-input,
 .option-label-input {
-  border: 1px solid #d9d9d9;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  font-size: 12px;
-  padding: 6px 11px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
+  transition: border-color 0.16s ease;
+  font-size: 12.5px;
+  padding: 4px 10px;
   height: 32px;
-  background: #ffffff;
-}
-
-.option-value-input:focus,
-.option-label-input:focus {
-  border-color: #1890ff;
-  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
-  outline: none;
+  background: var(--im-bg-surface);
 }
 
 .option-value-input:hover,
 .option-label-input:hover {
-  border-color: #40a9ff;
+  border-color: var(--im-border-strong);
+}
+
+.option-value-input:focus,
+.option-label-input:focus {
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent);
+  outline: none;
 }
 
 .option-value-input.error {
-  border-color: #ff4d4f;
-  box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.1);
-}
-
-.option-input {
-  flex: 1;
-  margin-right: 12px;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  font-size: 12px;
-}
-
-.option-input:focus {
-  box-shadow: none;
+  border-color: var(--im-danger);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-danger) 14%, transparent);
 }
 
 .option-remove-btn {
   flex-shrink: 0;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  width: 40px;
-  height: 40px;
+  border-radius: var(--im-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  min-width: 40px;
-  font-size: 16px;
-  display: flex;
+  font-size: 13px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
-  border: none;
-  color: white;
-  box-shadow: 0 3px 6px rgba(255, 82, 82, 0.3), 0 1px 3px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  color: var(--im-text-muted);
   cursor: pointer;
 }
 
-.option-remove-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-  border-radius: 8px;
-}
-
 .option-remove-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  background: linear-gradient(135deg, #ff5252 0%, #f44336 100%);
-  box-shadow: 0 5px 10px rgba(255, 82, 82, 0.4), 0 2px 5px rgba(0, 0, 0, 0.15);
-}
-
-.option-remove-btn:hover::before {
-  opacity: 1;
-}
-
-.option-remove-btn:active {
-  transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 3px 6px rgba(255, 82, 82, 0.3), 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.option-remove-btn :deep(.anticon) {
-  font-size: 16px;
-  font-weight: bold;
-  color: white;
-  z-index: 2;
-  position: relative;
+  background: var(--im-danger-soft);
+  border-color: var(--im-danger);
+  color: var(--im-danger);
 }
 
 .add-option-btn {
   width: 100%;
-  border-radius: 6px;
-  border: 1px dashed #d0d7de;
-  background: transparent;
-  color: #656d76;
-  transition: all 0.2s ease;
+  border-radius: var(--im-radius-sm) !important;
+  border: 1px dashed var(--im-border-strong) !important;
+  background: transparent !important;
+  color: var(--im-text-secondary) !important;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   margin-top: 8px;
   font-size: 12px !important;
-  padding: 8px 12px !important;
-  height: 36px !important;
-  font-weight: 500 !important;
+  height: 32px !important;
+  font-weight: 600 !important;
 }
 
 .add-option-btn:hover {
-  border-color: #0969da;
-  color: #0969da;
-  background: rgba(9, 105, 218, 0.08);
-  transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(9, 105, 218, 0.1);
+  border-color: var(--im-accent) !important;
+  color: var(--im-accent) !important;
+  background: var(--im-accent-soft) !important;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .form-section {
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  
-  .section-title {
-    font-size: 14px;
-    margin-bottom: 12px;
-  }
-  
-  .option-item {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-  
-  .option-number {
-    align-self: flex-start;
-  }
-  
-  .option-input {
-    margin-right: 0;
-    margin-bottom: 8px;
-  }
-}
-
-/* 动画效果 */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.form-section {
-  animation: fadeInUp 0.3s ease-out;
-}
-
-.option-item {
-  animation: fadeInUp 0.2s ease-out;
-}
-
-/* 代码编辑器输入样式 */
+/* ===== 代码编辑器输入与内嵌编辑按钮 ===== */
 .code-editor-input {
   width: 100%;
 }
 
-.code-editor-input :deep(.ant-input) {
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
-}
-
 .code-preview-input {
-  height: 36px;
-  min-height: 36px;
+  height: 32px;
+  min-height: 32px;
   display: flex;
   align-items: center;
-  padding: 0 6px 0 10px;
-  border: 1px solid #dce4ef;
-  border-radius: 6px;
-  background: #ffffff;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-sm);
+  background: var(--im-bg-surface);
   box-shadow: none;
   cursor: pointer;
+  transition: border-color 0.16s ease;
+}
+
+.code-preview-input:hover {
+  border-color: var(--im-border-strong);
 }
 
 .code-preview-input :deep(.ant-input) {
-  height: 34px;
+  height: 30px;
   min-height: 0;
-  padding: 0 7px;
+  padding: 0 6px 0 0;
   margin: 0;
-  border: 0;
+  border: 0 !important;
   border-radius: 0;
-  background-color: transparent;
-  color: #666;
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  background-color: transparent !important;
+  color: var(--im-text-secondary);
+  font-family: var(--im-font-mono);
   font-size: 12px;
   cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-
-.code-preview-input :deep(.ant-input):hover {
-  border-color: #40a9ff;
-}
-
-.code-preview-input :deep(.ant-input):focus {
-  border-color: #40a9ff;
-  box-shadow: none;
-  outline: none;
+  box-shadow: none !important;
 }
 
 .code-preview-input :deep(.ant-input-suffix) {
@@ -1410,11 +1171,38 @@ const handleCodeCancel = () => {
   padding-right: 0;
 }
 
-.code-preview-input :deep(.theme-button) {
-  min-height: 28px;
-  padding: 3px 9px;
-  border-radius: 5px;
-  font-size: 11px;
+.code-edit-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-xs);
+  background: var(--im-bg-subtle);
+  color: var(--im-text-primary);
+  font-family: var(--im-font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
   line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.code-edit-trigger:hover {
+  background: var(--im-accent-soft);
+  border-color: var(--im-accent);
+  color: var(--im-accent);
+}
+
+@media (max-width: 768px) {
+  .option-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .option-inputs {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

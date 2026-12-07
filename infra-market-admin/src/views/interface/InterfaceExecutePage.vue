@@ -2273,41 +2273,41 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 <style scoped>
 .interface-execute-page {
   min-height: 100%;
-  background: #f0f2f5;
+  background: transparent;
   padding: 0;
 }
 
 .form-header {
-  margin-bottom: 8px;
-  padding: 0 12px;
-  margin-top: 16px;
+  margin-bottom: 14px;
+  padding: 0;
+  margin-top: 0;
 }
 
 .header-content {
   display: flex;
   align-items: center;
-  background: #fff;
-  border-radius: 6px;
-  padding: 8px 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  background: var(--im-bg-surface);
+  border-radius: var(--im-radius-lg);
+  padding: 14px 18px;
+  box-shadow: var(--im-shadow-sm);
+  border: 1px solid var(--im-border);
 }
 
 .header-icon {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--primary-color, #1890ff), var(--secondary-color, #40a9ff));
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  background: var(--im-ink-solid);
+  border-radius: var(--im-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
-  box-shadow: 0 2px 6px var(--shadow-color, rgba(24, 144, 255, 0.15));
+  margin-right: 14px;
+  box-shadow: none;
 }
 
 .header-icon :deep(.anticon) {
-  font-size: 18px;
-  color: white;
+  font-size: 17px;
+  color: #ffffff;
 }
 
 .header-text {
@@ -2401,40 +2401,40 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   min-width: 112px;
   min-height: 34px !important;
   padding: 5px 14px !important;
-  border: 1px solid #1f66d3 !important;
-  border-radius: 8px !important;
-  background: #1f66d3 !important;
-  box-shadow: 0 3px 8px rgba(31, 102, 211, .18) !important;
+  border: 1px solid var(--im-ink-solid) !important;
+  border-radius: var(--im-radius-pill) !important;
+  background: var(--im-ink-solid) !important;
+  color: var(--im-ink-solid-text) !important;
+  box-shadow: none !important;
   font-size: 13px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
 .submit-btn:hover {
-  transform: translateY(-1px);
-  border-color: #164fa8 !important;
-  background: #164fa8 !important;
-  box-shadow: 0 5px 12px rgba(31, 102, 211, .24) !important;
+  opacity: 0.9;
+  border-color: var(--im-ink-solid) !important;
+  background: var(--im-ink-solid) !important;
+  box-shadow: none !important;
 }
 
 .cancel-btn {
   min-width: 84px;
   min-height: 34px !important;
   padding: 5px 14px !important;
-  border: 1px solid #cbd9e8 !important;
-  border-radius: 8px !important;
-  background: #ffffff !important;
-  box-shadow: 0 1px 1px rgba(24, 45, 70, .04) !important;
-  color: #435b76 !important;
+  border: 1px solid var(--im-border-strong) !important;
+  border-radius: var(--im-radius-pill) !important;
+  background: var(--im-surface) !important;
+  box-shadow: none !important;
+  color: var(--im-text-2) !important;
   font-size: 13px !important;
-  font-weight: 650 !important;
+  font-weight: 600 !important;
 }
 
 .cancel-btn:hover {
-  transform: translateY(-1px);
-  border-color: #9ab8dd !important;
-  background: #f5f9ff !important;
-  box-shadow: 0 3px 8px rgba(31, 102, 211, .1) !important;
-  color: #1f66d3 !important;
+  border-color: var(--im-accent) !important;
+  background: var(--im-surface-hover) !important;
+  box-shadow: none !important;
+  color: var(--im-accent) !important;
 }
 
 .loading-container {
@@ -2553,56 +2553,50 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .countdown-alert {
-  border-radius: 6px;
-  transition: all 0.3s ease;
+  border-radius: var(--im-radius-sm);
+  transition: all 0.2s ease;
 }
 
 .countdown-alert.ant-alert-info {
-  border: 1px solid #91d5ff;
-  background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+  border: 1px solid color-mix(in srgb, var(--im-info) 30%, transparent);
+  background: var(--im-info-soft);
 }
 
 .countdown-alert.ant-alert-info .ant-alert-message {
-  font-weight: 500;
-  color: #1890ff;
+  font-weight: 600;
+  color: var(--im-info);
 }
 
 .countdown-alert.ant-alert-warning {
-  border: 1px solid #ffd591;
-  background: linear-gradient(135deg, #fff7e6 0%, #fffbe6 100%);
+  border: 1px solid color-mix(in srgb, var(--im-warn) 30%, transparent);
+  background: var(--im-warn-soft);
 }
 
 .countdown-alert.ant-alert-warning .ant-alert-message {
   font-weight: 600;
-  color: #fa8c16;
+  color: var(--im-warn);
 }
 
 .countdown-alert.ant-alert-error {
-  border: 1px solid #ffccc7;
-  background: linear-gradient(135deg, #fff2f0 0%, #fff1f0 100%);
-  animation: pulse 1s infinite;
+  border: 1px solid color-mix(in srgb, var(--im-danger) 35%, transparent);
+  background: var(--im-danger-soft);
 }
 
 .countdown-alert.ant-alert-error .ant-alert-message {
   font-weight: 600;
-  color: #ff4d4f;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-  100% { transform: scale(1); }
+  color: var(--im-danger);
 }
 
 .param-group {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .param-group h4 {
   margin-bottom: 8px;
-  color: #1890ff;
-  font-weight: 600;
-  font-size: 13px;
+  color: var(--im-text-primary);
+  font-family: var(--im-font-display);
+  font-weight: 700;
+  font-size: 12.5px;
 }
 
 .param-row {
@@ -2638,7 +2632,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .help-icon:hover {
-  color: #1890ff;
+  color: var(--im-accent);
 }
 
 .no-params {
@@ -2717,31 +2711,25 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body {
   margin-top: 16px;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 2px solid #1890ff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.15);
+  background: var(--im-surface-2);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  box-shadow: none;
   overflow: hidden;
   position: relative;
 }
 
 .response-body::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #1890ff 0%, #40a9ff 50%, #1890ff 100%);
+  content: none;
 }
 
 .response-body-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 16px 8px 16px;
+  padding: 12px 16px;
   background: transparent;
-  border-bottom: 1px solid rgba(24, 144, 255, 0.1);
+  border-bottom: 1px solid var(--im-border);
   transition: background-color 0.2s ease;
 }
 
@@ -2750,7 +2738,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header.clickable:hover {
-  background: rgba(24, 144, 255, 0.05);
+  background: var(--im-surface-hover);
 }
 
 .response-header-right {
@@ -2795,26 +2783,26 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .readonly-toggle-btn.readonly-active {
-  background: #f0f9ff !important;
-  border-color: #91d5ff !important;
-  color: #1890ff !important;
+  background: var(--im-accent-soft) !important;
+  border-color: var(--im-border) !important;
+  color: var(--im-accent-on) !important;
 }
 
 .readonly-toggle-btn:not(.readonly-active) {
-  background: #fff7e6 !important;
-  border-color: #ffd591 !important;
-  color: #fa8c16 !important;
+  background: var(--im-amber-soft) !important;
+  border-color: var(--im-border) !important;
+  color: var(--im-amber) !important;
 }
 
 .readonly-toggle-btn:hover {
-  transform: translateY(-1px) !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+  opacity: 0.9 !important;
+  box-shadow: none !important;
 }
 
 .response-body-header h4 {
   margin: 0;
-  color: #0050b3;
-  font-size: 15px;
+  color: var(--im-text);
+  font-size: 14px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2822,30 +2810,34 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header h4::before {
-  content: '📄';
-  font-size: 16px;
+  content: '';
+  width: 3px;
+  height: 13px;
+  background: var(--im-accent);
+  border-radius: 1px;
 }
 
 .response-size {
-  font-size: 12px;
-  color: #1890ff;
-  background: rgba(24, 144, 255, 0.1);
-  padding: 4px 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(24, 144, 255, 0.2);
+  font-size: 11.5px;
+  font-family: var(--im-font-mono);
+  color: var(--im-text-2);
+  background: var(--im-surface);
+  padding: 2px 10px;
+  border-radius: var(--im-radius-pill);
+  border: 1px solid var(--im-border);
   font-weight: 500;
 }
 
 .response-body-content {
-  background: #fff;
-  margin: 0 12px 12px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(24, 144, 255, 0.1);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: var(--im-surface);
+  margin: 12px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  box-shadow: none;
 }
 
 .collapse-btn {
-  color: #1890ff !important;
+  color: var(--im-text-2) !important;
   border: none !important;
   box-shadow: none !important;
   padding: 4px !important;
@@ -3658,31 +3650,25 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body-record {
   margin-top: 16px;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 2px solid #1890ff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.15);
+  background: var(--im-surface-2);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  box-shadow: none;
   overflow: hidden;
   position: relative;
 }
 
 .response-body-record::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #1890ff 0%, #40a9ff 50%, #1890ff 100%);
+  content: none;
 }
 
 .response-body-header-record {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 16px 8px 16px;
+  padding: 12px 16px;
   background: transparent;
-  border-bottom: 1px solid rgba(24, 144, 255, 0.1);
+  border-bottom: 1px solid var(--im-border);
   transition: background-color 0.2s ease;
 }
 
@@ -3691,7 +3677,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header-record.clickable:hover {
-  background: rgba(24, 144, 255, 0.05);
+  background: var(--im-surface-hover);
 }
 
 .response-header-right-record {
@@ -3703,8 +3689,8 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body-header-record h4 {
   margin: 0;
-  color: #0050b3;
-  font-size: 14px;
+  color: var(--im-text);
+  font-size: 13.5px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -3712,26 +3698,30 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header-record h4::before {
-  content: '📄';
-  font-size: 15px;
+  content: '';
+  width: 3px;
+  height: 13px;
+  background: var(--im-accent);
+  border-radius: 1px;
 }
 
 .response-size-record {
-  font-size: 12px;
-  color: #1890ff;
-  background: rgba(24, 144, 255, 0.1);
-  padding: 4px 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(24, 144, 255, 0.2);
+  font-size: 11.5px;
+  font-family: var(--im-font-mono);
+  color: var(--im-text-2);
+  background: var(--im-surface);
+  padding: 2px 10px;
+  border-radius: var(--im-radius-pill);
+  border: 1px solid var(--im-border);
   font-weight: 500;
 }
 
 .response-body-content-record {
-  background: #fff;
-  margin: 0 12px 12px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(24, 144, 255, 0.1);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: var(--im-surface);
+  margin: 12px;
+  border-radius: var(--im-radius-sm);
+  border: 1px solid var(--im-border);
+  box-shadow: none;
 }
 
 .collapse-btn-record {
@@ -3795,211 +3785,97 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* 执行结果响应区：采用单层代码面板，去除旧版渐变与高饱和描边。 */
+/* 执行结果响应区：采用单层双主题代码面板 */
 .extracted-value-section,
-.response-body {
-  position: static;
-  overflow: hidden;
-  margin: 12px 0 0;
-  border: 1px solid #dce4ef;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.extracted-value-section {
-  margin-bottom: 12px;
-}
-
-.extracted-value-section::before,
-.response-body::before {
-  display: none;
-}
-
-.extracted-value-header,
-.response-body-header {
-  min-height: 42px;
-  padding: 9px 12px;
-  border-bottom: 1px solid #e8edf4;
-  background: #f8faff;
-}
-
-.response-body-header.clickable:hover {
-  background: #f3f7fc;
-}
-
-.extracted-value-header h4,
-.response-body-header h4 {
-  color: #34445a;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.extracted-value-header h4::before,
-.response-body-header h4::before {
-  display: none;
-}
-
-.response-header-right {
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.response-size {
-  padding: 2px 7px;
-  border: 1px solid #dce4ef;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #718198;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.response-body-content,
-.extracted-value-content {
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.response-body-content :deep(.code-editor-container),
-.extracted-value-content :deep(.code-editor-container) {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.response-body-content :deep(.code-editor-container:hover),
-.response-body-content :deep(.code-editor-container:focus-within),
-.extracted-value-content :deep(.code-editor-container:hover),
-.extracted-value-content :deep(.code-editor-container:focus-within) {
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.response-body .action-buttons,
-.extracted-value-section .action-buttons {
-  gap: 6px;
-}
-
-.response-body .readonly-toggle-btn,
-.response-body .copy-btn,
-.extracted-value-section .readonly-toggle-btn,
-.extracted-value-section .copy-btn {
-  min-width: auto !important;
-  height: 28px !important;
-  padding: 3px 8px !important;
-  border-radius: 5px !important;
-  font-size: 11px !important;
-  line-height: 1 !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-.response-body .readonly-toggle-btn.readonly-active,
-.extracted-value-section .readonly-toggle-btn.readonly-active {
-  border-color: #b8d5f5 !important;
-  background: #f5f9ff !important;
-  color: var(--primary-color, #397ed7) !important;
-}
-
-.response-body .readonly-toggle-btn:not(.readonly-active),
-.extracted-value-section .readonly-toggle-btn:not(.readonly-active) {
-  border-color: #dce4ef !important;
-  background: #ffffff !important;
-  color: #53657d !important;
-}
-
-.response-body .copy-btn,
-.extracted-value-section .copy-btn {
-  border-color: #dce4ef !important;
-  background: #ffffff !important;
-  color: #53657d !important;
-}
-
-.response-body .copy-btn:hover,
-.extracted-value-section .copy-btn:hover,
-.response-body .readonly-toggle-btn:hover,
-.extracted-value-section .readonly-toggle-btn:hover {
-  border-color: #b8d5f5 !important;
-  background: #f5f9ff !important;
-  color: var(--primary-color, #397ed7) !important;
-}
-
-/* 执行页的记录详情弹窗沿用同一响应面板规范。 */
+.response-body,
 .record-detail-modal .extracted-value-section-record,
 .record-detail-modal .response-body-record {
   position: static;
   overflow: hidden;
   margin: 12px 0 0;
-  border: 1px solid #dce4ef;
-  border-radius: 8px;
-  background: #ffffff;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  background: var(--im-bg-surface);
   box-shadow: none;
 }
 
+.extracted-value-section,
 .record-detail-modal .extracted-value-section-record {
   margin-bottom: 12px;
 }
 
+.extracted-value-section::before,
+.response-body::before,
 .record-detail-modal .extracted-value-section-record::before,
 .record-detail-modal .response-body-record::before {
   display: none;
 }
 
+.extracted-value-header,
+.response-body-header,
 .record-detail-modal .extracted-value-header-record,
 .record-detail-modal .response-body-header-record {
-  min-height: 42px;
-  padding: 9px 12px;
-  border-bottom: 1px solid #e8edf4;
-  background: #f8faff;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-subtle);
 }
 
+.response-body-header.clickable:hover,
 .record-detail-modal .response-body-header-record.clickable:hover {
-  background: #f3f7fc;
+  background: var(--im-bg-hover);
 }
 
+.extracted-value-header h4,
+.response-body-header h4,
 .record-detail-modal .extracted-value-header-record h4,
 .record-detail-modal .response-body-header-record h4 {
-  color: #34445a;
+  color: var(--im-text-primary);
+  font-family: var(--im-font-display);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
+.extracted-value-header h4::before,
+.response-body-header h4::before,
 .record-detail-modal .extracted-value-header-record h4::before,
 .record-detail-modal .response-body-header-record h4::before {
   display: none;
 }
 
+.response-header-right,
 .record-detail-modal .response-header-right-record {
   gap: 8px;
+  flex-wrap: wrap;
 }
 
+.response-size,
 .record-detail-modal .value-path-badge,
 .record-detail-modal .response-size-record {
-  padding: 2px 7px;
-  border: 1px solid #dce4ef;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #718198;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  padding: 2px 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-xs);
+  background: var(--im-bg-surface);
+  color: var(--im-text-secondary);
+  font-family: var(--im-font-mono);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
+.response-body-content,
+.extracted-value-content,
 .record-detail-modal .extracted-value-content-record,
 .record-detail-modal .response-body-content-record {
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: #ffffff;
+  background: var(--im-bg-surface);
   box-shadow: none;
 }
 
+.response-body-content :deep(.code-editor-container),
+.extracted-value-content :deep(.code-editor-container),
 .record-detail-modal .extracted-value-content-record :deep(.code-editor-container),
 .record-detail-modal .response-body-content-record :deep(.code-editor-container) {
   border: 0;
@@ -4007,54 +3883,119 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   box-shadow: none;
 }
 
-.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:hover),
-.record-detail-modal .extracted-value-content-record :deep(.code-editor-container:focus-within),
-.record-detail-modal .response-body-content-record :deep(.code-editor-container:hover),
-.record-detail-modal .response-body-content-record :deep(.code-editor-container:focus-within) {
-  border-color: transparent;
-  box-shadow: none;
-}
-
+.response-body .action-buttons,
+.extracted-value-section .action-buttons,
 .record-detail-modal .action-buttons {
   gap: 6px;
 }
 
+.response-body .readonly-toggle-btn,
+.response-body .copy-btn,
+.extracted-value-section .readonly-toggle-btn,
+.extracted-value-section .copy-btn,
 .record-detail-modal .readonly-toggle-btn,
 .record-detail-modal .copy-btn {
   min-width: auto !important;
-  height: 28px !important;
-  padding: 3px 8px !important;
-  border-radius: 5px !important;
-  font-size: 11px !important;
+  height: 26px !important;
+  padding: 2px 9px !important;
+  border-radius: var(--im-radius-xs) !important;
+  font-size: 11.5px !important;
   line-height: 1 !important;
   box-shadow: none !important;
   transform: none !important;
 }
 
+.response-body .readonly-toggle-btn.readonly-active,
+.extracted-value-section .readonly-toggle-btn.readonly-active,
 .record-detail-modal .readonly-toggle-btn.readonly-active {
-  border-color: #b8d5f5 !important;
-  background: #f5f9ff !important;
-  color: var(--primary-color, #397ed7) !important;
+  border-color: var(--im-accent) !important;
+  background: var(--im-accent-soft) !important;
+  color: var(--im-accent) !important;
 }
 
+.response-body .readonly-toggle-btn:not(.readonly-active),
+.extracted-value-section .readonly-toggle-btn:not(.readonly-active),
+.response-body .copy-btn,
+.extracted-value-section .copy-btn,
 .record-detail-modal .readonly-toggle-btn:not(.readonly-active),
 .record-detail-modal .copy-btn {
-  border-color: #dce4ef !important;
-  background: #ffffff !important;
-  color: #53657d !important;
+  border-color: var(--im-border) !important;
+  background: var(--im-bg-surface) !important;
+  color: var(--im-text-secondary) !important;
 }
 
+.response-body .copy-btn:hover,
+.extracted-value-section .copy-btn:hover,
+.response-body .readonly-toggle-btn:hover,
+.extracted-value-section .readonly-toggle-btn:hover,
 .record-detail-modal .copy-btn:hover,
 .record-detail-modal .readonly-toggle-btn:hover {
-  border-color: #b8d5f5 !important;
-  background: #f5f9ff !important;
-  color: var(--primary-color, #397ed7) !important;
+  border-color: var(--im-accent) !important;
+  background: var(--im-accent-soft) !important;
+  color: var(--im-accent) !important;
 }
 </style>
 
 <style scoped>
-/* Interface metadata is a set of facts, not a spreadsheet.  Render it as a
- * responsive definition-card grid so long URLs and descriptions have room. */
+/* 双主题统一覆盖层（Swiss / Google Material 3） */
+:global(:root[data-theme='google']) .header-content {
+  background: var(--im-bg-subtle);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:global(:root[data-theme='google']) .header-icon {
+  background: var(--im-accent-soft);
+  border-radius: var(--im-radius-md);
+}
+
+:global(:root[data-theme='google']) .header-icon :deep(.anticon) {
+  color: var(--im-accent);
+}
+
+.header-title {
+  font-family: var(--im-font-display);
+  color: var(--im-text-primary);
+}
+
+.header-subtitle {
+  color: var(--im-text-secondary);
+}
+
+.info-card {
+  margin: 0 0 16px 0;
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-lg);
+  box-shadow: var(--im-shadow-sm);
+}
+
+.card-title {
+  color: var(--im-text-primary);
+  font-family: var(--im-font-display);
+}
+
+.main-tabs :deep(.ant-tabs-nav) {
+  background: var(--im-bg-surface);
+  border-radius: var(--im-radius-md);
+  border: 1px solid var(--im-border);
+  box-shadow: none;
+}
+
+.main-tabs :deep(.ant-tabs-tab) {
+  color: var(--im-text-secondary);
+}
+
+.main-tabs :deep(.ant-tabs-tab:hover),
+.main-tabs :deep(.ant-tabs-tab-active) {
+  color: var(--im-accent);
+  background: var(--im-accent-soft);
+}
+
+.main-tabs :deep(.ant-tabs-ink-bar) {
+  background: var(--im-accent);
+}
+
 .interface-info {
   padding: 4px 0 0;
 }
@@ -4065,20 +4006,20 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   gap: 0;
   margin: 0;
   overflow: hidden;
-  border: 1px solid #dce5ef;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  background: var(--im-bg-surface);
 }
 
 .interface-info-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 48px;
-  padding: 7px 12px;
-  border-right: 1px solid #e5ebf2;
-  border-bottom: 1px solid #e5ebf2;
-  background: #fff;
+  min-height: 46px;
+  padding: 7px 14px;
+  border-right: 1px solid var(--im-border);
+  border-bottom: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
   box-shadow: none;
 }
 
@@ -4090,44 +4031,44 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .interface-info-item dt {
   flex: 0 0 84px;
   margin: 0;
-  color: #718299;
-  font-size: 11px;
+  color: var(--im-text-muted);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: .05em;
+  letter-spacing: 0.04em;
 }
 
 .interface-info-item dd {
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: #263950;
+  color: var(--im-text-primary);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .interface-info-item .info-value {
-  color: #1c2e45;
+  color: var(--im-text-primary);
   font-size: 14px;
 }
 
 .interface-info-grid :deep(.ant-tag) {
   margin: 0;
   padding: 2px 8px;
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: var(--im-radius-pill);
+  font-weight: 600;
 }
 
 .interface-info-grid .url-text {
   display: block;
   max-width: 100%;
   overflow-x: auto;
-  padding: 3px 6px;
-  border: 0;
-  border-radius: 4px;
-  background: #f5f8fc;
-  color: #246ac6;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  padding: 4px 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-xs);
+  background: var(--im-bg-subtle);
+  color: var(--im-info);
+  font-family: var(--im-font-mono);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -4136,34 +4077,37 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .interface-info-grid .description-text,
 .interface-info-grid .time-text {
-  color: #53677f;
+  color: var(--im-text-secondary);
   font-weight: 500;
 }
 
 .interface-info-grid .value-path-text {
   display: inline-block;
-  padding: 3px 7px;
-  border: 1px solid #f0d6a9;
-  border-radius: 6px;
-  background: #fff9ed;
-  color: #a05d0f;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--im-warn) 28%, transparent);
+  border-radius: var(--im-radius-xs);
+  background: var(--im-warn-soft);
+  color: var(--im-warn);
+  font-family: var(--im-font-mono);
   font-size: 12px;
 }
 
-/* Keep the free-text field visibly editable; it is intentionally separate
- * from code panels and therefore needs its own surface treatment. */
+.timeout-text {
+  color: var(--im-accent);
+  font-family: var(--im-font-mono);
+}
+
 .remark-control :deep(textarea.ant-input),
 :deep(textarea.remark-textarea),
 .remark-textarea :deep(textarea.ant-input) {
   display: block;
   min-height: 58px !important;
   padding: 8px 0 28px !important;
-  border: 1px solid #b8c9dc !important;
-  border-radius: 7px !important;
-  background: #ffffff !important;
+  border: 1px solid var(--im-border) !important;
+  border-radius: var(--im-radius-sm) !important;
+  background: var(--im-bg-surface) !important;
   box-shadow: none !important;
-  color: #263950;
+  color: var(--im-text-primary);
   line-height: 1.5;
 }
 
@@ -4172,9 +4116,9 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .remark-control :deep(.ant-input-textarea-affix-wrapper) {
   display: block;
   overflow: hidden;
-  border: 1px solid #b8c9dc !important;
-  border-radius: 7px !important;
-  background: #ffffff !important;
+  border: 1px solid var(--im-border) !important;
+  border-radius: var(--im-radius-sm) !important;
+  background: var(--im-bg-surface) !important;
   box-shadow: none !important;
 }
 
@@ -4183,87 +4127,74 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border-radius: 0 !important;
   min-height: 66px !important;
   padding: 10px 12px 28px !important;
-  background: #ffffff !important;
+  background: var(--im-bg-surface) !important;
   box-shadow: none !important;
 }
 
-/* `show-count` may place the supplied class on either the wrapper or the
- * textarea depending on the component runtime. Target the actual editable
- * node from the stable wrapper and move both placeholder and typed text. */
 .remark-control :deep(textarea) {
   padding-top: 6px !important;
   padding-left: 0 !important;
   text-indent: 6px !important;
 }
 
-.remark-control :deep(textarea::placeholder) {
-  opacity: 1;
-}
-
 .remark-control :deep(.ant-input-textarea-show-count::after) {
   right: 12px;
   bottom: 7px;
-  color: #8190a3;
+  color: var(--im-text-muted);
   font-size: 12px;
 }
 
 .remark-control :deep(.ant-input-textarea:hover),
 .remark-control :deep(.ant-input-textarea-show-count:hover),
-.remark-control :deep(.ant-input-textarea-affix-wrapper:hover) {
-  border-color: #8fb5df !important;
+.remark-control :deep(.ant-input-textarea-affix-wrapper:hover),
+.remark-control :deep(textarea.ant-input:hover) {
+  border-color: var(--im-border-strong) !important;
 }
 
 .remark-control :deep(.ant-input-textarea:focus-within),
 .remark-control :deep(.ant-input-textarea-show-count:focus-within),
-.remark-control :deep(.ant-input-textarea-affix-wrapper:focus-within) {
-  border-color: #2c70c9 !important;
-  box-shadow: 0 0 0 2px rgba(44, 112, 201, .1) !important;
-}
-
-.remark-control :deep(textarea.ant-input:hover),
-:deep(textarea.remark-textarea:hover),
-.remark-textarea :deep(textarea.ant-input:hover) {
-  border-color: #8fb5df !important;
-}
-
-.remark-control :deep(textarea.ant-input:focus),
-:deep(textarea.remark-textarea:focus),
-.remark-textarea :deep(textarea.ant-input:focus) {
-  border-color: #2c70c9 !important;
-  box-shadow: 0 0 0 2px rgba(44, 112, 201, .1) !important;
+.remark-control :deep(.ant-input-textarea-affix-wrapper:focus-within),
+.remark-control :deep(textarea.ant-input:focus) {
+  border-color: var(--im-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--im-accent) 14%, transparent) !important;
 }
 
 .execution-records-table :deep(.ant-table-container) {
-  border: 1px solid #e1e8f1;
-  border-radius: 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
   overflow: hidden;
 }
 
 .execution-records-table :deep(.ant-table-thead > tr > th) {
-  padding: 5px 8px;
-  color: #6a7b91;
-  background: #f7f9fc;
-  font-size: 11px;
+  padding: 7px 10px;
+  color: var(--im-text-secondary);
+  background: var(--im-bg-subtle);
+  font-size: 11.5px;
   line-height: 16px;
 }
 
 .execution-records-table :deep(.ant-table-tbody > tr > td) {
-  padding: 4px 8px;
-  color: #30435b;
-  font-size: 12px;
-  line-height: 16px;
+  padding: 6px 10px;
+  color: var(--im-text-primary);
+  font-size: 12.5px;
+  line-height: 18px;
 }
 
 .execution-records-table :deep(.ant-table-tbody > tr .ant-tag) {
   min-height: 18px;
-  padding: 0 6px;
-  border-radius: 999px;
+  padding: 0 7px;
+  border-radius: var(--im-radius-pill);
   font-size: 11px;
   line-height: 16px;
 }
 
 .execution-records-table :deep(.ant-pagination) {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+}
+
+.response-headers-table {
+  font-family: var(--im-font-mono);
+  color: var(--im-text-secondary);
 }
 
 .response-headers-table th,
@@ -4275,12 +4206,12 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   line-height: 18px;
 }
 
-/* Use the same concise record summary language as the records workspace. */
 .record-detail-modal .record-modal-title {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #1c2e45;
+  color: var(--im-text-primary);
+  font-family: var(--im-font-display);
   font-size: 16px;
   font-weight: 700;
 }
@@ -4290,50 +4221,50 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   width: 28px;
   height: 28px;
   place-items: center;
-  border-radius: 7px;
-  background: #eaf2ff;
-  color: #1f66d3;
-  font-size: 15px;
+  border-radius: var(--im-radius-sm);
+  background: var(--im-accent-soft);
+  color: var(--im-accent);
+  font-size: 14px;
 }
 
 .record-detail-modal .record-summary-table {
   overflow: hidden;
-  border: 1px solid #dce5ef;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #263950;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+  background: var(--im-bg-surface);
+  color: var(--im-text-primary);
 }
 
 .record-detail-modal .record-summary-table th,
 .record-detail-modal .record-summary-table td {
-  height: 44px;
-  padding: 10px 13px;
-  border-bottom: 1px solid #e8edf4;
-  font-size: 13px;
+  height: 42px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--im-border);
+  font-size: 12.5px;
 }
 
 .record-detail-modal .record-summary-table th {
   width: 14%;
-  background: #f7f9fc;
-  color: #718299;
+  background: var(--im-bg-subtle);
+  color: var(--im-text-secondary);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .record-detail-modal .record-summary-table td {
-  color: #263950;
+  color: var(--im-text-primary);
   font-weight: 600;
 }
 
 .record-detail-modal .record-summary-table th:not(:first-child) {
-  border-left: 1px solid #e8edf4;
+  border-left: 1px solid var(--im-border);
 }
 
 .record-detail-modal .record-summary-table :deep(.ant-tag) {
   min-width: 48px;
   margin: 0;
   padding-inline: 8px;
-  border-radius: 999px;
+  border-radius: var(--im-radius-pill);
   text-align: center;
 }
 

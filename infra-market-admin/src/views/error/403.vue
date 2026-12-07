@@ -1,17 +1,18 @@
 <template>
-  <div class="error-page">
-    <div class="error-content">
+  <main class="error-page">
+    <section class="error-card">
+      <div class="error-code">403</div>
       <div class="error-icon">
         <ExclamationCircleOutlined />
       </div>
-      <h1 class="error-title">403</h1>
-      <p class="error-message">抱歉，您没有权限访问此页面</p>
+      <h1 class="error-title">访问受限</h1>
+      <p class="error-message">抱歉，当前账户尚未分配此页面的访问权限，请联系管理员授权。</p>
       <div class="error-actions">
-        <a-button type="primary" @click="goBack">返回上一页</a-button>
-        <a-button @click="goHome">返回首页</a-button>
+        <a-button type="primary" @click="goHome">返回工作台首页</a-button>
+        <a-button @click="goBack">返回上一页</a-button>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </template>
 
 <script setup lang="ts">
@@ -31,43 +32,56 @@ const goHome = () => {
 
 <style scoped>
 .error-page {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background-color: #f5f5f5;
+  padding: 24px;
+  background: var(--im-bg-outer);
 }
 
-.error-content {
+.error-card {
+  width: min(100%, 440px);
+  padding: 40px 36px;
   text-align: center;
-  padding: 48px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border-strong);
+  border-radius: var(--im-radius-lg);
+}
+
+.error-code {
+  font-family: var(--im-font-mono);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--im-danger);
+  margin-bottom: 12px;
 }
 
 .error-icon {
-  font-size: 64px;
-  color: #ff4d4f;
-  margin-bottom: 24px;
+  font-size: 26px;
+  color: var(--im-danger);
+  margin-bottom: 12px;
 }
 
 .error-title {
-  font-size: 72px;
-  font-weight: bold;
-  color: #ff4d4f;
-  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--im-text-primary);
+  margin-bottom: 8px;
 }
 
 .error-message {
-  font-size: 18px;
-  color: #666;
-  margin: 0 0 32px 0;
+  font-size: 13.5px;
+  color: var(--im-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 28px;
 }
 
 .error-actions {
   display: flex;
-  gap: 16px;
   justify-content: center;
+  gap: 12px;
 }
 </style>

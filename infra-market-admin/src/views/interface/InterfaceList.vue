@@ -16,14 +16,15 @@
           @click="handleExecute(item)"
         >
           <div class="recommend-item-header">
-            <a-tag :color="getMethodColor(item.method)" style="margin-right: 8px;">
+            <a-tag :color="getMethodColor(item.method)" class="recommend-method-tag">
               {{ item.method }}
             </a-tag>
             <span class="recommend-item-name">{{ item.name }}</span>
-            <a-tag 
+            <a-tag
               v-if="item.environment"
               :color="item.environment === 'PRODUCTION' ? 'red' : 'blue'"
-              style="margin-left: 8px; font-size: 11px;"
+              class="recommend-env-tag"
+              :class="item.environment === 'PRODUCTION' ? 'is-prod' : 'is-test'"
             >
               {{ getTagLabel(item.environment) }}
             </a-tag>
@@ -62,13 +63,13 @@
                 <template #option="{ label, environment }">
                   <div class="interface-option">
                     <span class="interface-option-name">{{ label }}</span>
-                    <a-tag 
+                    <a-tag
                       v-if="environment"
                       :color="environment === 'PRODUCTION' ? 'red' : 'blue'"
                       size="small"
                       class="interface-option-env-tag"
                     >
-                      {{ environment === 'PRODUCTION' ? '🚨 正式' : '🧪 测试' }}
+                      {{ environment === 'PRODUCTION' ? '正式' : '测试' }}
                     </a-tag>
                   </div>
                 </template>
@@ -122,9 +123,6 @@
                   :key="tag.value"
                   :value="tag.value"
                 >
-                  <span style="margin-right: 6px;">
-                    {{ tag.value === 'PRODUCTION' ? '🚨' : '🧪' }}
-                  </span>
                   {{ tag.label }}
                 </a-select-option>
               </a-select>
@@ -175,19 +173,10 @@
             </a-tag>
           </template>
           <template v-else-if="column.key === 'environment'">
-            <a-tag 
+            <a-tag
               :color="record.environment === 'PRODUCTION' ? 'red' : 'blue'"
-              :style="{
-                fontWeight: '600',
-                fontSize: '12px',
-                padding: '2px 8px',
-                borderRadius: '4px',
-                border: record.environment === 'PRODUCTION' ? '1px solid #ff4d4f' : '1px solid #1890ff'
-              }"
+              class="env-status-tag"
             >
-              <span style="margin-right: 4px;">
-                {{ record.environment === 'PRODUCTION' ? '🚨' : '🧪' }}
-              </span>
               {{ getTagLabel(record.environment) }}
             </a-tag>
           </template>
@@ -357,17 +346,8 @@ const columns = [
       const isProduction = record.environment === 'PRODUCTION'
       return h('a-tag', {
         color: isProduction ? 'red' : 'blue',
-        style: {
-          fontWeight: '600',
-          fontSize: '12px',
-          padding: '2px 8px',
-          borderRadius: '4px',
-          border: isProduction ? '1px solid #ff4d4f' : '1px solid #1890ff'
-        }
-      }, [
-        h('span', { style: 'margin-right: 4px;' }, isProduction ? '🚨' : '🧪'),
-        tagInfo?.label || record.environment
-      ])
+        class: 'env-status-tag'
+      }, tagInfo?.label || record.environment)
     }
   },
   {
@@ -538,7 +518,7 @@ const handleSearchInterfaceName = async (searchText: string) => {
       size: 10
     })
     interfaceNameOptions.value = response.data?.records?.map((item: ApiInterface) => {
-      const envTag = item.environment === 'PRODUCTION' ? '🚨正式' : '🧪测试'
+      const envTag = item.environment === 'PRODUCTION' ? '正式' : '测试'
       // value 使用格式: "接口名称 [环境 #ID]" 确保唯一且用户友好
       const displayValue = `${item.name} [${envTag} #${item.id}]`
       return {
@@ -632,35 +612,61 @@ onMounted(() => {
 <style scoped>
 .interface-list {
   min-height: 100%;
-  background: #f0f2f5;
-  padding: 24px;
+  background: transparent;
+  padding: 0;
 }
 
-/* 推荐卡片样式 */
+/* ===== 您可能想要找（双主题适配） ===== */
 .recommend-card {
   margin-bottom: 16px;
-  border-radius: 10px;
+  border-radius: var(--im-radius-lg);
+  box-shadow: var(--im-shadow-sm);
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
+}
+
+:global(:root[data-theme='google']) .recommend-card {
+  background: var(--im-bg-subtle);
+  border-color: transparent;
   box-shadow: none;
-  background: color-mix(in srgb, var(--primary-color) 4%, white);
-  border: 1px solid color-mix(in srgb, var(--primary-color) 24%, #dfe7f2);
 }
 
 .recommend-card :deep(.ant-card-head) {
-  border-bottom: 1px solid color-mix(in srgb, var(--primary-color) 14%, #dfe7f2);
+  min-height: 44px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--im-border);
   background: transparent;
 }
 
+.recommend-card :deep(.ant-card-head-title) {
+  padding: 11px 0;
+}
+
+.recommend-card :deep(.ant-card-body) {
+  padding: 14px 18px 16px;
+}
+
 .recommend-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  font-weight: 600;
-  font-size: 16px;
-  color: #34445a;
+  gap: 8px;
+  font-family: var(--im-font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  color: var(--im-text-primary);
 }
 
 .recommend-title-icon {
-  margin-right: 8px;
-  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--im-radius-xs);
+  background: var(--im-accent-soft);
+  color: var(--im-accent);
+  font-size: 12px;
 }
 
 .recommend-content {
@@ -670,18 +676,30 @@ onMounted(() => {
 }
 
 .recommend-item {
-  padding: 12px;
-  border-radius: 7px;
-  background: white;
-  border: 1px solid #e5ebf3;
+  position: relative;
+  padding: 14px 16px;
+  border-radius: var(--im-radius-md);
+  background: var(--im-bg-surface);
+  border: 1px solid var(--im-border);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .recommend-item:hover {
-  border-color: var(--accent-color);
-  box-shadow: 0 6px 14px rgba(45, 78, 124, 0.08);
-  transform: none;
+  border-color: var(--im-text-primary);
+  background: var(--im-bg-hover);
+  box-shadow: var(--im-shadow-sm);
+}
+
+:global(:root[data-theme='google']) .recommend-item {
+  border-color: var(--im-border);
+  background: var(--im-bg-surface);
+}
+
+:global(:root[data-theme='google']) .recommend-item:hover {
+  border-color: var(--im-accent);
+  background: var(--im-bg-surface);
+  box-shadow: 0 2px 10px rgba(11, 87, 208, 0.08);
 }
 
 .recommend-item-header {
@@ -692,10 +710,23 @@ onMounted(() => {
   min-width: 0;
 }
 
+.recommend-method-tag {
+  margin-inline-end: 0 !important;
+  font-family: var(--im-font-mono);
+  font-size: 10.5px !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: var(--im-radius-xs) !important;
+  padding: 1px 7px !important;
+  line-height: 18px !important;
+  flex-shrink: 0;
+}
+
 .recommend-item-name {
+  font-family: var(--im-font-display);
   font-weight: 600;
-  color: #333;
-  font-size: 14px;
+  color: var(--im-text-primary);
+  font-size: 13.5px;
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -703,9 +734,41 @@ onMounted(() => {
   white-space: nowrap;
 }
 
+.recommend-env-tag {
+  margin-inline-end: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  border-radius: var(--im-radius-pill) !important;
+  padding: 1px 8px !important;
+  line-height: 18px !important;
+  flex-shrink: 0;
+  border-width: 1px !important;
+}
+
+.recommend-env-tag.is-prod {
+  background: var(--im-danger-soft) !important;
+  border-color: transparent !important;
+  color: var(--im-danger) !important;
+}
+
+.recommend-env-tag.is-test {
+  background: var(--im-info-soft) !important;
+  border-color: transparent !important;
+  color: var(--im-info) !important;
+}
+
+:global(:root[data-theme='swiss']) .recommend-env-tag.is-prod {
+  border-color: color-mix(in srgb, var(--im-danger) 28%, transparent) !important;
+}
+
+:global(:root[data-theme='swiss']) .recommend-env-tag.is-test {
+  border-color: color-mix(in srgb, var(--im-info) 25%, transparent) !important;
+}
+
 .recommend-item-url {
-  font-size: 12px;
-  color: #666;
+  font-family: var(--im-font-mono);
+  font-size: 11.5px;
+  color: var(--im-text-secondary);
   margin-bottom: 4px;
   min-width: 0;
   overflow: hidden;
@@ -715,15 +778,11 @@ onMounted(() => {
 
 .recommend-item-desc {
   font-size: 12px;
-  color: #999;
+  color: var(--im-text-muted);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.recommend-item-header :deep(.ant-tag) {
-  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
@@ -732,131 +791,124 @@ onMounted(() => {
   }
 }
 
+/* ===== 搜索表单 ===== */
 .search-form {
   margin-bottom: 16px;
-  padding: 16px;
-  background: #fafafa;
-  border-radius: 6px;
+  padding: 16px 18px 2px;
+  background: var(--im-bg-subtle);
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
+}
+
+:global(:root[data-theme='google']) .search-form {
+  border-color: transparent;
 }
 
 .search-form .ant-form-item {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-/* 表格样式优化 */
+/* ===== 表格样式（双主题对齐） ===== */
 .interface-table {
-  border-radius: 8px;
+  border: 1px solid var(--im-border);
+  border-radius: var(--im-radius-md);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
 }
 
 .interface-table :deep(.ant-table-container) {
-  border-radius: 8px;
+  border-radius: var(--im-radius-md);
   overflow: hidden;
 }
 
 .interface-table :deep(.ant-table) {
-  border-radius: 8px;
+  border-radius: var(--im-radius-md);
   table-layout: fixed;
+  background: var(--im-bg-surface);
 }
 
 .interface-table :deep(.ant-table-thead > tr > th) {
-  background: #ffffff;
-  border-bottom: 1px solid #e8e8e8;
-  font-weight: 500;
-  color: #333333;
-  padding: 12px 8px;
-  font-size: 13px;
+  background: var(--im-bg-subtle);
+  border-bottom: 1px solid var(--im-border);
+  font-weight: 600;
+  color: var(--im-text-secondary);
+  padding: 11px 8px;
+  font-size: 12px;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.interface-table :deep(.ant-table-thead > tr > th:first-child) {
-  border-top-left-radius: 8px;
-}
-
-.interface-table :deep(.ant-table-thead > tr > th:last-child) {
-  border-top-right-radius: 8px;
-}
-
 .interface-table :deep(.ant-table-tbody > tr > td) {
-  padding: 12px 8px;
-  border-bottom: 1px solid #f0f0f0;
-  transition: all 0.3s ease;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--im-border);
+  transition: background-color 0.15s ease;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
   min-width: 0;
-}
-
-.interface-table :deep(.ant-table-tbody > tr > td) {
-  text-align: center;
+  color: var(--im-text-primary);
 }
 
 .interface-table :deep(.ant-table-tbody > tr > td .action-buttons) {
   text-align: center;
 }
 
-/* 生产环境行特殊样式 */
+/* 生产环境行标记 */
 .interface-table :deep(.ant-table-tbody > tr.production-row) {
-  background: #ffffff;
-  border-left: 3px solid #ff4d4f;
+  background: var(--im-bg-surface);
 }
 
-.interface-table :deep(.ant-table-tbody > tr.production-row:hover) {
-  background: #fff8f7 !important;
+.interface-table :deep(.ant-table-tbody > tr.production-row > td:first-child) {
+  box-shadow: inset 3px 0 0 var(--im-danger);
 }
 
-.interface-table :deep(.ant-table-tbody > tr.production-row > td) {
-  border-bottom: 1px solid #edf1f6;
+.interface-table :deep(.ant-table-tbody > tr.production-row:hover > td) {
+  background: color-mix(in srgb, var(--im-danger-soft) 50%, var(--im-bg-surface)) !important;
 }
 
-/* 环境标签特殊样式 */
+/* 表格内标签统一 */
 .interface-table :deep(.ant-table-tbody > tr .ant-tag) {
-  border-radius: 6px;
+  border-radius: var(--im-radius-xs);
   font-weight: 600;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-width: 1px;
-  border-style: solid;
+  font-size: 11.5px;
+  padding: 1px 8px;
+  line-height: 19px;
 }
 
-/* 测试环境标签样式 */
-.interface-table :deep(.ant-table-tbody > tr .ant-tag[color="blue"]) {
-  background: #e6f7ff;
-  border-color: #91d5ff;
-  color: #0050b3;
+.interface-table :deep(.ant-table-tbody > tr .ant-tag[color='blue']) {
+  background: var(--im-info-soft);
+  border-color: transparent;
+  color: var(--im-info);
 }
 
-/* 生产环境标签样式 */
-.interface-table :deep(.ant-table-tbody > tr .ant-tag[color="red"]) {
-  background: #fff2f0;
-  border-color: #ffccc7;
-  color: #cf1322;
-  box-shadow: 0 1px 3px rgba(255, 77, 79, 0.2);
+.interface-table :deep(.ant-table-tbody > tr .ant-tag[color='red']) {
+  background: var(--im-danger-soft);
+  border-color: transparent;
+  color: var(--im-danger);
+  box-shadow: none;
 }
 
 .interface-table :deep(.ant-table-tbody > tr:hover > td) {
-  background-color: #fafafa !important;
+  background-color: var(--im-bg-hover) !important;
 }
 
 .table-row-even {
-  background-color: #ffffff;
+  background-color: var(--im-bg-surface);
 }
 
 .table-row-odd {
-  background-color: #fafbfc;
+  background-color: var(--im-bg-surface);
 }
 
-/* 操作按钮样式 */
+/* ===== 操作列按钮 ===== */
 .action-buttons {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   align-items: center;
   min-width: 120px;
 }
@@ -865,10 +917,10 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 6px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--im-radius-xs);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 11.5px;
   height: 24px;
   font-weight: 500;
   white-space: nowrap;
@@ -876,166 +928,114 @@ onMounted(() => {
   justify-content: center;
 }
 
-.action-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-
 .edit-btn {
-  color: #1890ff;
+  color: var(--im-info);
 }
 
 .edit-btn:hover {
-  background-color: #1890ff;
-  color: white;
+  background-color: var(--im-info-soft);
+  color: var(--im-info);
 }
 
 .copy-btn {
-  color: #52c41a;
+  color: var(--im-ok);
 }
 
 .copy-btn:hover {
-  background-color: #52c41a;
-  color: white;
+  background-color: var(--im-ok-soft);
+  color: var(--im-ok);
 }
 
 .status-btn {
-  color: #52c41a;
+  color: var(--im-ok);
 }
 
 .status-btn:hover {
-  background-color: #52c41a;
-  color: white;
+  background-color: var(--im-ok-soft);
+  color: var(--im-ok);
 }
 
 .disable-btn {
-  color: #faad14;
+  color: var(--im-warn);
 }
 
 .disable-btn:hover {
-  background-color: #faad14;
-  color: white;
+  background-color: var(--im-warn-soft);
+  color: var(--im-warn);
 }
 
 .execute-btn {
-  color: #722ed1;
+  color: var(--im-accent);
+  font-weight: 600;
 }
 
 .execute-btn:hover {
-  background-color: #722ed1;
-  color: white;
+  background-color: var(--im-accent-soft);
+  color: var(--im-accent);
 }
 
 .delete-btn {
-  color: #ff4d4f;
+  color: var(--im-danger);
 }
 
 .delete-btn:hover {
-  background-color: #ff4d4f;
-  color: white;
+  background-color: var(--im-danger-soft);
+  color: var(--im-danger);
 }
 
-/* 分页样式 */
+/* ===== 分页样式 ===== */
 .interface-table :deep(.ant-pagination) {
-  margin-top: 16px;
+  margin: 14px 16px;
   text-align: right;
 }
 
-.interface-table :deep(.ant-pagination-item) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
+.interface-table :deep(.ant-pagination-item),
+.interface-table :deep(.ant-pagination-prev),
+.interface-table :deep(.ant-pagination-next) {
+  border-radius: var(--im-radius-xs);
+  border: 1px solid var(--im-border);
+  background: var(--im-bg-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   margin: 0 2px;
 }
 
-.interface-table :deep(.ant-pagination-item:hover) {
-  border-color: var(--primary-color, #1890ff);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.2));
+.interface-table :deep(.ant-pagination-item:hover),
+.interface-table :deep(.ant-pagination-prev:hover),
+.interface-table :deep(.ant-pagination-next:hover) {
+  border-color: var(--im-accent);
 }
 
 .interface-table :deep(.ant-pagination-item-active) {
-  background: var(--primary-color, #1890ff);
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.3));
+  background: var(--im-ink-solid);
+  border-color: var(--im-ink-solid);
 }
 
 .interface-table :deep(.ant-pagination-item-active a) {
-  color: white;
+  color: #ffffff;
 }
 
-.interface-table :deep(.ant-pagination-prev),
-.interface-table :deep(.ant-pagination-next) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
-  margin: 0 2px;
-}
-
-.interface-table :deep(.ant-pagination-prev:hover),
-.interface-table :deep(.ant-pagination-next:hover) {
-  border-color: var(--primary-color, #1890ff);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px var(--shadow-color, rgba(24, 144, 255, 0.2));
-}
-
-/* 分页跳转和每页条数选择器 */
 .interface-table :deep(.ant-pagination-options) {
-  margin-left: 16px;
+  margin-left: 14px;
 }
 
 .interface-table :deep(.ant-pagination-options-quick-jumper) {
   margin-left: 8px;
 }
 
-.interface-table :deep(.ant-pagination-options-quick-jumper input) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
-}
-
-.interface-table :deep(.ant-pagination-options-quick-jumper input:hover) {
-  border-color: var(--primary-color, #1890ff);
-}
-
-.interface-table :deep(.ant-pagination-options-quick-jumper input:focus) {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 2px var(--shadow-color, rgba(24, 144, 255, 0.2));
-}
-
+.interface-table :deep(.ant-pagination-options-quick-jumper input),
 .interface-table :deep(.ant-select-selector) {
-  border-radius: 4px;
-  border: 1px solid #d9d9d9;
-  transition: all 0.3s ease;
+  border-radius: var(--im-radius-xs);
+  border-color: var(--im-border);
 }
 
-.interface-table :deep(.ant-select:hover .ant-select-selector) {
-  border-color: var(--primary-color, #1890ff);
-}
-
+.interface-table :deep(.ant-pagination-options-quick-jumper input:hover),
+.interface-table :deep(.ant-select:hover .ant-select-selector),
+.interface-table :deep(.ant-pagination-options-quick-jumper input:focus),
 .interface-table :deep(.ant-select-focused .ant-select-selector) {
-  border-color: var(--primary-color, #1890ff);
-  box-shadow: 0 0 0 2px var(--shadow-color, rgba(24, 144, 255, 0.2));
+  border-color: var(--im-accent);
 }
 
-.interface-table :deep(.ant-pagination-options .ant-select) {
-  border-radius: 4px;
-}
-
-.interface-table :deep(.ant-pagination-options .ant-select:hover) {
-  border-color: #1890ff;
-}
-
-.interface-table :deep(.ant-pagination-options .ant-input) {
-  border-radius: 4px;
-}
-
-.interface-table :deep(.ant-pagination-options .ant-input:hover) {
-  border-color: #1890ff;
-}
-
-/* 接口名称下拉选项样式 */
+/* ===== 接口名称下拉选项 ===== */
 .interface-option {
   display: flex;
   align-items: center;
@@ -1045,7 +1045,7 @@ onMounted(() => {
 .interface-option-name {
   flex: 1;
   font-size: 13px;
-  color: #333;
+  color: var(--im-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1060,40 +1060,31 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
-  .interface-list {
-    padding: 16px;
-  }
-  
   .search-form {
     padding: 12px;
   }
-  
+
   .search-form .ant-form-item {
     margin-bottom: 12px;
   }
-  
-  /* 移动端表格优化 */
+
   .interface-table :deep(.ant-table) {
     font-size: 12px;
   }
-  
-  .interface-table :deep(.ant-table-thead > tr > th) {
-    font-size: 12px;
-    padding: 8px 4px;
-  }
-  
+
+  .interface-table :deep(.ant-table-thead > tr > th),
   .interface-table :deep(.ant-table-tbody > tr > td) {
     font-size: 12px;
     padding: 8px 4px;
   }
-  
+
   .action-btn {
-    font-size: 9px;
+    font-size: 10px;
     padding: 2px 4px;
     height: 20px;
     min-width: 40px;
   }
-  
+
   .action-buttons {
     gap: 1px;
     min-width: 100px;
