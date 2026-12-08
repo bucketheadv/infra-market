@@ -233,20 +233,48 @@
     <!-- ================= 方案四左侧：Google Material 3 抽屉导航 ================= -->
     <aside v-else class="google-drawer" aria-label="侧边导航">
       <div class="google-drawer-top">
-        <button
-          v-if="canCreateInterface"
-          type="button"
-          class="google-fab"
-          @click="navigateTo('/tools/interface/create')"
+        <a-dropdown
+          v-if="quickCreateItems.length > 0"
+          v-model:open="quickCreateOpen"
+          :trigger="['click']"
+          placement="bottomLeft"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 4h2v16h-2z" fill="#34A853" />
-            <path d="M4 11h16v2H4z" fill="#EA4335" />
-            <path d="M11 11h2v9h-2z" fill="#4285F4" />
-            <path d="M4 11h9v2H4z" fill="#FBBC04" />
-          </svg>
-          <span v-if="!drawerCollapsed">新建接口</span>
-        </button>
+          <button
+            type="button"
+            class="google-fab"
+            :title="drawerCollapsed ? '快捷新建' : undefined"
+            aria-label="快捷新建"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 4h2v16h-2z" fill="#34A853" />
+              <path d="M4 11h16v2H4z" fill="#EA4335" />
+              <path d="M11 11h2v9h-2z" fill="#4285F4" />
+              <path d="M4 11h9v2H4z" fill="#FBBC04" />
+            </svg>
+            <span v-if="!drawerCollapsed" class="google-fab-label">快捷新建</span>
+            <DownOutlined v-if="!drawerCollapsed" class="google-fab-caret" />
+          </button>
+          <template #overlay>
+            <div class="google-create-menu">
+              <div class="google-create-menu-title">快捷新建</div>
+              <button
+                v-for="item in quickCreateItems"
+                :key="item.path"
+                type="button"
+                class="google-create-item"
+                @click="handleQuickCreate(item.path)"
+              >
+                <span class="google-create-item-icon">
+                  <component :is="item.icon" />
+                </span>
+                <span class="google-create-item-body">
+                  <span class="google-create-item-name">{{ item.name }}</span>
+                  <span class="google-create-item-desc">{{ item.desc }}</span>
+                </span>
+              </button>
+            </div>
+          </template>
+        </a-dropdown>
 
         <nav class="google-nav">
           <button
@@ -420,12 +448,52 @@ interface CommandItem {
   run: () => void
 }
 
+interface QuickCreateItem {
+  name: string
+  desc: string
+  path: string
+  permission: string
+  icon: any
+}
+
+const QUICK_CREATE_ITEMS: QuickCreateItem[] = [
+  {
+    name: '新建接口',
+    desc: '配置并调试 HTTP 接口',
+    path: '/tools/interface/create',
+    permission: 'interface:create',
+    icon: ApiOutlined,
+  },
+  {
+    name: '新建用户',
+    desc: '添加平台账号并分配角色',
+    path: '/system/users/create',
+    permission: 'user:create',
+    icon: UserOutlined,
+  },
+  {
+    name: '新建角色',
+    desc: '配置角色菜单与操作权限',
+    path: '/system/roles/create',
+    permission: 'role:create',
+    icon: TeamOutlined,
+  },
+  {
+    name: '新建权限',
+    desc: '维护菜单路由与按钮权限点',
+    path: '/system/permissions/create',
+    permission: 'permission:create',
+    icon: SafetyCertificateOutlined,
+  },
+]
+
 const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
 
 const drawerCollapsed = ref(false)
+const quickCreateOpen = ref(false)
 const cmdVisible = ref(false)
 const cmdQuery = ref('')
 const cmdInputRef = ref<HTMLInputElement | null>(null)
@@ -434,7 +502,14 @@ const user = computed(() => authStore.user)
 const userInitial = computed(() => (user.value?.username?.charAt(0) || 'A').toUpperCase())
 const validMenus = computed(() => (authStore.menus || []).filter(menu => menu && menu.name))
 const isDashboardActive = computed(() => route.path === '/')
-const canCreateInterface = computed(() => authStore.hasPermission('interface:create'))
+const quickCreateItems = computed(() =>
+  QUICK_CREATE_ITEMS.filter(item => authStore.hasPermission(item.permission))
+)
+
+const handleQuickCreate = (path: string) => {
+  quickCreateOpen.value = false
+  navigateTo(path)
+}
 
 const getValidChildren = (menu: Permission): Permission[] => {
   return (menu.children || []).filter(child => Boolean(child && child.name && child.path))
@@ -1067,29 +1142,120 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
-  height: 52px;
-  padding: 0 20px 0 16px;
-  margin: 0 0 16px 2px;
-  border: none;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px 0 14px;
+  margin: 2px 0 14px 2px;
+  border: 1px solid #E3E7EE;
   border-radius: 16px;
   background: #FFFFFF;
   color: #1F1F1F;
   font-size: 14px;
   font-weight: 500;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 3px 8px rgba(15, 23, 42, 0.06);
   cursor: pointer;
-  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.google-fab-label {
+  white-space: nowrap;
+}
+
+.google-fab-caret {
+  font-size: 11px;
+  color: var(--im-text-muted);
+  margin-left: 2px;
 }
 
 .drawer-collapsed .google-fab {
-  width: 52px;
+  width: 48px;
   padding: 0;
 }
 
 .google-fab:hover {
   background: #EDF4FE;
-  box-shadow: 0 3px 10px rgba(11, 87, 208, 0.16);
+  border-color: #C2D7FA;
+  box-shadow: 0 3px 10px rgba(11, 87, 208, 0.14);
+}
+
+.google-create-menu {
+  width: 244px;
+  padding: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E1E3E1;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.google-create-menu-title {
+  padding: 4px 10px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--im-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.google-create-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.google-create-item:hover {
+  background: #F0F4F9;
+}
+
+.google-create-item-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #F4F7FC;
+  color: #444746;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.google-create-item:hover .google-create-item-icon {
+  background: #E8F0FE;
+  color: #0B57D0;
+}
+
+.google-create-item-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.google-create-item-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1F1F1F;
+  line-height: 1.3;
+}
+
+.google-create-item-desc {
+  font-size: 11.5px;
+  color: var(--im-text-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .google-nav {
