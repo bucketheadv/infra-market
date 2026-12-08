@@ -240,7 +240,7 @@ const goBack = () => {
   border: 1px solid var(--im-border);
 }
 
-:global(:root[data-theme='google']) .header-content {
+:root[data-theme='google'] .header-content {
   background: var(--im-bg-subtle);
   border-color: transparent;
   box-shadow: none;
@@ -257,7 +257,7 @@ const goBack = () => {
   margin-right: 14px;
 }
 
-:global(:root[data-theme='google']) .header-icon {
+:root[data-theme='google'] .header-icon {
   background: var(--im-accent-soft);
   border-radius: var(--im-radius-md);
 }
@@ -267,7 +267,7 @@ const goBack = () => {
   color: #ffffff;
 }
 
-:global(:root[data-theme='google']) .header-icon :deep(.anticon) {
+:root[data-theme='google'] .header-icon :deep(.anticon) {
   color: var(--im-accent);
 }
 

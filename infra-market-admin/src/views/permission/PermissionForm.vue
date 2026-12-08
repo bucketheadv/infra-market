@@ -694,7 +694,7 @@ onMounted(async () => {
   border: 1px solid var(--im-border);
 }
 
-:global(:root[data-theme='google']) .header-content {
+:root[data-theme='google'] .header-content {
   background: var(--im-bg-subtle);
   border-color: transparent;
   box-shadow: none;
@@ -711,7 +711,7 @@ onMounted(async () => {
   margin-right: 14px;
 }
 
-:global(:root[data-theme='google']) .header-icon {
+:root[data-theme='google'] .header-icon {
   background: var(--im-accent-soft);
   border-radius: var(--im-radius-md);
 }
@@ -721,7 +721,7 @@ onMounted(async () => {
   color: #ffffff;
 }
 
-:global(:root[data-theme='google']) .header-icon :deep(.anticon) {
+:root[data-theme='google'] .header-icon :deep(.anticon) {
   color: var(--im-accent);
 }
 

@@ -1,10 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-/* 导入本地 Space Mono 字体 */
+/* 导入本地 Intel One Mono 字体作为跨平台等宽回退 */
 @font-face {
-  font-family: 'Space Mono';
-  src: url('/fonts/space-mono/SpaceMono-Regular.ttf') format('truetype');
+  font-family: 'Intel One Mono';
+  src: url('/fonts/intel-one-mono/IntelOneMono-Regular.woff2') format('woff2');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Intel One Mono';
+  src: url('/fonts/intel-one-mono/IntelOneMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Intel One Mono';
+  src: url('/fonts/intel-one-mono/IntelOneMono-Bold.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -47,9 +63,9 @@
   --im-radius-pill: 2px;
   --im-shadow-sm: none;
   --im-shadow-md: 0 6px 20px rgba(20, 20, 19, 0.08);
-  --im-font-sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --im-font-display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif;
-  --im-font-mono: 'JetBrains Mono', 'SF Mono', 'Space Mono', Menlo, Monaco, Consolas, monospace;
+  --im-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --im-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --im-font-mono: 'Intel One Mono', 'SF Mono', Consolas, monospace;
 
   /* 兼容变量别名 */
   --primary-color: var(--im-accent);
@@ -99,9 +115,9 @@
   --im-radius-pill: 999px;
   --im-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --im-shadow-md: 0 4px 16px rgba(11, 87, 208, 0.1);
-  --im-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --im-font-display: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', sans-serif;
-  --im-font-mono: 'JetBrains Mono', 'Roboto Mono', 'SF Mono', 'Space Mono', Menlo, monospace;
+  --im-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --im-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --im-font-mono: 'Intel One Mono', 'SF Mono', Consolas, monospace;
 
   --primary-color: var(--im-accent);
   --secondary-color: var(--im-accent-hover);
@@ -338,8 +354,9 @@ body {
   justify-content: center;
   text-align: center;
   border-radius: var(--im-radius-xs);
-  font-family: var(--im-font-mono);
-  font-size: 11.5px;
+  font-family: var(--im-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -347,6 +364,8 @@ body {
 :root[data-theme='google'] .ant-modal .ant-tag {
   border-radius: var(--im-radius-pill);
   padding: 1px 10px;
+  font-family: var(--im-font-sans);
+  font-weight: 500;
 }
 
 .ant-tag.ant-tag-success,
@@ -452,17 +471,38 @@ body {
   padding: 16px 20px !important;
 }
 
+/* Google Material 3：开放式平面页头（去卡片包裹、正圆高对比 Tonal 图标、优雅 500 字重） */
 :root[data-theme='google'] .im-main-content .header-content {
-  background: var(--im-bg-subtle) !important;
-  border-color: #E6ECF2 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--im-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 2px 16px !important;
 }
 
-.im-main-content .header-icon,
-.im-main-content .section-icon {
+.im-main-content .header-icon {
   background: var(--im-accent-soft) !important;
   color: var(--im-accent) !important;
   border-radius: var(--im-radius-sm) !important;
   box-shadow: none !important;
+}
+
+.im-main-content .header-icon .anticon {
+  color: var(--im-accent) !important;
+}
+
+:root[data-theme='google'] .im-main-content .header-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #E8F0FE !important;
+  color: #0B57D0 !important;
+}
+
+:root[data-theme='google'] .im-main-content .header-icon .anticon {
+  color: #0B57D0 !important;
+  font-size: 18px !important;
 }
 
 :root[data-theme='swiss'] .im-main-content .header-icon {
@@ -470,14 +510,70 @@ body {
   color: #FFFFFF !important;
 }
 
+:root[data-theme='swiss'] .im-main-content .header-icon .anticon {
+  color: #FFFFFF !important;
+}
+
+/* 分组小标题图标：瑞士风极简轻底，谷歌 M3 彻底去底托呈现纯粹线性图标 */
+.im-main-content .section-icon {
+  background: var(--im-accent-soft) !important;
+  color: var(--im-accent) !important;
+  border-radius: var(--im-radius-xs) !important;
+  box-shadow: none !important;
+}
+
+.im-main-content .section-icon .anticon {
+  color: var(--im-accent) !important;
+}
+
+:root[data-theme='google'] .im-main-content .section-icon {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin-right: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #0B57D0 !important;
+}
+
+:root[data-theme='google'] .im-main-content .section-icon .anticon {
+  color: #0B57D0 !important;
+  font-size: 16px !important;
+}
+
+:root[data-theme='google'] .im-main-content .section-header {
+  border-bottom: none !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 14px !important;
+}
+
 .im-main-content .header-title,
 .im-main-content .section-title {
   color: var(--im-text-primary) !important;
 }
 
+:root[data-theme='google'] .im-main-content .header-title {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme='google'] .im-main-content .section-title {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+}
+
 .im-main-content .header-subtitle,
 .im-main-content .section-subtitle {
   color: var(--im-text-secondary) !important;
+}
+
+:root[data-theme='google'] .im-main-content .header-subtitle {
+  font-size: 13px !important;
+  color: #5F6368 !important;
 }
 
 .im-main-content .search-card,
@@ -489,11 +585,20 @@ body {
   box-shadow: var(--im-shadow-sm) !important;
 }
 
-:root[data-theme='google'] .im-main-content .search-card,
+/* Google Material 3 卡片双层级：筛选区 Filled Tonal 无描边，主表/表单区纯白 Outlined 16px */
+:root[data-theme='google'] .im-main-content .search-card {
+  background: #F8FAFD !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
 :root[data-theme='google'] .im-main-content .table-card,
 :root[data-theme='google'] .im-main-content .form-card {
-  background: var(--im-bg-subtle) !important;
-  border-color: #E6ECF2 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E1E3E1 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
 }
 
 .im-main-content .table-header {

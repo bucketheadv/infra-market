@@ -254,7 +254,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -298,7 +297,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -329,7 +327,6 @@
                     :language="detectResponseLanguage(selectedRecord.requestParams)"
                     :options="{
                       fontSize: 12,
-                      fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                       lineHeight: 18,
                       minimap: { enabled: true },
                       readOnly: true
@@ -370,7 +367,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -397,7 +393,6 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18,
                     minimap: { enabled: true },
                     readOnly: true
@@ -428,7 +423,6 @@
                       :language="detectResponseLanguage(recordExtractedValue)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: false },
                         readOnly: true
@@ -453,7 +447,6 @@
                       :language="detectResponseLanguage(selectedRecord.responseBody)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: true },
                         readOnly: true
@@ -471,7 +464,6 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18
                   }"
                 />
@@ -1368,8 +1360,8 @@ onMounted(() => {
   padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid #b7eb8f;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-  letter-spacing: 0.5px;
+  font-family: var(--im-font-sans);
+  letter-spacing: 0;
 }
 
 .extracted-value-content-record {
@@ -1382,7 +1374,7 @@ onMounted(() => {
 
 .response-body-record {
   margin-top: 16px;
-  background: var(--im-surface-2);
+  background: var(--im-bg-subtle);
   border: 1px solid var(--im-border);
   border-radius: var(--im-radius-md);
   box-shadow: none;
@@ -1413,7 +1405,7 @@ onMounted(() => {
 
 .response-body-header-record h4 {
   margin: 0;
-  color: var(--im-text);
+  color: var(--im-text-primary);
   font-size: 13.5px;
   font-weight: 700;
   display: flex;
@@ -1432,8 +1424,8 @@ onMounted(() => {
 .response-size-record {
   font-size: 11.5px;
   font-family: var(--im-font-mono);
-  color: var(--im-text-2);
-  background: var(--im-surface);
+  color: var(--im-text-secondary);
+  background: var(--im-bg-surface);
   padding: 2px 10px;
   border-radius: var(--im-radius-pill);
   border: 1px solid var(--im-border);
@@ -1441,7 +1433,7 @@ onMounted(() => {
 }
 
 .response-body-content-record {
-  background: var(--im-surface);
+  background: var(--im-bg-surface);
   margin: 12px;
   border-radius: var(--im-radius-sm);
   border: 1px solid var(--im-border);
@@ -1966,7 +1958,7 @@ onMounted(() => {
   box-shadow: var(--im-shadow-sm);
 }
 
-:global(:root[data-theme='google']) .filter-panel {
+:root[data-theme='google'] .filter-panel {
   background: var(--im-bg-subtle);
   border-color: transparent !important;
   box-shadow: none;

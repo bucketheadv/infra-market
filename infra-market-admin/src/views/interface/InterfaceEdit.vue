@@ -838,7 +838,7 @@ const validateParamNames = (): boolean => {
   border: 1px solid var(--im-border);
 }
 
-:global(:root[data-theme='google']) .header-content {
+:root[data-theme='google'] .header-content {
   background: var(--im-bg-subtle);
   border-color: transparent;
   box-shadow: none;
@@ -858,7 +858,7 @@ const validateParamNames = (): boolean => {
   flex-shrink: 0;
 }
 
-:global(:root[data-theme='google']) .header-icon {
+:root[data-theme='google'] .header-icon {
   background: var(--im-accent-soft);
   color: var(--im-accent);
   border-radius: var(--im-radius-md);
@@ -970,8 +970,8 @@ const validateParamNames = (): boolean => {
 .post-type-select :deep(.ant-select-selection-item),
 .post-type-select :deep(.ant-select-selection-placeholder),
 .value-path-input :deep(.ant-input) {
-  font-family: var(--im-font-mono) !important;
-  font-size: 12.5px;
+  font-family: var(--im-font-sans);
+  font-size: 13px;
 }
 
 .form-textarea {

@@ -163,8 +163,8 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
 }
 
 :root[data-theme='swiss'] .breadcrumb {
-  font-family: var(--im-font-mono);
-  font-size: 11.5px;
+  font-family: var(--im-font-sans);
+  font-size: 12px;
 }
 
 .breadcrumb-link,

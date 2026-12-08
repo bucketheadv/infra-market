@@ -522,8 +522,7 @@ const getDefaultValueProps = () => {
         wordWrap: 'on' as const,
         lineNumbers: 'on' as const,
         folding: true,
-        fontSize: 14,
-        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
+        fontSize: 12
       }
     }
   }
@@ -540,8 +539,7 @@ const getDefaultValueProps = () => {
         wordWrap: 'on' as const,
         lineNumbers: 'on' as const,
         folding: true,
-        fontSize: 14,
-        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
+        fontSize: 12
       }
     }
   }

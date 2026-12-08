@@ -148,7 +148,6 @@ const editorOptions = {
   lineNumbers: 'on',
   folding: true,
   fontSize: 12,
-  fontFamily: '"Space Mono", "SF Mono", Monaco, Menlo, monospace',
   lineHeight: 19,
   automaticLayout: true
 }

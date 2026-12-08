@@ -427,9 +427,8 @@
                                   wordWrap: 'on',
                                   lineNumbers: 'on',
                                   folding: false,
-                                  fontSize: 10,
-                                  fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
-                                  lineHeight: 16,
+                                  fontSize: 11.5,
+                                  lineHeight: 18,
                                   readOnly: extractedValueReadonly
                                 }"
                               />
@@ -500,9 +499,8 @@
                                   wordWrap: 'on',
                                   lineNumbers: 'on',
                                   folding: true,
-                                  fontSize: 10,
-                                  fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
-                                  lineHeight: 16,
+                                  fontSize: 11.5,
+                                  lineHeight: 18,
                                   readOnly: responseBodyReadonly,
                                   renderLineHighlight: 'gutter',
                                   cursorStyle: 'line',
@@ -805,7 +803,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -849,7 +846,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -893,7 +889,6 @@
                             :language="getCodeLanguageForParam(param)"
                             :options="{
                               fontSize: 12,
-                              fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                               lineHeight: 18,
                               minimap: { enabled: false },
                               readOnly: true
@@ -976,7 +971,6 @@
                       :language="detectResponseLanguage(recordExtractedValue)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: false },
                         readOnly: recordExtractedValueReadonly
@@ -1053,7 +1047,6 @@
                       :language="detectResponseLanguage(selectedRecord.responseBody)"
                       :options="{
                         fontSize: 12,
-                        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                         lineHeight: 18,
                         minimap: { enabled: true },
                         readOnly: recordResponseBodyReadonly
@@ -1071,7 +1064,6 @@
                   language="json"
                   :options="{
                     fontSize: 12,
-                    fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
                     lineHeight: 18
                   }"
                 />
@@ -1640,9 +1632,8 @@ const getCodeEditorProps = (param: ApiParam) => {
         wordWrap: 'on' as const,
         lineNumbers: 'on' as const,
         folding: true,
-        fontSize: 16,
-        fontFamily: 'Space Mono, SF Mono, Monaco, Menlo, monospace',
-        lineHeight: 24,
+        fontSize: 13,
+        lineHeight: 21,
         readOnly: false
       }
     }
@@ -2404,7 +2395,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border: 1px solid var(--im-ink-solid) !important;
   border-radius: var(--im-radius-pill) !important;
   background: var(--im-ink-solid) !important;
-  color: var(--im-ink-solid-text) !important;
+  color: #ffffff !important;
   box-shadow: none !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -2423,16 +2414,16 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   padding: 5px 14px !important;
   border: 1px solid var(--im-border-strong) !important;
   border-radius: var(--im-radius-pill) !important;
-  background: var(--im-surface) !important;
+  background: var(--im-bg-surface) !important;
   box-shadow: none !important;
-  color: var(--im-text-2) !important;
+  color: var(--im-text-secondary) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
 }
 
 .cancel-btn:hover {
   border-color: var(--im-accent) !important;
-  background: var(--im-surface-hover) !important;
+  background: var(--im-bg-hover) !important;
   box-shadow: none !important;
   color: var(--im-accent) !important;
 }
@@ -2711,7 +2702,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body {
   margin-top: 16px;
-  background: var(--im-surface-2);
+  background: var(--im-bg-subtle);
   border: 1px solid var(--im-border);
   border-radius: var(--im-radius-md);
   box-shadow: none;
@@ -2738,7 +2729,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header.clickable:hover {
-  background: var(--im-surface-hover);
+  background: var(--im-bg-hover);
 }
 
 .response-header-right {
@@ -2785,13 +2776,13 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .readonly-toggle-btn.readonly-active {
   background: var(--im-accent-soft) !important;
   border-color: var(--im-border) !important;
-  color: var(--im-accent-on) !important;
+  color: var(--im-accent-ink) !important;
 }
 
 .readonly-toggle-btn:not(.readonly-active) {
-  background: var(--im-amber-soft) !important;
+  background: var(--im-warn-soft) !important;
   border-color: var(--im-border) !important;
-  color: var(--im-amber) !important;
+  color: var(--im-warn) !important;
 }
 
 .readonly-toggle-btn:hover {
@@ -2801,7 +2792,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body-header h4 {
   margin: 0;
-  color: var(--im-text);
+  color: var(--im-text-primary);
   font-size: 14px;
   font-weight: 700;
   display: flex;
@@ -2820,8 +2811,8 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .response-size {
   font-size: 11.5px;
   font-family: var(--im-font-mono);
-  color: var(--im-text-2);
-  background: var(--im-surface);
+  color: var(--im-text-secondary);
+  background: var(--im-bg-surface);
   padding: 2px 10px;
   border-radius: var(--im-radius-pill);
   border: 1px solid var(--im-border);
@@ -2829,7 +2820,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-content {
-  background: var(--im-surface);
+  background: var(--im-bg-surface);
   margin: 12px;
   border-radius: var(--im-radius-sm);
   border: 1px solid var(--im-border);
@@ -2837,7 +2828,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .collapse-btn {
-  color: var(--im-text-2) !important;
+  color: var(--im-text-secondary) !important;
   border: none !important;
   box-shadow: none !important;
   padding: 4px !important;
@@ -2879,7 +2870,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border-collapse: collapse;
   table-layout: fixed;
   color: #53657d;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
   font-size: 12px;
 }
 
@@ -2911,7 +2902,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .code-editor-input :deep(.ant-input) {
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
 }
 
 .code-preview-input {
@@ -2936,7 +2927,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border-radius: 0;
   background-color: transparent;
   color: #666;
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
   font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease;
@@ -3144,7 +3135,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
   padding: 6px 12px;
   border-radius: 6px;
-  font-family: "Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace;
+  font-family: var(--im-font-mono);
   font-size: 13px;
   color: #1890ff;
   word-break: break-all;
@@ -3167,7 +3158,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .post-type-tag,
 .value-path-text,
 .value-path-badge {
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
 }
 
 .time-text {
@@ -3185,7 +3176,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   background: linear-gradient(135deg, #fff7e6 0%, #fffbe6 100%);
   padding: 2px 6px;
   border-radius: 3px;
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
   font-size: 11px;
   color: #fa8c16;
   word-break: break-all;
@@ -3631,7 +3622,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid #b7eb8f;
-  font-family: Space Mono, SF Mono, Monaco, Menlo, monospace;
+  font-family: var(--im-font-mono);
   letter-spacing: 0.5px;
 }
 
@@ -3650,7 +3641,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body-record {
   margin-top: 16px;
-  background: var(--im-surface-2);
+  background: var(--im-bg-subtle);
   border: 1px solid var(--im-border);
   border-radius: var(--im-radius-md);
   box-shadow: none;
@@ -3677,7 +3668,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-header-record.clickable:hover {
-  background: var(--im-surface-hover);
+  background: var(--im-bg-hover);
 }
 
 .response-header-right-record {
@@ -3689,7 +3680,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 .response-body-header-record h4 {
   margin: 0;
-  color: var(--im-text);
+  color: var(--im-text-primary);
   font-size: 13.5px;
   font-weight: 700;
   display: flex;
@@ -3708,8 +3699,8 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 .response-size-record {
   font-size: 11.5px;
   font-family: var(--im-font-mono);
-  color: var(--im-text-2);
-  background: var(--im-surface);
+  color: var(--im-text-secondary);
+  background: var(--im-bg-surface);
   padding: 2px 10px;
   border-radius: var(--im-radius-pill);
   border: 1px solid var(--im-border);
@@ -3717,7 +3708,7 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-body-content-record {
-  background: var(--im-surface);
+  background: var(--im-bg-surface);
   margin: 12px;
   border-radius: var(--im-radius-sm);
   border: 1px solid var(--im-border);
@@ -3938,19 +3929,41 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 
 <style scoped>
 /* 双主题统一覆盖层（Swiss / Google Material 3） */
-:global(:root[data-theme='google']) .header-content {
-  background: var(--im-bg-subtle);
-  border-color: transparent;
+:root[data-theme='google'] .header-content {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--im-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 2px 16px;
+}
+
+:root[data-theme='google'] .header-icon {
+  width: 40px;
+  height: 40px;
+  background: #E8F0FE;
+  border-radius: 50%;
+}
+
+:root[data-theme='google'] .header-icon :deep(.anticon) {
+  color: #0B57D0;
+  font-size: 18px;
+}
+
+:root[data-theme='google'] .info-card {
+  background: #FFFFFF;
+  border: 1px solid #E1E3E1;
+  border-radius: 16px;
   box-shadow: none;
 }
 
-:global(:root[data-theme='google']) .header-icon {
-  background: var(--im-accent-soft);
-  border-radius: var(--im-radius-md);
+:root[data-theme='google'] .info-card :deep(.ant-card-head) {
+  border-bottom: none;
+  padding: 6px 20px 0;
 }
 
-:global(:root[data-theme='google']) .header-icon :deep(.anticon) {
-  color: var(--im-accent);
+:root[data-theme='google'] .info-card :deep(.ant-card-body) {
+  padding: 8px 20px 18px;
 }
 
 .header-title {
@@ -4063,13 +4076,13 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   display: block;
   max-width: 100%;
   overflow-x: auto;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border: 1px solid var(--im-border);
   border-radius: var(--im-radius-xs);
   background: var(--im-bg-subtle);
   color: var(--im-info);
-  font-family: var(--im-font-mono);
-  font-size: 12px;
+  font-family: var(--im-font-sans);
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   white-space: nowrap;
@@ -4088,13 +4101,15 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   border-radius: var(--im-radius-xs);
   background: var(--im-warn-soft);
   color: var(--im-warn);
-  font-family: var(--im-font-mono);
-  font-size: 12px;
+  font-family: var(--im-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .timeout-text {
   color: var(--im-accent);
-  font-family: var(--im-font-mono);
+  font-family: var(--im-font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .remark-control :deep(textarea.ant-input),
@@ -4193,7 +4208,8 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
 }
 
 .response-headers-table {
-  font-family: var(--im-font-mono);
+  font-family: var(--im-font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--im-text-secondary);
 }
 

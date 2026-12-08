@@ -334,7 +334,7 @@ onMounted(() => {
   border-radius: var(--im-radius-md);
 }
 
-:global(:root[data-theme='google']) .search-form {
+:root[data-theme='google'] .search-form {
   border-color: transparent;
 }
 

@@ -45,58 +45,63 @@ const emit = defineEmits<{
 const editorContainer = ref<HTMLElement>()
 const editorInstance = shallowRef<editor.IStandaloneCodeEditor>()
 
-// 定义自定义主题（类似 GitHub/Atom 风格）
+// 定义自定义主题（Google Cloud / 现代 IDE 清爽浅色与深色风格）
 const defineCustomTheme = () => {
   monaco.editor.defineTheme('github-light', {
     base: 'vs',
     inherit: true,
     rules: [
       // JSON 专用配色
-      { token: 'key', foreground: '0451a5', fontStyle: 'bold' },
-      { token: 'string.key.json', foreground: '0451a5', fontStyle: 'bold' },
-      { token: 'string', foreground: 'a31515' },
-      { token: 'string.value.json', foreground: 'a31515' },
-      { token: 'number', foreground: '098658' },
-      { token: 'number.json', foreground: '098658' },
-      { token: 'keyword.json', foreground: '0000ff' },
-      { token: 'delimiter.bracket', foreground: '000000' },
-      { token: 'delimiter.square', foreground: '000000' },
-      { token: 'delimiter.brace', foreground: '000000' },
-      { token: 'delimiter.comma', foreground: '000000' },
-      { token: 'delimiter.colon', foreground: '000000' },
-      
-      // 代码通用配色
-      { token: 'keyword', foreground: 'd73a49' },
-      { token: 'identifier', foreground: '24292e' },
-      { token: 'variable', foreground: '24292e' },
-      { token: 'variable.name', foreground: '24292e' },
-      { token: 'type.identifier', foreground: '6f42c1' },
-      { token: 'function', foreground: '6f42c1' },
-      { token: 'constant', foreground: '005cc5' },
-      { token: 'annotation', foreground: '005cc5' },
-      { token: 'operator', foreground: 'd73a49' },
-      { token: 'regexp', foreground: '032f62' },
-      { token: 'comment', foreground: '6a737d', fontStyle: 'italic' },
-      { token: 'tag', foreground: '22863a' },
-      { token: 'attribute.name', foreground: '6f42c1' },
-      { token: 'attribute.value', foreground: 'a31515' },
+      { token: 'key', foreground: '0b57d0' },
+      { token: 'string.key.json', foreground: '0b57d0' },
+      { token: 'string', foreground: '137333' },
+      { token: 'string.value.json', foreground: '137333' },
+      { token: 'number', foreground: '8430ce' },
+      { token: 'number.json', foreground: '8430ce' },
+      { token: 'keyword.json', foreground: '0b57d0' },
+      { token: 'delimiter.bracket', foreground: '5f6368' },
+      { token: 'delimiter.square', foreground: '5f6368' },
+      { token: 'delimiter.brace', foreground: '5f6368' },
+      { token: 'delimiter.comma', foreground: '5f6368' },
+      { token: 'delimiter.colon', foreground: '5f6368' },
+
+      // Java / 通用代码配色（去粉红、去斜体注释、去杂乱彩虹色）
+      { token: 'keyword', foreground: '0b57d0' },
+      { token: 'identifier', foreground: '1f1f1f' },
+      { token: 'variable', foreground: '1f1f1f' },
+      { token: 'variable.name', foreground: '1f1f1f' },
+      { token: 'type', foreground: '00639b' },
+      { token: 'type.identifier', foreground: '00639b' },
+      { token: 'function', foreground: '1f1f1f' },
+      { token: 'constant', foreground: '8430ce' },
+      { token: 'annotation', foreground: 'b06000' },
+      { token: 'operator', foreground: '5f6368' },
+      { token: 'delimiter', foreground: '5f6368' },
+      { token: 'regexp', foreground: '137333' },
+      { token: 'comment', foreground: '747775' },
+      { token: 'comment.doc', foreground: '747775' },
+      { token: 'tag', foreground: '0b57d0' },
+      { token: 'attribute.name', foreground: '00639b' },
+      { token: 'attribute.value', foreground: '137333' },
     ],
     colors: {
       'editor.background': '#ffffff',
-      'editor.foreground': '#24292e',
-      'editor.lineHighlightBackground': '#f6f8fa',
-      'editorLineNumber.foreground': '#959da5',
-      'editorLineNumber.activeForeground': '#24292e',
-      'editor.selectionBackground': '#add6ff88',
-      'editor.inactiveSelectionBackground': '#add6ff44',
-      'editor.selectionHighlightBackground': '#fff59d44',
-      'editor.findMatchBackground': '#fff59d88',
-      'editor.findMatchHighlightBackground': '#fff59d44',
-      'editorCursor.foreground': '#0969da',
-      'editorBracketMatch.background': '#c8e1ff44',
-      'editorBracketMatch.border': '#54aeff66',
-      'editorGutter.background': '#fafafa',
-      'editorGutter.border': '#e8e8e8'
+      'editor.foreground': '#1f1f1f',
+      'editor.lineHighlightBackground': '#f4f7fc',
+      'editorLineNumber.foreground': '#8e959e',
+      'editorLineNumber.activeForeground': '#0b57d0',
+      'editor.selectionBackground': '#d3e3fd',
+      'editor.inactiveSelectionBackground': '#e8f0fe',
+      'editor.selectionHighlightBackground': '#e8f0feaa',
+      'editor.findMatchBackground': '#fef08a99',
+      'editor.findMatchHighlightBackground': '#fef08a55',
+      'editorCursor.foreground': '#0b57d0',
+      'editorBracketMatch.background': '#e8f0fe',
+      'editorBracketMatch.border': '#a8c7fa',
+      'editorIndentGuide.background1': '#eef2f6',
+      'editorIndentGuide.activeBackground1': '#c2d4ee',
+      'editorGutter.background': '#f8fafd',
+      'editorGutter.border': '#eef2f6'
     }
   })
 
@@ -159,27 +164,23 @@ const getTheme = (): string => {
   return 'github-light'
 }
 
-// 等待字体加载完成
+const DEFAULT_CODE_FONT_FAMILY = '"Intel One Mono", "SF Mono", Consolas, monospace'
+const DEFAULT_CODE_FONT_SIZE = 12
+
+// 主动触发并等待代码字体加载完成（带超时兜底，避免离线环境阻塞）
 const waitForFonts = async (): Promise<void> => {
   try {
-    // 等待所有字体加载完成
-    await document.fonts.ready
-    
-    // 额外检查 Space Mono 字体是否可用
-    const fonts = document.fonts
-    let intelOneMonoLoaded = false
-    fonts.forEach((font) => {
-      if (font.family.includes('Space Mono')) {
-        intelOneMonoLoaded = true
-      }
-    })
-    
-    // 如果字体还没加载，等待一下
-    if (!intelOneMonoLoaded) {
-      await new Promise(resolve => setTimeout(resolve, 200))
-    }
+    const loadTask = Promise.all([
+      document.fonts.load(`400 ${DEFAULT_CODE_FONT_SIZE}px "Intel One Mono"`),
+      document.fonts.load(`500 ${DEFAULT_CODE_FONT_SIZE}px "Intel One Mono"`),
+      document.fonts.ready
+    ])
+    await Promise.race([
+      loadTask,
+      new Promise<void>(resolve => setTimeout(resolve, 1500))
+    ])
   } catch (error) {
-    console.warn('Failed to load Space Mono font:', error)
+    console.warn('Failed to wait for fonts:', error)
   }
 }
 
@@ -193,9 +194,10 @@ const createEditor = async () => {
   // 定义自定义主题
   defineCustomTheme()
 
-  // 应用自定义选项和字体样式 - 使用 Space Mono 作为默认字体
-  const fontSize = props.options.fontSize || 12
-  const fontFamily = props.options.fontFamily || '"Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
+  // 应用自定义选项和清晰现代代码字体
+  const fontSize = props.options.fontSize || DEFAULT_CODE_FONT_SIZE
+  const fontFamily = props.options.fontFamily || DEFAULT_CODE_FONT_FAMILY
+  const lineHeight = props.options.lineHeight || Math.round(1.6 * fontSize)
 
   const editorOptions: editor.IStandaloneEditorConstructionOptions = {
     value: props.modelValue || '',
@@ -205,18 +207,21 @@ const createEditor = async () => {
     fontSize: fontSize,
     fontFamily: fontFamily,
     fontLigatures: false,
-    lineHeight: 1.6 * fontSize,
+    letterSpacing: 0,
+    lineHeight: lineHeight,
+    padding: { top: 8, bottom: 8 },
     tabSize: 4,
     insertSpaces: true,
     automaticLayout: true,
-    disableMonospaceOptimizations: true, // 禁用等宽字体优化，强制重新测量非等宽字体
     minimap: { enabled: false },
     scrollBeyondLastLine: false,
     wordWrap: 'on',
     lineNumbers: 'on',
+    lineNumbersMinChars: 3,
+    lineDecorationsWidth: 12,
     glyphMargin: false,
     folding: true,
-    renderLineHighlight: 'all',
+    renderLineHighlight: 'line',
     selectOnLineNumbers: true,
     matchBrackets: 'always',
     autoClosingBrackets: 'always',
@@ -226,15 +231,24 @@ const createEditor = async () => {
     smoothScrolling: true,
     cursorBlinking: 'smooth',
     cursorSmoothCaretAnimation: 'on',
+    guides: {
+      indentation: true,
+      bracketPairs: false
+    },
+    scrollbar: {
+      verticalScrollbarSize: 8,
+      horizontalScrollbarSize: 8
+    },
     bracketPairColorization: {
-      enabled: true
+      enabled: false
     },
     ...props.options
   }
 
   editorInstance.value = monaco.editor.create(editorContainer.value, editorOptions)
 
-  // 字体加载完成后，强制重新测量布局
+  // 字体加载完成后，强制重新测量字体宽度与布局
+  monaco.editor.remeasureFonts()
   await nextTick()
   editorInstance.value.layout()
 
@@ -495,18 +509,20 @@ watch(() => props.readonly, (newReadOnly) => {
   updateReadOnly(newReadOnly)
 })
 
-watch(() => [props.options?.fontSize, props.options?.fontFamily], () => {
+watch(() => [props.options?.fontSize, props.options?.fontFamily, props.options?.lineHeight], () => {
   if (!editorInstance.value) return
   
-  const fontSize = props.options.fontSize || 12
-  const fontFamily = props.options.fontFamily || '"Space Mono", "SF Mono", Monaco, Menlo, "Courier New", Courier, Consolas, monospace'
+  const fontSize = props.options.fontSize || DEFAULT_CODE_FONT_SIZE
+  const fontFamily = props.options.fontFamily || DEFAULT_CODE_FONT_FAMILY
+  const lineHeight = props.options.lineHeight || Math.round(1.6 * fontSize)
   
   editorInstance.value.updateOptions({
     fontSize: fontSize,
     fontFamily: fontFamily,
     fontLigatures: false,
-    lineHeight: 1.6 * fontSize
+    lineHeight: lineHeight
   })
+  monaco.editor.remeasureFonts()
 })
 
 // 处理窗口大小变化
@@ -577,13 +593,9 @@ defineExpose({
 }
 
 .code-editor-container :deep(.monaco-editor .margin) {
-  background-color: var(--im-bg-subtle);
+  background-color: #f8fafd;
 }
 
-.code-editor-container :deep(.monaco-editor .lines-content),
-.code-editor-container :deep(.monaco-editor .view-lines),
-.code-editor-container :deep(.monaco-editor .view-line),
-.code-editor-container :deep(.monaco-editor .monaco-mouse-cursor-text),
 :deep(.monaco-hover),
 :deep(.monaco-hover .monaco-hover-content) {
   font-family: var(--im-font-mono) !important;
