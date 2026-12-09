@@ -6,7 +6,17 @@
           <PlayCircleOutlined />
         </div>
         <div class="header-text">
-          <div class="header-title">接口执行</div>
+          <div class="header-title-row">
+            <div class="header-title">接口执行</div>
+            <span
+              v-if="interfaceData?.environment"
+              class="env-badge env-badge--header"
+              :class="isProductionEnv ? 'is-prod' : 'is-test'"
+            >
+              <span class="env-badge-dot"></span>
+              <span>{{ getTagLabel(interfaceData.environment) }}</span>
+            </span>
+          </div>
           <div class="header-subtitle">{{ interfaceData?.name || '接口测试' }}</div>
         </div>
         <div class="header-actions">
@@ -63,10 +73,20 @@
                   <span v-else class="text-muted">-</span>
                 </dd>
               </div>
-              <div class="interface-info-item">
+              <div
+                class="interface-info-item interface-info-item--env"
+                :class="interfaceData.environment ? (isProductionEnv ? 'is-prod' : 'is-test') : ''"
+              >
                 <dt>接口环境</dt>
                 <dd>
-                  <a-tag v-if="interfaceData.environment" :color="getTagColor(interfaceData.environment)" class="tag-tag">{{ getTagLabel(interfaceData.environment) }}</a-tag>
+                  <span
+                    v-if="interfaceData.environment"
+                    class="env-badge"
+                    :class="isProductionEnv ? 'is-prod' : 'is-test'"
+                  >
+                    <span class="env-badge-dot"></span>
+                    <span>{{ getTagLabel(interfaceData.environment) }}</span>
+                  </span>
                   <span v-else class="text-muted">-</span>
                 </dd>
               </div>
@@ -657,9 +677,14 @@
         <!-- 操作按钮区域 -->
         <div class="form-actions">
           <div class="execution-actions">
-            <a-tag v-if="interfaceData?.environment" :color="getTagColor(interfaceData.environment)" class="interface-tag">
-              {{ getTagLabel(interfaceData.environment) }}
-            </a-tag>
+            <span
+              v-if="interfaceData?.environment"
+              class="env-badge env-badge--action"
+              :class="isProductionEnv ? 'is-prod' : 'is-test'"
+            >
+              <span class="env-badge-dot"></span>
+              <span>{{ getTagLabel(interfaceData.environment) }}</span>
+            </span>
             <span v-if="interfaceData?.environment" class="execution-action-divider"></span>
             <ThemeButton 
               variant="primary" 
@@ -1880,9 +1905,12 @@ const getTagLabel = (tag: string) => {
   return tagInfo ? tagInfo.label : tag
 }
 
+// 是否为正式环境
+const isProductionEnv = computed(() => interfaceData.value?.environment === 'PRODUCTION')
+
 // 获取标签颜色
 const getTagColor = (tag: string) => {
-  return tag === 'TEST' ? 'blue' : 'green'
+  return tag === 'PRODUCTION' ? 'red' : 'blue'
 }
 
 // 格式化日期时间
@@ -4288,6 +4316,146 @@ const fillExecuteFormFromRecord = (record: ApiInterfaceExecutionRecord) => {
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.header-title-row .header-title {
+  margin: 0;
+}
+
+.env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: var(--im-radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.env-badge--header {
+  padding: 3px 12px;
+  font-size: 12.5px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 4px;
+  margin-top: 20px;
+  border-top: 1px solid var(--im-border);
+}
+
+.execution-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.execution-action-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: var(--im-border-strong);
+  flex-shrink: 0;
+}
+
+.env-badge.is-prod {
+  background: #D93025;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(217, 48, 37, 0.28);
+}
+
+.env-badge.is-test {
+  background: #1A73E8;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.22);
+}
+
+.env-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.env-badge.is-prod .env-badge-dot {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32);
+  animation: env-prod-pulse 1.8s ease-in-out infinite;
+}
+
+.env-badge.env-badge--action {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+
+.env-badge.env-badge--action.is-prod {
+  background: #FCE8E6;
+  color: #B3261E;
+  border: 1px solid #F2B8B5;
+  box-shadow: none;
+}
+
+.env-badge.env-badge--action.is-prod .env-badge-dot {
+  background: #D93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18);
+}
+
+.env-badge.env-badge--action.is-test {
+  background: #E8F0FE;
+  color: #0B57D0;
+  border: 1px solid #A8C7FA;
+  box-shadow: none;
+}
+
+.env-badge.env-badge--action.is-test .env-badge-dot {
+  background: #1A73E8;
+}
+
+@keyframes env-prod-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.78;
+  }
+}
+
+.interface-info-item--env.is-prod {
+  background: #FEF2F2;
+  box-shadow: inset 3px 0 0 #D93025;
+}
+
+.interface-info-item--env.is-prod dt {
+  color: #B91C1C;
+}
+
+.interface-info-item--env.is-test {
+  background: #EFF6FF;
+  box-shadow: inset 3px 0 0 #1A73E8;
+}
+
+.interface-info-item--env.is-test dt {
+  color: #1D4ED8;
 }
 
 @media (max-width: 720px) {
